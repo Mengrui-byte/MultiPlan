@@ -1,0 +1,499 @@
+{
+    "ship": {
+      "length_mm": 366000
+    },
+    "boundary_rules": {
+      "strong_frame_spacing": {
+        "default_count": 5,
+        "preferred_min_count": 4,
+        "preferred_max_count": 6,
+        "acceptable_min_count": 4,
+        "acceptable_max_count": 7
+      },
+      "forbidden_x_boundaries": {
+        "type": "watertight_transverse_bulkhead",
+        "values": [
+          177600,
+          206700
+        ]
+      }
+    },
+    "parallel_midbody": {
+      "enabled": true,
+      "midship_coordinate_source": "ship.length_mm / 2",
+      "reference_frame_policy": "nearest_x_list_to_midship_coordinate",
+      "bilge_arc_variation_tolerance_ratio": 0.025,
+      "bilge_arc_length_source": "bilge_arc_lengths or shell_geometry",
+      "bilge_arc_lengths": [],
+      "bilge_arc_length_item_format": {
+        "x": "frame_x_mm",
+        "length_mm": "bottom_bilge_arc_length_mm"
+      },
+      "midship_bilge_positioning": {
+        "from": "bottom_to_top_on_curved_surface",
+        "chord_length_mm": 900,
+        "chord_count": 8
+      }
+    },
+    "longitudinal_positioning": {
+      "fourth_deck_z_mm": 5195,
+      "boundary_detection_sections_json": "dk2_sections.json",
+      "force_positioning_xs": [
+        331756
+      ],
+      "self_layout_xs": [
+        331756
+      ],
+      "nonparallel_curved_spacing": {
+        "flat_outside_detected_max_z_min_y": true,
+        "split_at_fourth_deck": true,
+        "platform_segment_rule": "4.2(7)",
+        "platform_point_count_matching": "same_or_plus_one_including_deferred_y_terminal_points",
+        "lower_segment_point_count_matching": "soft_preference_including_deferred_y_terminal_points"
+      }
+    },
+    "x_list": [
+    169200,
+    173400,
+    177600,
+    179550,
+    183750,
+    187950,
+    192150,
+    194100,
+    198300,
+    202500,
+    206700,
+    208650,
+    212850,
+    217050
+  ],
+  "z_rules": [
+    {
+      "z": 5195,
+      "x_range": [
+        null,
+        null
+      ],
+      "type": "panel"
+    },
+    {
+      "z": 6160,
+      "x_range": [
+        169200,
+        219400
+      ],
+      "type": "stiffener"
+    },
+    {
+      "z": 7125,
+      "x_range": [
+        169200,
+        219400
+      ],
+      "type": "stiffener"
+    },
+    {
+      "z": 8090,
+      "x_range": [
+        169200,
+        219400
+      ],
+      "type": "panel"
+    },
+    {
+      "z": 9055,
+      "x_range": [
+        169200,
+        219400
+      ],
+      "type": "stiffener"
+    },
+    {
+      "z": 10020,
+      "x_range": [
+        169200,
+        219400
+      ],
+      "type": "stiffener"
+    },
+    {
+      "z": 10985,
+      "x_range": [
+        169200,
+        219400
+      ],
+      "type": "panel"
+    },
+    {
+      "z": 11950,
+      "x_range": [
+        169200,
+        219400
+      ],
+      "type": "stiffener"
+    },
+    {
+      "z": 12915,
+      "x_range": [
+        169200,
+        219400
+      ],
+      "type": "stiffener"
+    },
+    {
+      "z": 13880,
+      "x_range": [
+        null,
+        null
+      ],
+      "type": "panel"
+    },
+    {
+      "z": 14845,
+      "x_range": [
+        169200,
+        219400
+      ],
+      "type": "stiffener"
+    },
+    {
+      "z": 15810,
+      "x_range": [
+        169200,
+        219400
+      ],
+      "type": "stiffener"
+    },
+    {
+      "z": 16775,
+      "x_range": [
+        169200,
+        219400
+      ],
+      "type": "panel"
+    },
+    {
+      "z": 17740,
+      "x_range": [
+        169200,
+        219400
+      ],
+      "type": "stiffener"
+    },
+    {
+      "z": 18705,
+      "x_range": [
+        169200,
+        219400
+      ],
+      "type": "stiffener"
+    },
+    {
+      "z": 19670,
+      "x_range": [
+        169200,
+        219400
+      ],
+      "type": "panel"
+    },
+    {
+      "z": 20635,
+      "x_range": [
+        169200,
+        219400
+      ],
+      "type": "stiffener"
+    },
+    {
+      "z": 21600,
+      "x_range": [
+        169200,
+        219400
+      ],
+      "type": "stiffener"
+    },
+    {
+      "z": 22565,
+      "x_range": [
+        null,
+        null
+      ],
+      "type": "panel"
+    },
+    {
+      "z": 23530,
+      "x_range": [
+        169200,
+        219400
+      ],
+      "type": "stiffener"
+    },
+    {
+      "z": 24495,
+      "x_range": [
+        169200,
+        219400
+      ],
+      "type": "stiffener"
+    },
+    {
+      "z": 25460,
+      "x_range": [
+        169200,
+        219400
+      ],
+      "type": "panel"
+    },
+    {
+      "z": 26908,
+      "x_range": [
+        169200,
+        219400
+      ],
+      "type": "stiffener"
+    },
+    {
+      "z": 28355,
+      "x_range": [
+        169200,
+        219400
+      ],
+      "type": "panel"
+    },
+    {
+      "z": 30323.076923076922,
+      "x_range": [
+        null,
+        null
+      ],
+      "type": "panel"
+    }
+  ],
+  "y_rules": [
+    {
+      "y": 0,
+      "x_range": [
+        169200,
+        219400
+      ],
+      "type": "grider"
+    },
+    {
+      "y": 910,
+      "x_range": [
+        169200,
+        219400
+      ],
+      "type": "stiffener"
+    },
+    {
+      "y": 1820,
+      "x_range": [
+        169200,
+        219400
+      ],
+      "type": "stiffener"
+    },
+    {
+      "y": 2730,
+      "x_range": [
+        169200,
+        219400
+      ],
+      "type": "grider"
+    },
+    {
+      "y": 3570,
+      "x_range": [
+        169200,
+        219400
+      ],
+      "type": "stiffener"
+    },
+    {
+      "y": 4410,
+      "x_range": [
+        169200,
+        219400
+      ],
+      "type": "stiffener"
+    },
+    {
+      "y": 5250,
+      "x_range": [
+        169200,
+        219400
+      ],
+      "type": "grider"
+    },
+    {
+      "y": 6090,
+      "x_range": [
+        169200,
+        219400
+      ],
+      "type": "stiffener"
+    },
+    {
+      "y": 6930,
+      "x_range": [
+        169200,
+        219400
+      ],
+      "type": "stiffener"
+    },
+    {
+      "y": 7770,
+      "x_range": [
+        169200,
+        219400
+      ],
+      "type": "grider"
+    },
+    {
+      "y": 8610,
+      "x_range": [
+        169200,
+        219400
+      ],
+      "type": "stiffener"
+    },
+    {
+      "y": 9450,
+      "x_range": [
+        169200,
+        219400
+      ],
+      "type": "stiffener"
+    },
+    {
+      "y": 10290,
+      "x_range": [
+        169200,
+        219400
+      ],
+      "type": "grider"
+    },
+    {
+      "y": 11130,
+      "x_range": [
+        169200,
+        219400
+      ],
+      "type": "stiffener"
+    },
+    {
+      "y": 11970,
+      "x_range": [
+        169200,
+        219400
+      ],
+      "type": "stiffener"
+    },
+    {
+      "y": 12810,
+      "x_range": [
+        169200,
+        219400
+      ],
+      "type": "grider"
+    },
+    {
+      "y": 13650,
+      "x_range": [
+        169200,
+        219400
+      ],
+      "type": "stiffener"
+    },
+    {
+      "y": 14490,
+      "x_range": [
+        169200,
+        219400
+      ],
+      "type": "stiffener"
+    },
+    {
+      "y": 15330,
+      "x_range": [
+        169200,
+        219400
+      ],
+      "type": "grider"
+    },
+    {
+      "y": 16170,
+      "x_range": [
+        169200,
+        219400
+      ],
+      "type": "stiffener"
+    },
+    {
+      "y": 17010,
+      "x_range": [
+        169200,
+        219400
+      ],
+      "type": "stiffener"
+    },
+    {
+      "y": 17850,
+      "x_range": [
+        169200,
+        219400
+      ],
+      "type": "grider"
+    },
+    {
+      "y": 18690,
+      "x_range": [
+        169200,
+        219400
+      ],
+      "type": "stiffener"
+    },
+    {
+      "y": 19530,
+      "x_range": [
+        169200,
+        208650
+      ],
+      "type": "stiffener"
+    },
+    {
+      "y": 20370,
+      "x_range": [
+        169200,
+        208650
+      ],
+      "type": "grider"
+    },
+    {
+      "y": 21210,
+      "x_range": [
+        169200,
+        194100
+      ],
+      "type": "stiffener"
+    },
+    {
+      "y": 22050,
+      "x_range": [
+        169200,
+        194100
+      ],
+      "type": "stiffener"
+    },
+    {
+      "y": 22890,
+      "x_range": [
+        169200,
+        179550
+      ],
+      "type": "stiffener"
+    }
+  ]
+}

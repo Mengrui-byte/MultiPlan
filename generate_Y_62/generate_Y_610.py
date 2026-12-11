@@ -1,0 +1,1645 @@
+from collections import defaultdict
+import json
+import os
+from pathlib import Path
+import random
+from OCC.Core.gp import gp_Pnt, gp_Pln, gp_Dir, gp_Elips, gp_Circ, gp_Ax2
+from OCC.Core.GC import GC_MakeArcOfCircle
+from OCC.Core.BRepBuilderAPI import (
+    BRepBuilderAPI_MakeEdge,
+    BRepBuilderAPI_MakeWire,
+    BRepBuilderAPI_MakeFace,
+)
+from OCC.Core.BRepAlgoAPI import BRepAlgoAPI_Section
+from OCC.Core.IGESControl import IGESControl_Writer, IGESControl_Reader
+from OCC.Core.Interface import Interface_Static
+from OCC.Core.TopoDS import TopoDS_Compound, topods
+from OCC.Core.BRep import BRep_Builder, BRep_Tool
+from OCC.Core.TopExp import TopExp_Explorer
+from OCC.Core.TopAbs import TopAbs_EDGE
+from OCC.Core.gp import gp_Pln, gp_Dir, gp_Pnt, gp_Ax1, gp_Ax2, gp_Trsf
+from OCC.Core.BRepAlgoAPI import BRepAlgoAPI_Section, BRepAlgoAPI_Cut, BRepAlgoAPI_Common, BRepAlgoAPI_Fuse
+from OCC.Core.BRepPrimAPI import BRepPrimAPI_MakeHalfSpace
+from OCC.Core.BRepBuilderAPI import BRepBuilderAPI_Transform
+from OCC.Core.TopoDS import TopoDS_Shape
+from OCC.Core.BRepAdaptor import BRepAdaptor_Curve
+from OCC.Core.GCPnts import GCPnts_UniformAbscissa
+from OCC.Core.Geom import Geom_Line
+from OCC.Core.IntCurvesFace import IntCurvesFace_ShapeIntersector
+
+
+
+
+import numpy as np
+
+import sys
+
+
+
+parent_dir = Path(__file__).resolve().parent.parent
+print(parent_dir)
+sys.path.insert(0, str(parent_dir))
+
+parent_dir = Path(__file__).resolve().parent
+print(parent_dir)
+sys.path.insert(0, str(parent_dir))
+
+from refineY.detectY import split_y_face_by_ribs
+
+from hull_scan import find_edge_x_by_igs
+from y_plane_faces_from_igs import make_y_plane_faces_from_igs, add_z_lines_to_y_plane_result ,add_capsule_holes_to_y_plane_result
+
+from get_z_from_igs import get_z_values_from_igs
+
+
+# sys.path.append('refine_x62')
+from refine_x62.nurbs_ocxv8 import SectionParams, extract_section_curves
+
+import xml.etree.ElementTree as ET
+
+
+# ————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————
+from refineY.Y_template.B3_L1_new import make_B3_L1_ERES, make_B3_L1_ERER_new
+
+from refineY.Y_template.B4_L2_ERES_face import make_B4_L2_ERES
+
+# ————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————
+
+
+from refineY.Y_template.B4_L3 import make_B4_L3_ERES, make_B4_L3_ERER, make_B4_L3_ESES
+from refineY.Y_template.B5_L2 import make_B5_L2_EREK1, make_B5_L4_ESES 
+
+
+from z_with_shape_Y import process_z_section, get_endpoints
+from fast_igs_z_query import make_igs_z_query
+try:
+    from .longitudinal_rules_export import export_longitudinal_y_rules
+except ImportError:
+    from longitudinal_rules_export import export_longitudinal_y_rules
+
+
+
+# TODO 识别目前ocx里的最大ID
+start_id = 10000
+ref_dict = {}
+
+
+OCX_NS = "http://data.dnvgl.com/Schemas/ocxXMLSchema"
+XSI_NS = "http://www.w3.org/2001/XMLSchema-instance"
+ET.register_namespace('ocx', OCX_NS)
+ET.register_namespace("xsi", XSI_NS)
+NS = {"ocx": OCX_NS, "xsi": XSI_NS}
+
+
+def get_max_y(json_path):
+    # data_root = 'data/stepinfo'
+    # step_json = os.path.join(data_root, 'steps_result.json')
+
+
+    with open(json_path, 'r', encoding='utf-8') as f:
+        step_results = json.load(f)
+
+    max_y = float('-inf')
+
+    for id, compartment in step_results.items():
+        steps = compartment['steps']
+
+        for step in steps:
+            if step['Y2'] > max_y:
+                max_y = step['Y2']
+
+    return max_y
+
+
+# 处理线型igs
+def read_iges_shape(path):
+    reader = IGESControl_Reader()
+    status = reader.ReadFile(path)
+    if status != 1:
+        raise RuntimeError(f"IGES read failed, status={status}")
+    reader.TransferRoots()
+    return reader.OneShape()
+
+def build_mirror_tsrf():
+    trsf = gp_Trsf()
+    plane = gp_Ax2(gp_Pnt(0, 0, 0), gp_Dir(0, 1, 0))
+    trsf.SetMirror(plane)
+    return trsf
+
+def has_y_negative(edge):
+    curve = BRepAdaptor_Curve(edge)
+    sampler = GCPnts_UniformAbscissa(curve, 10)
+
+    for i in range(1, sampler.NbPoints() + 1):
+        p = curve.Value(sampler.Parameter(i))
+        if p.Y() < 0:
+            return True
+    return False
+                    
+
+def section_shape_by_z(shape, z):
+    plane = gp_Pln(gp_Pnt(0,0,z), gp_Dir(0,0,1))
+    section = BRepAlgoAPI_Section(shape, plane, False)
+    section.ComputePCurveOn1(True)
+    section.Approximation(False)
+    section.Build()
+    if not section.IsDone():
+        raise RuntimeError("BRepAlgoAPI_Section failed.")
+    # return section.Shape()
+    section_shape = section.Shape()
+    explorer = TopExp_Explorer(section_shape, TopAbs_EDGE)
+    mirror_tsrf = build_mirror_tsrf()
+
+    edges_pos = []
+    edges_mirrored = []
+
+    while explorer.More():
+        edge = topods.Edge(explorer.Current())
+
+        if has_y_negative(edge):
+            transformer = BRepBuilderAPI_Transform(edge, mirror_tsrf)
+            new_edge = topods.Edge(transformer.Shape())
+            edges_mirrored.append(new_edge)
+
+        explorer.Next()
+
+
+
+    builder = BRep_Builder()
+    compound = TopoDS_Compound()
+    builder.MakeCompound(compound)
+
+    for e in edges_mirrored:
+        builder.Add(compound, e)
+
+    writer = IGESControl_Writer()
+    Interface_Static.SetCVal("write.iges.unit", "MM")
+    writer.AddShape(compound)
+
+    igs_path = os.path.join('z_dir', f"z_{z}.igs")
+    writer.Write(igs_path)
+
+
+
+    return edges_mirrored
+
+
+def build_y_plane(y0):
+    return gp_Pln(gp_Pnt(0, y0, 0), gp_Dir(0, 1, 0))
+
+# def edge_to_curve(edge):
+#     curve_handle, first, last = BRep_Tool.Curve(edge)
+#     return curve_handle, first, last
+
+def intersert_edge_with_plane(edge, plane):
+    face = BRepBuilderAPI_MakeFace(plane, -1e6, 1e6, -1e6, 1e6).Face()
+
+    intersector = IntCurvesFace_ShapeIntersector()
+    intersector.Load(face, 1e-6)
+
+    curve = BRepAdaptor_Curve(edge)
+    first = curve.FirstParameter()
+    last = curve.LastParameter()
+    # print(first, last)
+
+    intersector.Perform(curve, first, last)
+    
+
+    pts = []
+
+    for i in range(1, intersector.NbPnt() + 1):
+        p = intersector.Pnt(i)
+        pts.append((p.X(), p.Y(), p.Z()))
+
+    return pts
+
+def find_intersections(edges_mirrored, y0):
+    plane = build_y_plane(y0)
+
+    all_pts = []
+
+    for edge in edges_mirrored:
+        pts = intersert_edge_with_plane(edge, plane)
+        if pts != None:
+            all_pts.extend(pts)
+
+    return all_pts
+
+# ——————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————
+# 所有内部线按照z分类
+def split_edges_by_z(edges, z_tol=1e-3, z_round=3):
+    z_groups = defaultdict(list)
+
+    for edge in edges:
+        [p1, p2] = get_endpoints([edge])
+        z1, z2 = p1.Z(), p2.Z()
+
+        if abs(z1 - z2) > z_tol:
+            continue
+
+        z = round((z1 + z2) / 2, z_round)
+        z_groups[z].append(edge)
+
+    return dict(z_groups)
+
+# --------------------------------------------------------------------------------------------------------
+def edge_y_intervals(edge):
+    curve, u1, u2 = BRep_Tool.Curve(edge)
+    p1 = curve.Value(u1)
+    p2 = curve.Value(u2)
+
+    return min(p1.Y(), p2.Y()), max(p1.Y(), p2.Y()), p1, p2
+
+def merge_x_lines(edges, tol = 1e3):
+    intervals = []
+
+    for e in edges:
+        y0, y1, _, _ = edge_y_intervals(e)
+        intervals.append((y0, y1))
+
+    if not intervals:
+        return []
+    
+    intervals.sort(key = lambda x:x[0])
+    merged = []
+
+    cur_y0 , cur_y1 = intervals[0]
+
+    for y0, y1 in intervals[1:]:
+        if y0 <= cur_y1 + tol:
+            cur_y1 = max(cur_y1, y1)
+        else:
+            merged.append((cur_y0, cur_y1))
+            cur_y0, cur_y1 = y0, y1
+
+    merged.append((cur_y0, cur_y1))
+    return merged
+
+def sort_x_intervals(x_intervals):
+    items = []
+
+    for x, intervals in x_intervals.items():
+        for interval in intervals:
+            items.append({
+                "interval": interval,
+                "x": x
+            })
+
+    items.sort(key=lambda item: item["x"])
+
+    return items
+
+# 每个z平台找到所有x线 并 拼接
+def find_x_edge(edges, x_tol=1e-3, x_round=3):
+    
+    subedges = defaultdict(list)
+    x_intervals = defaultdict(list)
+    for edge in edges:
+        [p1, p2] = get_endpoints([edge])
+        x1, x2= p1.X(), p2.X()
+
+        if abs(x1 - x2) > x_tol:
+            continue
+
+        x = round((x1 + x2) / 2, x_round)
+        subedges[x].append(edge)
+    
+
+    for x in subedges:
+        # print(x)
+        x_edges = subedges[x]
+        merge_intervals = merge_x_lines(x_edges)
+
+        x_intervals[x] = merge_intervals
+
+    x_intervals_final = sort_x_intervals(x_intervals)
+
+
+
+    return x_intervals_final
+
+# --------------------------------------------------------------------------------------------------------
+
+def edge_x_intervals(edge):
+    curve, u1, u2 = BRep_Tool.Curve(edge)
+    p1 = curve.Value(u1)
+    p2 = curve.Value(u2)
+
+    return min(p1.X(), p2.X()), max(p1.X(), p2.X()), p1, p2
+
+def merge_y_lines(edges, tol = 1e3):
+    intervals = []
+
+    for e in edges:
+        x0, x1, _, _ = edge_x_intervals(e)
+        intervals.append((x0, x1))
+
+    if not intervals:
+        return []
+    
+    intervals.sort(key = lambda x:x[0])
+    merged = []
+
+    cur_x0 , cur_x1 = intervals[0]
+
+    for x0, x1 in intervals[1:]:
+        if x0 <= cur_x1 + tol:
+            cur_x1 = max(cur_x1, x1)
+        else:
+            merged.append((cur_x0, cur_x1))
+            cur_x0, cur_x1 = x0, x1
+
+    merged.append((cur_x0, cur_x1))
+    return merged
+
+def sort_y_intervals(y_intervals):
+    items = []
+
+    for y, intervals in y_intervals.items():
+        for interval in intervals:
+            items.append({
+                "interval": interval,
+                "y": y
+            })
+
+    items.sort(key=lambda item: item["interval"][0])
+
+    return items
+
+# 每个z平台找到所有y线 并 拼接 （y线就是y不变的线
+def find_y_edge(edges, y_tol=1e-3, y_round=3):
+    
+    subedges = defaultdict(list)
+    y_intervals = defaultdict(list)
+    for edge in edges:
+        [p1, p2] = get_endpoints([edge])
+        y1, y2= p1.Y(), p2.Y()
+
+        if abs(y1 - y2) > y_tol:
+            continue
+
+        y = round((y1 + y2) / 2, y_round)
+        subedges[y].append(edge)
+    
+
+    for y in subedges:
+        y_edges = subedges[y]
+        for edge in y_edges:
+            [p1, p2] = get_endpoints([edge])
+        merge_intervals = merge_y_lines(y_edges)
+
+        y_intervals[y] = merge_intervals
+
+    y_intervals_final = sort_y_intervals(y_intervals)
+
+    return y_intervals_final
+
+
+# 获取y面
+def get_previous_z_bounds(z, z_step, Z_innerbottom, z_levels=None, tol=1e-6):
+    if z_levels:
+        lower_levels = sorted(
+            float(level)
+            for level in z_levels
+            if float(level) < float(z) - tol
+        )
+        z_bottom = lower_levels[-1] if lower_levels else Z_innerbottom
+        z_bottom = max(Z_innerbottom, z_bottom)
+        down_bottom = lower_levels[-2] if len(lower_levels) >= 2 else None
+        if down_bottom is not None:
+            down_bottom = max(Z_innerbottom, down_bottom)
+        return z_bottom, down_bottom
+
+    z_bottom = max(Z_innerbottom, z - z_step)
+    down_bottom = max(Z_innerbottom, z - z_step * 2)
+    if down_bottom <= Z_innerbottom:
+        down_bottom = None
+    return z_bottom, down_bottom
+
+
+def get_y_face(y, z, x_min, x_max, z_step, y_step, y_max, watertightY = False, Z_innerbottom = None, z_levels=None):
+
+    print(y, z, x_min, x_max)
+
+    if y_max - y < y_step:
+        y = y_max
+
+    p1 = gp_Pnt(x_min, y, z)
+    p2 = gp_Pnt(x_max, y, z)
+
+    z_bottom, down_bottom = get_previous_z_bounds(z, z_step, Z_innerbottom, z_levels)
+    p3 = gp_Pnt(x_max, y, z_bottom)
+    p4 = gp_Pnt(x_min, y, z_bottom)
+
+    e1 = BRepBuilderAPI_MakeEdge(p1, p2).Edge()
+    e2 = BRepBuilderAPI_MakeEdge(p2, p3).Edge()
+    e3 = BRepBuilderAPI_MakeEdge(p3, p4).Edge()
+    e4 = BRepBuilderAPI_MakeEdge(p4, p1).Edge()
+    
+    wire = BRepBuilderAPI_MakeWire(e1, e2, e3, e4).Wire()
+    face = BRepBuilderAPI_MakeFace(wire).Face()
+
+    # faces = [face]
+
+    # aaaaaaaaaaaaaaaaaaaaaaaaaaa
+    # TODO
+
+    # 这里会剔除所有和内舱壁定位一致的板
+    if int(y) >= y_max:
+        return []
+
+    midpoint = [(p1.X() + p2.X() + p3.X() + p4.X()) / 4, 
+                (p1.Y() + p2.Y() + p3.Y() + p4.Y()) / 4,
+                (p1.Z() + p2.Z() + p3.Z() + p4.Z()) / 4]
+    
+    face_info = {
+        'face': face,
+        'midpoint': midpoint,
+        'bound': [x_min, x_max, y, z_bottom, z],
+        'type': 'watertight' if watertightY else 'outnonwatertight'
+    }
+
+    faces = [face_info]
+    
+    
+    if watertightY and down_bottom is not None and down_bottom > Z_innerbottom:
+        p6 = gp_Pnt(x_max, y, down_bottom)
+        p5 = gp_Pnt(x_min, y, down_bottom)
+
+
+        e5 = BRepBuilderAPI_MakeEdge(p4, p5).Edge()
+        e6 = BRepBuilderAPI_MakeEdge(p5, p6).Edge()
+        e7 = BRepBuilderAPI_MakeEdge(p6, p3).Edge()
+        
+        wire = BRepBuilderAPI_MakeWire(e3, e5, e6, e7).Wire()
+        non_wt_face = BRepBuilderAPI_MakeFace(wire).Face()
+
+        midpoint1 = [(p3.X() + p4.X() + p5.X() + p6.X()) / 4, 
+                    (p3.Y() + p4.Y() + p5.Y() + p6.Y()) / 4,
+                    (p3.Z() + p4.Z() + p5.Z() + p6.Z()) / 4]
+
+        face_info = {
+            'face': non_wt_face,
+            'midpoint': midpoint1,
+            'bound': [x_min, x_max, y, down_bottom, z_bottom],
+            'type': 'downnonwatertight'
+        }
+        faces.append(face_info)
+
+    return faces
+
+
+# 纵桁间距
+def get_y_step(xmin, xmax,y_step_range):
+
+    y_step = 0
+    for n in range(1,10):
+        y_step = (xmax-xmin) / n
+        if y_step_range[0] <= y_step <= y_step_range[1]:
+            break
+    
+    return y_step
+
+def remove_dupl_face(all_y_face):
+    new_all_y_face = []
+
+    order = ["watertight","downnonwatertight","outnonwatertight"]
+    order_map = {v: i for i, v in enumerate(order)}
+    all_y_face.sort(key=lambda x: order_map[x["type"]])
+
+    for i, face_info in enumerate(all_y_face):
+        not_repeat = True
+
+        for j in range(0, i):
+            repeat = True
+            for coord1, coord2 in zip(face_info['midpoint'], all_y_face[j]['midpoint']):
+                repeat = repeat and (abs(coord1 - coord2) < 1e-3)
+            if repeat:
+                not_repeat =False
+                break
+
+        if not_repeat:
+            new_all_y_face.append(face_info)
+
+    return new_all_y_face
+
+
+def make_face_with_slot_hole(
+    xmin: float,
+    xmax: float,
+    y: float,
+    zbottom: float,
+    ztop: float,
+    slot_cx,
+    slot_cz,
+    slot_length,
+    slot_radius
+):
+
+    # if xmin >= xmax:
+    #     raise ValueError("xmin 必须 < xmax")
+    # if zbottom >= ztop:
+    #     raise ValueError("zbottom 必须 < ztop")
+    # if minor_radius <= 0 or major_radius <= 0:
+    #     raise ValueError("椭圆半轴必须 > 0")
+    # if major_radius < minor_radius:
+    #     raise ValueError("major_radius 必须 >= minor_radius")
+
+
+
+    half_len = slot_length / 2.0
+    half_straight = half_len - slot_radius
+
+    left_cx = slot_cx - half_straight
+    right_cx = slot_cx + half_straight
+
+
+
+
+    # -------------------------
+    # 1) 外矩形轮廓
+    # 板位于 y = const 平面，点按 XZ 平面中的矩形给出
+    # -------------------------
+    p1 = gp_Pnt(xmin, y, zbottom)
+    p2 = gp_Pnt(xmax, y, zbottom)
+    p3 = gp_Pnt(xmax, y, ztop)
+    p4 = gp_Pnt(xmin, y, ztop)
+
+    e1 = BRepBuilderAPI_MakeEdge(p1, p2).Edge()
+    e2 = BRepBuilderAPI_MakeEdge(p2, p3).Edge()
+    e3 = BRepBuilderAPI_MakeEdge(p3, p4).Edge()
+    e4 = BRepBuilderAPI_MakeEdge(p4, p1).Edge()
+
+    outer_wire_builder = BRepBuilderAPI_MakeWire()
+    outer_wire_builder.Add(e1)
+    outer_wire_builder.Add(e2)
+    outer_wire_builder.Add(e3)
+    outer_wire_builder.Add(e4)
+    outer_wire = outer_wire_builder.Wire()
+
+
+    left_top = gp_Pnt(left_cx, y, slot_cz + slot_radius)
+    left_bottom = gp_Pnt(left_cx, y, slot_cz - slot_radius)
+    right_top = gp_Pnt(right_cx, y, slot_cz + slot_radius)
+    right_bottom = gp_Pnt(right_cx, y, slot_cz - slot_radius)
+
+    left_mid = gp_Pnt(left_cx - slot_radius, y, slot_cz)
+    right_mid = gp_Pnt(right_cx + slot_radius, y, slot_cz)   
+
+
+    left_arc = GC_MakeArcOfCircle(left_top, left_mid, left_bottom).Value()
+    right_arc = GC_MakeArcOfCircle(right_top, right_mid, right_bottom).Value()
+
+    left_arc_edge = BRepBuilderAPI_MakeEdge(left_arc).Edge()
+    bottom_edge = BRepBuilderAPI_MakeEdge(left_bottom, right_bottom).Edge()
+    right_arc_edge = BRepBuilderAPI_MakeEdge(right_arc).Edge()
+    top_edge = BRepBuilderAPI_MakeEdge(right_top, left_top).Edge()
+
+    slot_wire_builder = BRepBuilderAPI_MakeWire()
+    slot_wire_builder.Add(left_arc_edge)
+    slot_wire_builder.Add(bottom_edge)
+    slot_wire_builder.Add(right_arc_edge)
+    slot_wire_builder.Add(top_edge)
+    slot_wire = slot_wire_builder.Wire()
+
+    face_builder = BRepBuilderAPI_MakeFace(outer_wire)
+    face_builder.Add(slot_wire)
+    hole_face = face_builder.Face()
+
+    slot_params = {
+        "center": (slot_cx, y, slot_cz),
+        "slot_length": slot_length,
+        "slot_radius": slot_radius,
+        "left_center": (left_cx, y, slot_cz),
+        "right_center": (right_cx, y, slot_cz),
+    }
+
+    return hole_face, slot_params
+
+
+def create_panel(vessel, frametables, x_min, x_max, y,  z_bottom, z_top, type, keep_zbottom = True, shellline = False):
+
+    # # TODO
+    # if y == 20160 and z_bottom == 2300 and x_min > 121340 and x_max < 232010:
+    #     print(x_min, x_max, y,  z_bottom, z_top)
+
+    xrefplanes = frametables.findall("ocx:XRefPlanes", NS)[0]
+    yrefplanes = frametables.findall("ocx:YRefPlanes", NS)[0]
+    zrefplanes = frametables.findall("ocx:ZRefPlanes", NS)[0]
+
+
+    newy = float(y) / 1000.0
+    refname = 'Y' + str(newy)
+
+
+    global start_id
+    panel = ET.SubElement(vessel, "ocx:Panel", 
+                                attrib={"id": 'nplcid'+str(start_id), 
+                                "name":'Y' + str(int(y)),
+                                "ocx:functiontype": type,
+                                "ocx:tightness": 'watertight'})
+    start_id += 1
+
+    ET.SubElement(panel, "Description").text = "Y"
+
+    newy = float(y) / 1000.0
+    refname = 'Y' + str(newy)
+
+    # xmin, xmax, y, z_min, zmax
+    out_idlist = []
+
+    if refname in ref_dict:
+        Yrefid = ref_dict[refname]
+    else:
+        Yrefid = 'nplcid'+str(start_id)
+        start_id += 1
+        plane = ET.SubElement(yrefplanes, "ocx:RefPlane", 
+                              attrib={"id": Yrefid, "name": refname})
+        ref_dict[refname] = Yrefid
+        ET.SubElement(plane, "ocx:ReferenceLocation", attrib={"numericvalue": str(newy),"unit":"Um"})
+
+    # Y所在无限面
+    UG = ET.SubElement(panel, "ocx:UnboundedGeometry")
+    ET.SubElement(UG, "ocx:GridRef", 
+                    attrib={"refid": Yrefid,
+                    "ocx:refType": "ocx:GridRef"
+                    })
+    
+    # 容器--->panel--->limitedby
+    limited = ET.SubElement(panel, "ocx:LimitedBy")
+
+    if shellline:
+        ET.SubElement(limited, "ocx:shellline", 
+                        attrib={"refid": Yrefid,
+                        "ocx:refType": "ocx:GridRef"
+                        })
+
+    # 登记 X/Z 边界参考面（供 ref_dict/out_idlist 使用），不写入 LimitedBy
+    for x in [x_min, x_max]:
+        newx = float(x) / 1000.0
+        refname = 'X' + str(newx)
+        if refname in ref_dict:
+            Xrefid = ref_dict[refname]
+        else:
+            Xrefid = 'nplcid'+str(start_id)
+            start_id += 1
+            plane = ET.SubElement(xrefplanes, "ocx:RefPlane", 
+                                attrib={"id": Xrefid, "name": refname})
+            ref_dict[refname] = Xrefid
+            ET.SubElement(plane, "ocx:ReferenceLocation", attrib={"numericvalue": str(newx),"unit":"Um"})
+        # LimitedBy 仅保留 FreeEdgeCurve3D：不再写入 X 边界 GridRef（2026-11-12）
+        out_idlist.append(Xrefid)
+
+    out_idlist.append(Yrefid)
+
+    zcands = [z_bottom, z_top] if keep_zbottom else [z_top]
+    for z in [z_bottom, z_top]:
+        newz = float(z) / 1000.0
+        refname = 'Z' + str(newz)
+        if refname in ref_dict:
+            Zrefid = ref_dict[refname]
+        else:
+            Zrefid = 'nplcid'+str(start_id)
+            start_id += 1
+            plane = ET.SubElement(zrefplanes, "ocx:RefPlane", 
+                                attrib={"id": Zrefid, "name": refname})
+            ref_dict[refname] = Zrefid
+            ET.SubElement(plane, "ocx:ReferenceLocation", attrib={"numericvalue": str(newz),"unit":"Um"})
+        # LimitedBy 仅保留 FreeEdgeCurve3D：不再写入 Z 边界 GridRef（2026-11-12）
+        out_idlist.append(Zrefid)
+        
+    return panel, out_idlist
+
+
+def expand3Dpoint(line, name, point, ref = None, last_stiffener_id = None):
+
+    global start_id
+    if ref is not None:
+        if ref['type'] == 'stiffener':
+            ref_id = last_stiffener_id
+            node = ET.SubElement(line, 'ocx:'+ name, attrib={'refid': ref_id, 'parameter': str(ref['parameter'] / 1000.0)})
+        elif ref['type'] == 'stiffener2panel':
+            node = ET.SubElement(line, 'ocx:'+ name, attrib={'refid': ref['refid'], 'parameter': str(ref['parameter'] / 1000.0),
+                                                             'refid1': ref['refid1'], 'parameter1': str(ref['parameter1'] / 1000.0)})
+        else:
+            ref_name = ref['type'] + str(ref['value'] / 1000.0)
+            ref_id = ref_dict[ref_name]
+            node = ET.SubElement(line, 'ocx:'+ name, attrib={'refid': ref_id, 'parameter': str(ref['parameter'] / 1000.0)})
+        
+    else:
+        node = ET.SubElement(line, 'ocx:'+ name)
+
+    point = [round(i, 5) for i in point]
+
+    ET.SubElement(node, "ocx:X", attrib={"numericvalue": str(point[0]), "unit":"Um"})
+    ET.SubElement(node, "ocx:Y", attrib={"numericvalue": str(point[1]), "unit":"Um"})
+    ET.SubElement(node, "ocx:Z", attrib={"numericvalue": str(point[2]), "unit":"Um"})
+
+
+def add_StiffenedBy(panel, p1, p2, ref_info):
+    global start_id
+    StiffenedBylist = panel.findall("ocx:StiffenedBy")
+
+    if len(StiffenedBylist) == 0:
+        StiffenedBy = ET.SubElement(panel, "ocx:StiffenedBy")
+    else:
+        StiffenedBy = StiffenedBylist[0]
+
+
+
+    stiffener_id = 'nplcid'+str(start_id)
+
+
+    if len(ref_info) == 1:
+        Stiffener = ET.SubElement(StiffenedBy, "ocx:Stiffener",
+                            attrib={"id": stiffener_id, 
+                                    "name":'PlatFormLongStiffener'})
+            
+        start_id += 1
+
+        TraceLine = ET.SubElement(Stiffener, "ocx:TraceLine")
+
+        lineid = 'nplcid'+str(start_id)
+        line = ET.SubElement(TraceLine, "ocx:Line3D", attrib={"id": lineid,
+                                                              "refid": ref_info[0][0],
+                                                                "parameter": str(ref_info[0][1]  / 1000.0 )})
+        start_id += 1
+
+
+        expand3Dpoint(line, 'StartPoint', p1)
+        expand3Dpoint(line, 'EndPoint', p2)
+    else:
+        Stiffener = ET.SubElement(StiffenedBy, "ocx:Stiffener",
+                            attrib={"id": stiffener_id, 
+                                    "name":'PlatFormLongStiffener'})
+            
+        start_id += 1
+
+        TraceLine = ET.SubElement(Stiffener, "ocx:TraceLine")
+
+        lineid = 'nplcid'+str(start_id)
+        line = ET.SubElement(TraceLine, "ocx:Line3D", attrib={"id": lineid})
+        start_id += 1
+
+        ref = {
+                'type':'stiffener2panel',
+                'refid': ref_info[0][0],
+                'parameter': ref_info[0][1],
+                'refid1': ref_info[0][2],
+                'parameter1': ref_info[0][3]
+        }
+        expand3Dpoint(line, 'StartPoint', p1, ref)
+
+        ref = {
+                'type':'stiffener2panel',
+                'refid': ref_info[1][0],
+                'parameter': ref_info[1][1],
+                'refid1': ref_info[1][2],
+                'parameter1': ref_info[1][3]
+        }
+        expand3Dpoint(line, 'EndPoint', p2, ref)
+
+    return lineid
+
+
+# TODO  需要添加参考信息
+def add_Y_template(panel, edges_info, last_stiffener_id =None):
+    global start_id
+
+    # LimitedBy = panel.findall("ocx:LimitedBy", NS)[0]
+    LimitedBy = panel.findall("ocx:LimitedBy")[0]
+
+    # print(LimitedBy)
+    # Ytemplate
+    Y_template = ET.SubElement(LimitedBy, "ocx:FreeEdgeCurve3D", attrib={'id': "nplcid" + str(start_id), 'name': "Y"})
+    start_id += 1
+
+    CompositeCurve3D = ET.SubElement(Y_template, "ocx:CompositeCurve3D", attrib={'id': "nplcid" + str(start_id)})
+    start_id += 1
+
+    for edge_info in edges_info:
+        if edge_info['type'] == "line":
+
+            if 'ref' in edge_info.keys():
+                ref_info = edge_info['ref']
+
+
+                
+                if 'line' in ref_info.keys():
+                    if ref_info['line']['type'] == 'stiffener':
+
+                        # TODO
+                        # 本来应该参考斜筋，，，，，，处理无筋引用的情况
+                        if last_stiffener_id != None:
+                            ref_id = last_stiffener_id
+                            line = ET.SubElement(CompositeCurve3D, "ocx:Line3D", attrib={"id": 'nplcid'+str(start_id), "refid": ref_id, "parameter": str(ref_info['line']['parameter'] / 1000.0 if type(ref_info['line']['parameter']) is not str else ref_info['line']['parameter'])})
+                        else:
+                            line = ET.SubElement(CompositeCurve3D, "ocx:Line3D", attrib={"id": 'nplcid'+str(start_id)})
+                        start_id += 1
+                        expand3Dpoint(line, 'StartPoint', edge_info['start'])
+                        expand3Dpoint(line, 'EndPoint', edge_info['end'])      
+                           
+                    else:
+                        ref_name = ref_info['line']['type'] + str(ref_info['line']['value'] / 1000.0)
+                        ref_id = ref_dict[ref_name]
+                        line = ET.SubElement(CompositeCurve3D, "ocx:Line3D", attrib={"id": 'nplcid'+str(start_id), "refid": ref_id, "parameter": str(ref_info['line']['parameter'] / 1000.0 if type(ref_info['line']['parameter']) is not str else ref_info['line']['parameter'])})
+                        start_id += 1
+                        expand3Dpoint(line, 'StartPoint', edge_info['start'])
+                        expand3Dpoint(line, 'EndPoint', edge_info['end'])
+                else:
+                    line = ET.SubElement(CompositeCurve3D, "ocx:Line3D", attrib={"id": 'nplcid'+str(start_id)})
+                    start_id += 1
+                    expand3Dpoint(line, 'StartPoint', edge_info['start'], ref_info['start'])
+                    expand3Dpoint(line, 'EndPoint', edge_info['end'], ref_info['end'])
+
+        
+
+        if edge_info['type'] == "arc":
+            if 'ref' in edge_info.keys():
+                line = ET.SubElement(CompositeCurve3D, "ocx:CircumArc3D", attrib={"id": 'nplcid'+str(start_id), 'radius': str(edge_info['ref']['parameter'] / 1000.0)})
+                start_id += 1
+                expand3Dpoint(line, 'StartPoint', edge_info['start'])
+                expand3Dpoint(line, 'EndPoint', edge_info['end'])
+                expand3Dpoint(line, 'IntermediatePoint', edge_info['mid'])
+            else:
+                line = ET.SubElement(CompositeCurve3D, "ocx:CircumArc3D", attrib={"id": 'nplcid'+str(start_id)})
+                start_id += 1
+                expand3Dpoint(line, 'StartPoint', edge_info['start'])
+                expand3Dpoint(line, 'EndPoint', edge_info['end'])
+                expand3Dpoint(line, 'IntermediatePoint', edge_info['mid'])
+
+# --------------------------------------------------------------------------------------------------------
+
+def generate_y(
+                # 0.5 双层底高度
+                Z_innerbottom = 2300,
+                # 1.3 纵骨间距2（水密）
+                lt_nums_1_3 = 3,
+                lt_spacing_1_3 = None,
+                lt_spacings_list_1_3 = None,
+                # 1.4 纵骨间距2（非水密）
+                lt_nums_1_4 = 3,
+                lt_spacing_1_4 = None,
+                lt_spacings_list_1_4 = None,
+
+                # 2.4 纵骨间距2（水密）
+                lt_nums_2_4 = 3,
+                lt_spacing_2_4 = None,
+                lt_spacings_list_2_4 = None,
+
+
+                # 2.5 纵骨间距2（非水密）
+                lt_nums_2_5 = 3,
+                lt_spacing_2_5 = None,
+                lt_spacings_list_2_5  = None,
+                
+
+                y_step = 2520,
+                z_step = 2895,
+                # y_step = 4000,
+                # z_step = 3000
+
+                # 
+                y_start = 2730,
+
+                # 所有肋位
+                bottom_xlist = None, 
+                top_xlist = None, 
+               ):
+
+    # json_path = "dk2_sections.json"
+    # shape_iges_path = "shape.igs"
+
+    data_root = 'data'
+
+    json_path = os.path.join(data_root, r"stepinfo/dk2_sections.json")
+    # json_path = r"C:\Users\weichang\Desktop\多方案GUI_v7\dk2_sections_gt.json"
+    shape_iges_path = os.path.join(data_root, "shape_2.igs")
+    # json_path = r"C:\Users\weichang\Desktop\多方案GUI_v7\H2873\dk2_sections_2873.json"
+    # shape_iges_path = r"C:\Users\weichang\Desktop\多方案GUI_v7\H2873\H2873shape_new.igs"
+    output_path = os.path.join(data_root, "ocx_with_Y.3docx")
+    output_igs_path = os.path.join(data_root, "y_faces_refined.igs")
+    ocx_path = os.path.join(data_root, r'tmp.3docx')
+
+
+    global ref_dict
+    # 内底板下需要添加的纵桁
+    y_cands = defaultdict(int)
+    
+
+    json_path2 =os.path.join(data_root, 'stepinfo/steps_result.json')
+    y_max = get_max_y(json_path2)
+
+    TOL = 1e-6
+
+    # TODO
+    # 0 纵桁间距
+    # y_step_default = 2520.0
+    # y_step_range = [2500.0,2800.0]
+    # z_step = 2895.0
+
+
+    # #TODO 
+    # data_root = 'data'
+    # with open(os.path.join(data_root, "FR_info.json"), 'r', encoding='utf-8') as f:
+    #     bottom_fr = json.load(f)
+    # print(f"📌 Loaded {len(bottom_fr)} bottom_fr")
+    # with open(os.path.join(data_root, "FR_info_top.json"), 'r', encoding='utf-8') as f:
+    #     top_fr = json.load(f)
+    # with open(r"C:\Users\weichang\Desktop\多方案GUI_v7\H2873\FR_info.json", 'r', encoding='utf-8') as f:
+    #     bottom_fr = json.load(f)
+    # print(f"📌 Loaded {len(bottom_fr)} bottom_fr")
+    # with open(r"C:\Users\weichang\Desktop\多方案GUI_v7\H2873\FR_info_top.json", 'r', encoding='utf-8') as f:
+    #     top_fr = json.load(f)
+    # print(f"📌 Loaded {len(top_fr)} top_fr")
+
+    # bottom_list = []
+    # top_list = []
+    # for fr in bottom_fr:
+    #     bottom_list.append(fr.get("X_sum"))
+    # for fr in top_fr:
+    #     top_list.append(fr.get("X_sum"))
+
+
+    bottom_list = bottom_xlist
+    top_list = top_xlist
+
+    bottom_list.sort()
+    top_list.sort()
+
+
+    with open(json_path, "r", encoding="utf-8") as f:
+        groups = json.load(f)
+
+    groups.sort(key=lambda g: g["yz_x"][0])
+    first_z = [sec['z'] for sec in groups[0]['sections']]
+    last_z = [sec['z'] for sec in groups[-1]['sections']]
+    max_first = max(first_z)
+    max_last = max(last_z)
+    if max_first < max_last:
+        result_value = max_first
+    elif max_last < max_first:
+        result_value = max_last
+    else:
+        result_value = max_first
+
+    groups.sort(key=lambda g: g["yz_x"][0])
+    bottom_edges = []
+
+    all_z = sorted({sec["z"] for g in groups for sec in g["sections"]})
+    # print(all_z)
+
+    # 生成台阶底边
+    for z in all_z:
+        process_z_section(z, groups, bottom_edges, result_value, bottom_list, top_list)
+
+    # print(len(bottom_edges))
+
+    builder = BRep_Builder()
+    compound = TopoDS_Compound()
+    builder.MakeCompound(compound)
+
+    # for edge in bottom_edges:
+    #     builder.Add(compound, edge)
+
+    # 按照高度划分线
+    bottom_edges_groupbyZ = split_edges_by_z(bottom_edges)
+
+    # print(bottom_edges_groupbyZ)
+
+    all_y_face = []
+    for z in bottom_edges_groupbyZ:
+        # print('-' * 50)
+        # print(z)
+        z_group_edges = bottom_edges_groupbyZ[z]
+
+        # 按照顺序找到y线和x线
+        y_intervals = find_y_edge(z_group_edges)
+        x_intervals = find_x_edge(z_group_edges)
+        
+        # print(y_intervals)
+        # print(x_intervals)
+    
+        start = True
+   
+        # 邻接的两段     画后一个interval的y平面
+        for i in range(len(y_intervals)):
+
+            pre_interval_info = y_intervals[i]
+            # 对于起始的y线
+            if start:
+                y_interval_info = pre_interval_info
+                y = y_interval_info['y']
+                y_interval = y_interval_info['interval']
+
+                for x_interval_info in x_intervals:
+                    x = x_interval_info['x']
+                    x_interval = x_interval_info['interval']
+
+                    # 找到任意邻接的一条x线
+                    if x_interval[0] == y and y_interval[1] == x or x_interval[0] == y and y_interval[0] == x and y_interval[0] != 0:
+                        # 往里均分的逻辑还需要修改
+                        # TODO
+                        # y_step = get_y_step(x_interval[0], x_interval[1], y_step_range)
+                        # print(y_step)
+                        y_face_index = np.arange(x_interval[0], x_interval[1] + 1e-5, y_step)
+                        for y_cand in y_face_index:
+                            y_cands[y_cand] += 1
+
+                        
+
+                        for j, index in enumerate(y_face_index):
+                            y_faces = get_y_face(index, max(z, Z_innerbottom), y_interval[0], y_interval[1], z_step,y_step, y_max, True if j == 0 else False, Z_innerbottom, all_z)
+                            all_y_face.extend(y_faces)
+
+
+            if i != len(y_intervals) - 1:
+                next_interval_info = y_intervals[i+1]
+                pre_y = pre_interval_info['y']
+                next_y = next_interval_info['y']
+                pre_interval = pre_interval_info['interval']
+                next_interval = next_interval_info['interval']
+
+                if pre_interval[1] == next_interval[0]:
+                    start = False
+                    # 前一段更靠近中心，后一段就默认往里推一个单位
+                    if pre_y < next_y and next_y != 0:
+                        # 向内推
+                        # TODO
+                        # y_face_index = [next_y, next_y + y_step_default]
+                        y_face_index = [next_y, next_y + y_step]
+                        for y_cand in y_face_index:
+                            y_cands[y_cand] += 1
+
+
+                        for j, index in enumerate(y_face_index):
+                            y_faces = get_y_face(index, max(z, Z_innerbottom), next_interval[0], next_interval[1], z_step,y_step, y_max,True if j == 0 else False, Z_innerbottom, all_z)
+                            all_y_face.extend(y_faces)
+
+                    # 后一段更靠近中心， 按照y的差值均分
+                    elif pre_y > next_y and next_y != 0:
+                        # 向内推
+                        # TODO
+                        # y_step = get_y_step(next_y, pre_y, y_step_range)
+                        # print(y_step)
+                        y_face_index = np.arange(next_y, pre_y + 1e-5, y_step)
+                        for y_cand in y_face_index:
+                            y_cands[y_cand] += 1
+
+
+                        for j, index in enumerate(y_face_index):
+                            y_faces = get_y_face(index, max(z, Z_innerbottom), next_interval[0], next_interval[1], z_step,y_step, y_max,True if j == 0 else False, Z_innerbottom, all_z)
+                            all_y_face.extend(y_faces)
+
+                else:
+                    start = True
+
+
+    print('去重前的面数' + str(len(all_y_face)))
+    all_y_face = remove_dupl_face(all_y_face)
+    print('去重后的面数' + str(len(all_y_face)))
+
+# ------------------------------------------------------------------开始输出------------------------------------------------------------------------------
+
+
+
+    stiff_K = 3
+    # ocx_path = r'tmp.3docx'
+    ocxtree = ET.parse(ocx_path)  # 替换为你的文件名
+    ocxxml = ocxtree.getroot()  # 获取根节点
+
+
+    vessels = ocxxml.findall("ocx:Vessel", NS)
+    vessel = vessels[0]
+
+
+    # 容器--->坐标系
+    cs = vessel.findall("ocx:CoordinateSystem", NS)[0]
+    # 参考面
+    frametables = cs.findall("ocx:FrameTables", NS)[0]
+    xrefplanes = frametables.findall("ocx:XRefPlanes", NS)[0]
+    yrefplanes = frametables.findall("ocx:YRefPlanes", NS)[0]
+    zrefplanes = frametables.findall("ocx:ZRefPlanes", NS)[0]
+
+    # 初始化空字典
+    # ref_dict = {}
+
+    # 遍历 X、Y、Z 三个 RefPlanes 容器
+    for container in [xrefplanes, yrefplanes, zrefplanes]:
+        # 找出所有的 <ocx:RefPlane> 子节点
+        for refplane in container.findall("ocx:RefPlane", NS):
+            name = refplane.get('name')
+            id_ = refplane.get('id')
+            if name and id_:
+                ref_dict[name] = id_
+
+    # 挑选一些面111111111111111111111111111111111111111111111111111
+    filtered_y_face = []
+    alltype = set()
+    random.shuffle(all_y_face)
+    for face_info in all_y_face:
+        [x_min, x_max, y,  z_bottom, z_top] = face_info['bound']
+        if x_min >= 247500.0 and x_max <= 270512.0:
+            if face_info['type'] not in alltype:
+                alltype.add(face_info['type'])
+                filtered_y_face.append(face_info)
+
+
+    # all_y_face = filtered_y_face
+    # print(len(all_y_face))
+    # 把水密的Y平面直接加入
+    for face_info in all_y_face:
+        # if face_info['type'] == 'outnonwatertight':
+        if "non" not in face_info['type']:
+            # 添加OCX panel
+            builder.Add(compound, face_info['face'])
+            [x_min, x_max, y,  z_bottom, z_top] = face_info['bound']
+
+            print('非水密')
+            panel, out_idlist = create_panel(vessel, frametables, x_min, x_max, y,  z_bottom, z_top, 'LongitudinalBulkhead')
+
+
+            # 布置筋材
+            dz = (z_top - z_bottom) / stiff_K  # 每一份的高度
+
+
+            # 舷侧区域  纵骨间距2
+            # print('dz')
+            # print(dz)
+            
+            for i in range(1, stiff_K):  # 从 1 到 K-1，生成 K-1 条筋
+
+                z = z_bottom + i * dz
+                # 创建筋材边
+                edge = BRepBuilderAPI_MakeEdge(gp_Pnt(x_min, y, z), gp_Pnt(x_max, y, z)).Edge()
+                # 添加到组合体
+                builder.Add(compound, edge)
+
+                ref_info = [[out_idlist[-2], z - z_bottom]]
+
+                add_StiffenedBy(panel,
+                                [x_min / 1000.0, y / 1000.0, z / 1000.0],
+                                [x_max / 1000.0, y / 1000.0, z / 1000.0],
+                                ref_info)
+                
+    # writer = IGESControl_Writer()
+    # Interface_Static.SetCVal("write.iges.unit", "MM")
+    # writer.AddShape(compound)
+    # writer.Write("y_faces.igs")
+
+    
+
+    shape = read_iges_shape(shape_iges_path)
+
+    zbot_sec_pairs = defaultdict()
+    # 收集所有的z_bottom和对应的线型交线
+    for face_info in all_y_face:
+        # if 'non' in face_info['type']:
+        [x_min, x_max, y,  z_bottom, z_top] = face_info['bound']
+        if z_bottom not in zbot_sec_pairs:
+            section_edges = section_shape_by_z(shape, z_bottom)
+            zbot_sec_pairs[z_bottom] = section_edges
+    
+
+    rib_position_list = bottom_list
+
+
+    igszquery = make_igs_z_query(shape_iges_path)
+
+    # 双层底高度
+    # Z_innerbottom = 2300
+    # 内底板以上的Y面
+    for face_info in all_y_face:
+        if 'non' in face_info['type']:
+            # print(face_info['type'])
+            [x_min, x_max, y, z_bottom, z_top] = face_info['bound']
+
+            # 获取对应高度的线型截线
+
+            # print('-' * 50)
+            # print('z_bottom:' + str(z_bottom))
+            # print('y:' + str(y))
+            
+            section_edges = zbot_sec_pairs[z_bottom]
+            pts = find_intersections(section_edges, y)
+
+            if len(pts) > 1:
+                x_range = sorted(set(round(pt[0], 3) for pt in pts))
+            else:
+                x_range = [0] + sorted(set(round(pt[0], 3) for pt in pts))
+
+            # print(x_range)
+
+            if z_bottom >= Z_innerbottom:
+                rib_position_inrange = [rib_position for rib_position in rib_position_list if rib_position > x_min and rib_position < x_max]
+                faces_split = split_y_face_by_ribs(face_info['face'], x_min, x_max, rib_position_inrange)
+                print(faces_split)
+
+
+                # 非水密    横舱壁内
+                # TODO 判断船艏   船艉
+                if x_min <= 160000:
+                    bulkheadY = faces_split[-1]
+                    subx_min, subx_max = bulkheadY[1]
+                    faces_split = faces_split[:-1]
+
+
+                    # TODO
+                    if subx_min > x_range[0] and subx_max < x_range[-1]:
+                    # if True:
+
+                        # 添加OCX panel
+                        print('前半段  横舱壁内')
+                        panel, out_idlist = create_panel(vessel, frametables, subx_min, subx_max, y,  z_bottom, z_top, 'LongitudinalBulkhead')
+
+
+
+                        # 横舱壁内不开孔情况
+                        builder.Add(compound, bulkheadY[0])
+
+                        # 布置筋材
+                        dz = (z_top - z_bottom) / stiff_K  
+                        
+                        for i in range(1, stiff_K):  # 从 1 到 K-1，生成 K-1 条筋
+
+                            z = z_bottom + i * dz
+                            # 创建筋材边
+                            edge = BRepBuilderAPI_MakeEdge(gp_Pnt(subx_min, y, z), gp_Pnt(subx_max, y, z)).Edge()
+                            # 添加到组合体
+                            builder.Add(compound, edge)
+
+                            ref_info = [[out_idlist[-2], z - z_bottom]]
+
+                            add_StiffenedBy(panel,
+                                            [subx_min / 1000.0, y / 1000.0, z / 1000.0],
+                                            [subx_max / 1000.0, y / 1000.0, z / 1000.0],
+                                            ref_info)
+                else:
+                    bulkheadY = faces_split[0]
+                    subx_min, subx_max = bulkheadY[1]
+
+
+                    faces_split = faces_split[1:]
+
+                    z1 = z_bottom + (z_top - z_bottom) / 3
+                    z2 = z_bottom + 2 * (z_top - z_bottom) / 3
+
+                    d = 150
+
+                    # 添加OCX panel
+
+
+                    # TODO
+                    if subx_min >= x_range[0] and subx_max <= x_range[-1]:
+
+                        print('后半段  横舱壁内')
+                        panel, out_idlist = create_panel(vessel, frametables, subx_min, subx_max, y,  z_bottom, z_top, 'LongitudinalBulkhead')
+
+
+
+                        # 横舱壁内不开孔情况
+                        builder.Add(compound, bulkheadY[0])
+
+                        # 布置筋材
+                        dz = (z_top - z_bottom) / stiff_K  
+                        
+                        for i in range(1, stiff_K):  # 从 1 到 K-1，生成 K-1 条筋
+
+                            z = z_bottom + i * dz
+                            # 创建筋材边
+                            edge = BRepBuilderAPI_MakeEdge(gp_Pnt(subx_min, y, z), gp_Pnt(subx_max, y, z)).Edge()
+                            # 添加到组合体
+                            builder.Add(compound, edge)
+
+                            ref_info = [[out_idlist[-2], z - z_bottom]]
+
+                            add_StiffenedBy(panel,
+                                            [subx_min / 1000.0, y / 1000.0, z / 1000.0],
+                                            [subx_max / 1000.0, y / 1000.0, z / 1000.0],
+                                            ref_info)
+                
+
+                # 非水密     非横舱壁 当前版本
+                tag = True
+                print(faces_split)
+                if len(faces_split) != 0:
+                    if faces_split[0][1][-1] <= 160000:
+                        faces_split.reverse()
+                        tag = False
+                    print(faces_split)
+
+                    for i, item in enumerate(faces_split):
+
+                        z1 = z_bottom + (z_top - z_bottom) / 3
+                        z2 = z_bottom + 2 * (z_top - z_bottom) / 3
+
+                        d = 150
+                            
+                        subx_min, subx_max = item[1]
+                        
+
+                        if not (subx_min >= x_range[0] and subx_max <= x_range[-1]):
+                            print(f"跳过超出船体截面范围的Y面: x=({subx_min}, {subx_max}), range={x_range}")
+                            continue
+
+                        tmpz1_values = igszquery(subx_min, y)
+                        tmpz2_values = igszquery(subx_max, y)
+                        if not tmpz1_values or not tmpz2_values:
+                            print(f"跳过未查询到船体Z值的Y面: x=({subx_min}, {subx_max}), y={y}")
+                            continue
+
+                        if True:
+                            tmpz1 = tmpz1_values[0]
+                            tmpz2 = tmpz2_values[0]
+                            larger_z = max(tmpz1, tmpz2)
+                            print(z1, larger_z)
+
+                            if z1 - larger_z >= 1000:
+                                panel, out_idlist = create_panel(vessel, frametables, subx_min, subx_max, y,  z_bottom, z_top, 'LongitudinalBulkhead', keep_zbottom=False)
+
+                                # 布置筋材
+                                dz = (z_top - z_bottom) / stiff_K  # 每一份的高度
+
+                                for i in range(1, stiff_K):  # 从 1 到 K-1，生成 K-1 条筋
+
+                                    z = z_bottom + i * dz
+                                    # 创建筋材边
+                                    edge = BRepBuilderAPI_MakeEdge(gp_Pnt(subx_min, y, z), gp_Pnt(subx_max, y, z)).Edge()
+                                    # 添加到组合体
+                                    builder.Add(compound, edge)
+
+                                    ref_info = [[out_idlist[-2], z - z_bottom]]
+
+                                    add_StiffenedBy(panel,
+                                                    [subx_min / 1000.0, y / 1000.0, z / 1000.0],
+                                                    [subx_max / 1000.0, y / 1000.0, z / 1000.0],
+                                                    ref_info)
+                                    
+
+                                delta_z = dz * (stiff_K - 1)
+
+
+                                new_face, edges_info = make_B3_L1_ERER_new(y, subx_min, subx_max, z_top,d1 = delta_z + 50)
+
+                                # 添加面 和模板
+                                builder.Add(compound, new_face)
+                                
+                                add_Y_template(panel, edges_info)
+                            else:
+                                print('开B4_L2孔', tag)
+                                if tag == False:
+                                    edge1 = BRepBuilderAPI_MakeEdge(gp_Pnt(subx_max, y, z1), gp_Pnt(subx_min, y, z_top-d)).Edge()
+
+                                    append = (subx_max - subx_min) * d / (2 * (z_top - z_bottom) / 3)
+
+                                    edge2 = BRepBuilderAPI_MakeEdge(gp_Pnt(subx_max, y, z2), gp_Pnt((subx_min + subx_max - append) / 2, y, z_top)).Edge()
+                                else:
+                                    edge1 = BRepBuilderAPI_MakeEdge(gp_Pnt(subx_min, y, z1), gp_Pnt(subx_max, y, z_top-d)).Edge()
+
+                                    append = (subx_max - subx_min) * d / (2 * (z_top - z_bottom) / 3)
+
+                                    edge2 = BRepBuilderAPI_MakeEdge(gp_Pnt(subx_min, y, z2), gp_Pnt((subx_min + subx_max + append) / 2, y, z_top)).Edge()
+
+                                new_face,  edges_info = make_B4_L2_ERES(y, subx_min, subx_max, z_top, z_bottom, 
+                                                            d1=50.0, d2=150.0, 
+                                                            e1=2 * (z_top - z_bottom) / 3, e2=500, e3=d,
+                                                            r1=800.0, r2=400.0,
+                                                            angle1=30.0, gap1=35.0,
+                                                            tag=tag)
+                            
+                                # 添加面 和模板
+                                builder.Add(compound, new_face)
+
+                                print('后半段  down 非水密')
+                                panel, out_idlist = create_panel(vessel, frametables, subx_min, subx_max, y,  z_bottom, z_top, 'LongitudinalBulkhead',keep_zbottom=False)
+
+                                builder.Add(compound, edge1)
+                                builder.Add(compound, edge2)
+                                
+                                # TODO
+                                # 斜筋
+                                if tag == False:
+                                    # TODO
+                                    # 斜筋
+                                    # xmin, xmax y zbottom, ztop
+                                    ref_info = [[out_idlist[-2], z1 - z_bottom, out_idlist[1], 0], [out_idlist[-1], d, out_idlist[0], 0]]
+                                    last_stiffener_id =  add_StiffenedBy(panel, [subx_max/ 1000.0, y/ 1000.0, z1/ 1000.0], [subx_min/ 1000.0, y/ 1000.0, (z_top-d)/ 1000.0], ref_info)
+
+                                    ref_info = [[out_idlist[-2], z2 - z_bottom, out_idlist[1], 0], [out_idlist[0], (subx_min + subx_max + append) / 2 - subx_min, out_idlist[-1], 0]]
+                                    add_StiffenedBy(panel, [subx_max/ 1000.0, y/ 1000.0, z2/ 1000.0], [((subx_min + subx_max + append) / 2)/ 1000.0, y/ 1000.0,  z_top/ 1000.0], ref_info)
+
+                                    add_Y_template(panel, edges_info, last_stiffener_id)
+                                else:
+                                    # TODO
+                                    # 斜筋
+                                    ref_info = [[out_idlist[-2], z1 - z_bottom, out_idlist[0], 0], [out_idlist[-1], d, out_idlist[1], 0]]
+                                    last_stiffener_id =  add_StiffenedBy(panel, [subx_min/ 1000.0, y/ 1000.0, z1/ 1000.0], [subx_max/ 1000.0, y/ 1000.0, (z_top-d)/ 1000.0], ref_info)
+
+                                    ref_info = [[out_idlist[-2], z2 - z_bottom, out_idlist[0], 0], [out_idlist[0], (subx_min + subx_max + append) / 2 - subx_min, out_idlist[-1], 0]]
+                                    add_StiffenedBy(panel, [subx_min/ 1000.0, y/ 1000.0, z2/ 1000.0], [((subx_min + subx_max + append) / 2)/ 1000.0, y/ 1000.0,  z_top/ 1000.0], ref_info)
+
+                                    add_Y_template(panel, edges_info, last_stiffener_id)
+                                    
+
+                                break
+                        
+
+
+
+
+
+    # TODO   内底板高度需要手动设置
+    
+    x_min = 77700
+    # print(y_cands)
+    # s = sorted(list(y_cands))
+    # print(s)
+    y_cands[0] = 100
+
+    shape = read_iges_shape(shape_iges_path)
+
+
+    x_list_json = os.path.join(data_root, 'x_list.json')
+    with open(x_list_json, 'r', encoding='utf-8') as f:
+        x_list_pairs = json.load(f)
+
+    # print(x_list_pairs)
+    x_lists = []
+    for x_list_pair in x_list_pairs:
+        print(x_list_pair)
+        x_lists.append(x_list_pair[0])
+        x_lists.append(x_list_pair[1])
+
+
+    lowestY_reslist = find_edge_x_by_igs(
+        shape_iges_path,
+        list(y_cands),
+        x_lists,
+        900
+    )
+
+
+
+
+    print(lowestY_reslist)
+    generated_lowestY_reslist = []
+    for (y, xmin, xmax) in lowestY_reslist:
+        if y <= y_max - y_step:    
+            generated_lowestY_reslist.append((y, xmin, xmax))
+            print('-' * 50)
+            print(y, xmin, xmax) 
+            _compound, results = make_y_plane_faces_from_igs(
+                shape_iges_path,
+                [(y, xmin, xmax)],
+                z_max=Z_innerbottom,
+            )
+
+            print(results)
+            # builder.Add(compound, _compound)
+
+            panel, out_idlist = create_panel(vessel, frametables, xmin, xmax, y,  0, Z_innerbottom, 'Girder', keep_zbottom=False, shellline=True)
+
+            OC = ET.SubElement(panel, "ocx:OuterContour")
+            
+            # TODO
+            params = SectionParams(
+                input_geometry = os.path.join(data_root, "shape_2.igs"),
+                axis = 'y',
+                value = y,
+
+                ymin = None,
+                ymax = None,
+
+                zmin=-1000,
+                zmax=Z_innerbottom,
+                
+                xmin=xmin,
+                xmax=xmax,
+
+                input_unit="mm",
+                output_unit="Um",
+
+                samples=500,
+
+                fit_tol=1e-7,
+                min_curve_length=1e-4,
+                duplicate_tol=1e-7,
+                boundary_tol=1e-10,
+                recursive_clip_depth=50,
+
+                export_iges=False,
+                export_iges_path=f"section_curves_y.igs",
+                output_xml="debug_output.xml",
+            )
+
+            extract_section_curves(params, OC)
+
+
+            dighole = True
+            z_list = []
+            centers = []
+
+
+            if y == y_start:
+                spacing_list = lt_spacings_list_1_3
+                dighole = False
+            elif y == 0:
+                spacing_list = lt_spacings_list_2_5
+            else:
+                spacing_list = lt_spacings_list_1_4
+
+            curz = 0 
+            for i, spacing in enumerate(spacing_list):
+                if i != len(spacing_list) - 1:
+                    curz += spacing
+                    z_list.append(curz)
+            
+            print(z_list)
+            centers = []
+            if dighole:
+                for i in range(len(rib_position_list) - 1):
+                    prex = rib_position_list[i]
+                    nextx = rib_position_list[i+1]
+
+                    if prex >= xmin and nextx <= xmax:
+                        centers.append(((prex + nextx) / 2, Z_innerbottom / 2))
+
+            
+            holes = add_capsule_holes_to_y_plane_result(
+                results[0],
+                centers=centers,
+                capsule_length=400.0,
+                capsule_radius=100.0,
+            )
+            errors = [hole["error"] for hole in holes if hole["error"]]
+            if errors:
+                raise RuntimeError("; ".join(errors))
+
+            builder.Add(compound, results[0]["face"])
+
+            lines = add_z_lines_to_y_plane_result(
+                results[0],
+                z_list,
+                compound,
+            )
+
+
+            print(lines)
+            for stiff in lines:
+                p1 = [stiff['start'][0] / 1000.0, y / 1000.0, stiff['start'][2] / 1000.0]
+                p2 = [stiff['end'][0] / 1000.0, y / 1000.0, stiff['end'][2] / 1000.0]
+
+                ref_info = [[out_idlist[-1], (Z_innerbottom - stiff['z'])]]
+                add_StiffenedBy(panel, p1, p2, ref_info)
+            
+
+
+    print(y_max)
+
+    export_longitudinal_y_rules(
+        lowestY_reslist=generated_lowestY_reslist,
+        y_stiff_list=[y for y in y_cands if y != 0],
+        shape_iges_path=shape_iges_path,
+        x_candidates=x_lists,
+        find_edge_x_by_igs_func=find_edge_x_by_igs,
+    )
+
+
+    writer = IGESControl_Writer()
+    Interface_Static.SetCVal("write.iges.unit", "MM")
+    writer.AddShape(compound)
+    writer.Write(output_igs_path)
+
+
+    
+    ET.indent(ocxtree, space="  ", level=0)
+    ocxtree.write(output_path, encoding="utf-8", xml_declaration=True)
+
+
+
+# if __name__ == '__main__':
+
+#     json_path = "dk2_sections.json"
+#     shape_iges_path = "shape.igs"
+#     output_path = 'ocx_with_Y.3docx'
+#     ocx_path = r'tmp.3docx'
+
+#     generate_y(json_path, shape_iges_path, output_path, ocx_path)
+
+# 5195
+
+# [327525.0, 20370.0, 24012.5]
+# 312975.0, 20370.0, 21117.5
+
+
+if __name__ == '__main__':
+    params = {'Z_innerbottom': 2380, 'lt_nums_1_3': 3, 'lt_spacing_1_3': 793, 'lt_spacings_list_1_3': [793, 793, 793], 'lt_nums_1_4': 3, 'lt_spacing_1_4': 793, 'lt_spacings_list_1_4': [793, 793, 793], 'lt_nums_2_4': 3, 'lt_spacing_2_4': 793, 'lt_spacings_list_2_4': [793, 793, 793], 'lt_nums_2_5': 3, 'lt_spacing_2_5': 793, 'lt_spacings_list_2_5': [793, 793, 793], 'y_step': 2520, 'z_step': 2895, 'y_start': 2730, 'bottom_xlist': [77700.0, 81900.0, 86100.0, 90300.0, 92250.0, 96450.0, 100650.0, 104850.0, 106800.0, 111000.0, 115200.0, 119400.0, 121350.0, 125550.0, 129750.0, 133950.0, 135900.0, 140100.0, 144300.0, 148500.0, 150450.0, 154650.0, 158850.0, 163050.0, 165000.0, 169200.0, 173400.0, 177600.0, 179550.0, 183750.0, 187950.0, 192150.0, 194100.0, 198300.0, 202500.0, 206700.0, 208650.0, 212850.0, 217050.0, 221250.0, 223600.0, 227800.0, 232000.0, 236200.0, 238300.0, 241366.0, 244432.0, 247500.0, 249450.0, 253650.0, 257850.0, 262050.0, 264000.0, 268200.0, 272400.0, 276600.0, 278550.0, 282750.0, 286950.0, 291150.0, 293100.0, 297300.0, 301500.0, 305700.0, 307650.0, 311850.0, 316050.0, 320250.0, 322200.0, 326400.0, 330600.0, 334800.0], 'top_xlist': [84000.0, 92250.0, 98550.0, 106800.0, 113100.0, 121350.0, 127650.0, 135900.0, 142200.0, 150450.0, 156750.0, 165000.0, 171300.0, 179550.0, 185850.0, 194100.0, 200400.0, 208650.0, 214950.0, 223600.0, 229900.0, 238300.0, 242900.0, 249450.0, 255750.0, 264000.0, 270300.0, 278550.0, 284850.0, 293100.0, 299400.0, 307650.0, 313950.0, 322200.0, 328500.0]}
+    generate_y(**params)
+
+
+
+
+
+
+
+

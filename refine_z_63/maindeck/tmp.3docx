@@ -1,0 +1,42 @@
+<?xml version="1.0"?>
+<ocx:ocxXML xmlns:ocx="http://data.dnvgl.com/Schemas/ocxXMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" schemaVersion="2.8.5" xsi:schemaLocation="http://data.dnvgl.com/Schemas/ocxXMLSchema OCX_Schema.xsd">
+  <ocx:Header name="Structure System00027791" author="chenke" organization="JN" time_stamp="2026-02-07T15:08:00" originating_system="3DEXPERIENCE" documentation="OCX Export"/>
+  <ocx:Vessel id="V1" ocx:GUIDRef="489044B4-D0D3-49B0-9A4F-B1145F97DB10">
+    <ocx:DistanceTolerance numericvalue="0.001" unit="Um"/>
+    <ocx:AngleTolerance numericvalue="0.05" unit="URad"/>
+    <ocx:ClassificationData ocx:newbuildingSociety="" identification="">
+      <ocx:PrincipalParticulars>
+        <ocx:Lpp numericvalue="215.95" unit="Um"/>
+        <ocx:RuleLength numericvalue="215.95" unit="Um"/>
+        <ocx:BlockCoefficient numericvalue="0.836" unit="UDimless"/>
+        <ocx:FP_Pos numericvalue="215.95" unit="Um"/>
+        <ocx:MouldedBreadth numericvalue="36" unit="Um"/>
+        <ocx:MouldedDepth numericvalue="21.8" unit="Um"/>
+        <ocx:ScantlingDraught numericvalue="15" unit="Um"/>
+        <ocx:DesignSpeed numericvalue="14.5" unit="UKnots"/>
+        <ocx:AP_Pos numericvalue="0" unit="Um"/>
+      </ocx:PrincipalParticulars>
+    </ocx:ClassificationData>
+    <ocx:BuilderInformation yard="" designer="" owner="" yearOfBuild=""/>
+    <ocx:CoordinateSystem id="nplcid5" ocx:GUIDRef="B368D257-7209-400D-9423-D8FA557C70BD" isGlobal="true">
+      <ocx:FrameTables>
+        <ocx:XRefPlanes>
+        </ocx:XRefPlanes>
+        <ocx:YRefPlanes>
+        </ocx:YRefPlanes>
+        <ocx:ZRefPlanes>
+        </ocx:ZRefPlanes>
+      </ocx:FrameTables>
+      <ocx:LocalCartesian>
+        <ocx:Origin>
+          <ocx:X numericvalue="0" unit="Um" />
+          <ocx:Y numericvalue="0" unit="Um" />
+          <ocx:Z numericvalue="0" unit="Um" />
+        </ocx:Origin>
+        <ocx:PrimaryAxis x="1" y="0" z="0" />
+        <ocx:SecondaryAxis x="0" y="1" z="0" />
+      </ocx:LocalCartesian>
+    </ocx:CoordinateSystem>
+  </ocx:Vessel>
+
+</ocx:ocxXML>

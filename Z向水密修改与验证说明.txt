@@ -1,0 +1,16 @@
+Z 向水密修改与验证说明
+
+修改文件
+- refine_z_63/fine727.py：按 OCX Panel 汇集 Z 向板面。有水舱参考时调用 extract_watertight_edges；同时提供 X/Y 开孔网格时调用 append_cutby_for_grid_regions，生成 CutBy。
+- refine_z_63/extract_non_watertight_facesv6.py：打印求交后、缝合后、OCC 共面合并后的面积，以及输出面积差、实际允许差、输入周长和使用的容差。
+
+容差
+缝合和布尔容差均为 0.001 mm，相对面积阈值为 1e-5，船壳匹配容差为 70 mm，最小面积为 0.0001 mm²。此次未修改这些值。
+允许面积差取三项最大值：输入面积 × 1e-5、输入周长 × 2 × 几何容差、几何容差平方。
+
+本地验证
+用 FreeCAD 自带的 OCC，从 fine727.generate_edges_from_faces 直接运行部分船壳对照：单张壳面、箱形水舱、同一 Panel 的两张相邻水平板面和 2 × 2 网格。验证进程临时适配了 OCC 的 Edge/Face/Solid 别名。
+- 求交后、缝合后、共面合并后面积均约为 16,000,000 mm²。
+- 实际面积差为 0 mm²，允许差为 160 mm²。
+- OCX Panel 生成 1 个 watertight 节点、1 个 CutBy 节点和 4 个 InnerContour 开孔。
+本次验证覆盖两个函数在 fine727 中的调用。完整船壳原始报错案例尚未复跑。

@@ -1,0 +1,306 @@
+<?xml version="1.0"?>
+<ocx:ocxXML xmlns:ocx="http://data.dnvgl.com/Schemas/ocxXMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" schemaVersion="2.8.5" xsi:schemaLocation="http://data.dnvgl.com/Schemas/ocxXMLSchema OCX_Schema.xsd">
+  <ocx:Header name="Structure System00027791" author="chenke" organization="JN" time_stamp="2026-02-07T15:08:00" originating_system="3DEXPERIENCE" documentation="OCX Export"/>
+  <ocx:Vessel id="V1" ocx:GUIDRef="489044B4-D0D3-49B0-9A4F-B1145F97DB10">
+    <ocx:DistanceTolerance numericvalue="0.001" unit="Um"/>
+    <ocx:AngleTolerance numericvalue="0.05" unit="URad"/>
+    <ocx:ClassificationData ocx:newbuildingSociety="" identification="">
+      <ocx:PrincipalParticulars>
+        <ocx:Lpp numericvalue="215.95" unit="Um"/>
+        <ocx:RuleLength numericvalue="215.95" unit="Um"/>
+        <ocx:BlockCoefficient numericvalue="0.836" unit="UDimless"/>
+        <ocx:FP_Pos numericvalue="215.95" unit="Um"/>
+        <ocx:MouldedBreadth numericvalue="36" unit="Um"/>
+        <ocx:MouldedDepth numericvalue="21.8" unit="Um"/>
+        <ocx:ScantlingDraught numericvalue="15" unit="Um"/>
+        <ocx:DesignSpeed numericvalue="14.5" unit="UKnots"/>
+        <ocx:AP_Pos numericvalue="0" unit="Um"/>
+      </ocx:PrincipalParticulars>
+    </ocx:ClassificationData>
+    <ocx:BuilderInformation yard="" designer="" owner="" yearOfBuild=""/>
+    <ocx:CoordinateSystem id="nplcid5" ocx:GUIDRef="B368D257-7209-400D-9423-D8FA557C70BD" isGlobal="true">
+      <ocx:FrameTables>
+        <ocx:XRefPlanes>
+          <ocx:RefPlane id="nplcid10002" name="X291.15">
+            <ocx:ReferenceLocation numericvalue="291.15" unit="Um" />
+          </ocx:RefPlane>
+          <ocx:RefPlane id="nplcid10003" name="X305.7">
+            <ocx:ReferenceLocation numericvalue="305.7" unit="Um" />
+          </ocx:RefPlane>
+          <ocx:RefPlane id="nplcid10012" name="X320.25">
+            <ocx:ReferenceLocation numericvalue="320.25" unit="Um" />
+          </ocx:RefPlane>
+          <ocx:RefPlane id="nplcid10020" name="X77.7">
+            <ocx:ReferenceLocation numericvalue="77.7" unit="Um" />
+          </ocx:RefPlane>
+          <ocx:RefPlane id="nplcid10021" name="X92.25">
+            <ocx:ReferenceLocation numericvalue="92.25" unit="Um" />
+          </ocx:RefPlane>
+          <ocx:RefPlane id="nplcid10027" name="X334.8">
+            <ocx:ReferenceLocation numericvalue="334.8" unit="Um" />
+          </ocx:RefPlane>
+          <ocx:RefPlane id="nplcid10036" name="X262.05">
+            <ocx:ReferenceLocation numericvalue="262.05" unit="Um" />
+          </ocx:RefPlane>
+          <ocx:RefPlane id="nplcid10037" name="X276.6">
+            <ocx:ReferenceLocation numericvalue="276.6" unit="Um" />
+          </ocx:RefPlane>
+          <ocx:RefPlane id="nplcid10067" name="X106.8">
+            <ocx:ReferenceLocation numericvalue="106.8" unit="Um" />
+          </ocx:RefPlane>
+          <ocx:RefPlane id="nplcid10074" name="X247.5">
+            <ocx:ReferenceLocation numericvalue="247.5" unit="Um" />
+          </ocx:RefPlane>
+          <ocx:RefPlane id="nplcid10085" name="X206.7">
+            <ocx:ReferenceLocation numericvalue="206.7" unit="Um" />
+          </ocx:RefPlane>
+          <ocx:RefPlane id="nplcid10086" name="X221.25">
+            <ocx:ReferenceLocation numericvalue="221.25" unit="Um" />
+          </ocx:RefPlane>
+          <ocx:RefPlane id="nplcid10104" name="X121.35">
+            <ocx:ReferenceLocation numericvalue="121.35" unit="Um" />
+          </ocx:RefPlane>
+          <ocx:RefPlane id="nplcid10242" name="X307.65">
+            <ocx:ReferenceLocation numericvalue="307.65" unit="Um" />
+          </ocx:RefPlane>
+          <ocx:RefPlane id="nplcid10248" name="X310.906">
+            <ocx:ReferenceLocation numericvalue="310.906" unit="Um" />
+          </ocx:RefPlane>
+          <ocx:RefPlane id="nplcid10259" name="X314.162">
+            <ocx:ReferenceLocation numericvalue="314.162" unit="Um" />
+          </ocx:RefPlane>
+          <ocx:RefPlane id="nplcid10270" name="X317.206">
+            <ocx:ReferenceLocation numericvalue="317.206" unit="Um" />
+          </ocx:RefPlane>
+          <ocx:RefPlane id="nplcid10281" name="X322.2">
+            <ocx:ReferenceLocation numericvalue="322.2" unit="Um" />
+          </ocx:RefPlane>
+          <ocx:RefPlane id="nplcid10287" name="X325.456">
+            <ocx:ReferenceLocation numericvalue="325.456" unit="Um" />
+          </ocx:RefPlane>
+          <ocx:RefPlane id="nplcid10298" name="X293.1">
+            <ocx:ReferenceLocation numericvalue="293.1" unit="Um" />
+          </ocx:RefPlane>
+          <ocx:RefPlane id="nplcid10304" name="X296.356">
+            <ocx:ReferenceLocation numericvalue="296.356" unit="Um" />
+          </ocx:RefPlane>
+          <ocx:RefPlane id="nplcid10319" name="X299.612">
+            <ocx:ReferenceLocation numericvalue="299.612" unit="Um" />
+          </ocx:RefPlane>
+          <ocx:RefPlane id="nplcid10321" name="X302.656">
+            <ocx:ReferenceLocation numericvalue="302.656" unit="Um" />
+          </ocx:RefPlane>
+          <ocx:RefPlane id="nplcid10324" name="X90.3">
+            <ocx:ReferenceLocation numericvalue="90.3" unit="Um" />
+          </ocx:RefPlane>
+          <ocx:RefPlane id="nplcid10330" name="X86.1">
+            <ocx:ReferenceLocation numericvalue="86.1" unit="Um" />
+          </ocx:RefPlane>
+          <ocx:RefPlane id="nplcid10332" name="X249.45">
+            <ocx:ReferenceLocation numericvalue="249.45" unit="Um" />
+          </ocx:RefPlane>
+          <ocx:RefPlane id="nplcid10338" name="X252.706">
+            <ocx:ReferenceLocation numericvalue="252.706" unit="Um" />
+          </ocx:RefPlane>
+          <ocx:RefPlane id="nplcid10353" name="X255.962">
+            <ocx:ReferenceLocation numericvalue="255.962" unit="Um" />
+          </ocx:RefPlane>
+          <ocx:RefPlane id="nplcid10385" name="X278.55">
+            <ocx:ReferenceLocation numericvalue="278.55" unit="Um" />
+          </ocx:RefPlane>
+          <ocx:RefPlane id="nplcid10391" name="X281.806">
+            <ocx:ReferenceLocation numericvalue="281.806" unit="Um" />
+          </ocx:RefPlane>
+          <ocx:RefPlane id="nplcid10406" name="X264.0">
+            <ocx:ReferenceLocation numericvalue="264.0" unit="Um" />
+          </ocx:RefPlane>
+          <ocx:RefPlane id="nplcid10412" name="X267.256">
+            <ocx:ReferenceLocation numericvalue="267.256" unit="Um" />
+          </ocx:RefPlane>
+          <ocx:RefPlane id="nplcid10427" name="X270.512">
+            <ocx:ReferenceLocation numericvalue="270.512" unit="Um" />
+          </ocx:RefPlane>
+          <ocx:RefPlane id="nplcid10429" name="X273.556">
+            <ocx:ReferenceLocation numericvalue="273.556" unit="Um" />
+          </ocx:RefPlane>
+          <ocx:RefPlane id="nplcid10458" name="X81.9">
+            <ocx:ReferenceLocation numericvalue="81.9" unit="Um" />
+          </ocx:RefPlane>
+          <ocx:RefPlane id="nplcid10508" name="X119.4">
+            <ocx:ReferenceLocation numericvalue="119.4" unit="Um" />
+          </ocx:RefPlane>
+          <ocx:RefPlane id="nplcid10514" name="X111.0">
+            <ocx:ReferenceLocation numericvalue="111.0" unit="Um" />
+          </ocx:RefPlane>
+          <ocx:RefPlane id="nplcid10515" name="X115.2">
+            <ocx:ReferenceLocation numericvalue="115.2" unit="Um" />
+          </ocx:RefPlane>
+          <ocx:RefPlane id="nplcid10567" name="X285.062">
+            <ocx:ReferenceLocation numericvalue="285.062" unit="Um" />
+          </ocx:RefPlane>
+          <ocx:RefPlane id="nplcid10643" name="X223.6">
+            <ocx:ReferenceLocation numericvalue="223.6" unit="Um" />
+          </ocx:RefPlane>
+          <ocx:RefPlane id="nplcid10649" name="X227.8">
+            <ocx:ReferenceLocation numericvalue="227.8" unit="Um" />
+          </ocx:RefPlane>
+          <ocx:RefPlane id="nplcid10660" name="X232.0">
+            <ocx:ReferenceLocation numericvalue="232.0" unit="Um" />
+          </ocx:RefPlane>
+          <ocx:RefPlane id="nplcid10671" name="X236.2">
+            <ocx:ReferenceLocation numericvalue="236.2" unit="Um" />
+          </ocx:RefPlane>
+          <ocx:RefPlane id="nplcid10682" name="X238.3">
+            <ocx:ReferenceLocation numericvalue="238.3" unit="Um" />
+          </ocx:RefPlane>
+          <ocx:RefPlane id="nplcid10708" name="X328.712">
+            <ocx:ReferenceLocation numericvalue="328.712" unit="Um" />
+          </ocx:RefPlane>
+          <ocx:RefPlane id="nplcid10719" name="X331.756">
+            <ocx:ReferenceLocation numericvalue="331.756" unit="Um" />
+          </ocx:RefPlane>
+          <ocx:RefPlane id="nplcid10755" name="X288.106">
+            <ocx:ReferenceLocation numericvalue="288.106" unit="Um" />
+          </ocx:RefPlane>
+          <ocx:RefPlane id="nplcid10849" name="X208.65">
+            <ocx:ReferenceLocation numericvalue="208.65" unit="Um" />
+          </ocx:RefPlane>
+          <ocx:RefPlane id="nplcid10855" name="X212.85">
+            <ocx:ReferenceLocation numericvalue="212.85" unit="Um" />
+          </ocx:RefPlane>
+          <ocx:RefPlane id="nplcid10866" name="X217.05">
+            <ocx:ReferenceLocation numericvalue="217.05" unit="Um" />
+          </ocx:RefPlane>
+          <ocx:RefPlane id="nplcid10975" name="X259.006">
+            <ocx:ReferenceLocation numericvalue="259.006" unit="Um" />
+          </ocx:RefPlane>
+          <ocx:RefPlane id="nplcid11024" name="X104.85">
+            <ocx:ReferenceLocation numericvalue="104.85" unit="Um" />
+          </ocx:RefPlane>
+          <ocx:RefPlane id="nplcid11030" name="X100.65">
+            <ocx:ReferenceLocation numericvalue="100.65" unit="Um" />
+          </ocx:RefPlane>
+          <ocx:RefPlane id="nplcid11506" name="X96.45">
+            <ocx:ReferenceLocation numericvalue="96.45" unit="Um" />
+          </ocx:RefPlane>
+          <ocx:RefPlane id="nplcid11609" name="X96.194333">
+            <ocx:ReferenceLocation numericvalue="96.194333" unit="Um" />
+          </ocx:RefPlane>
+          <ocx:RefPlane id="nplcid11610" name="X250.450368">
+            <ocx:ReferenceLocation numericvalue="250.450368" unit="Um" />
+          </ocx:RefPlane>
+          <ocx:RefPlane id="nplcid11617" name="X105.57831900000001">
+            <ocx:ReferenceLocation numericvalue="105.57831900000001" unit="Um" />
+          </ocx:RefPlane>
+          <ocx:RefPlane id="nplcid11618" name="X237.769312">
+            <ocx:ReferenceLocation numericvalue="237.769312" unit="Um" />
+          </ocx:RefPlane>
+          <ocx:RefPlane id="nplcid11624" name="X114.242457">
+            <ocx:ReferenceLocation numericvalue="114.242457" unit="Um" />
+          </ocx:RefPlane>
+          <ocx:RefPlane id="nplcid11625" name="X225.836973">
+            <ocx:ReferenceLocation numericvalue="225.836973" unit="Um" />
+          </ocx:RefPlane>
+          <ocx:RefPlane id="nplcid11631" name="X122.616152">
+            <ocx:ReferenceLocation numericvalue="122.616152" unit="Um" />
+          </ocx:RefPlane>
+          <ocx:RefPlane id="nplcid11632" name="X213.906465">
+            <ocx:ReferenceLocation numericvalue="213.906465" unit="Um" />
+          </ocx:RefPlane>
+          <ocx:RefPlane id="nplcid11638" name="X131.300077">
+            <ocx:ReferenceLocation numericvalue="131.300077" unit="Um" />
+          </ocx:RefPlane>
+          <ocx:RefPlane id="nplcid11639" name="X200.48002100000002">
+            <ocx:ReferenceLocation numericvalue="200.48002100000002" unit="Um" />
+          </ocx:RefPlane>
+          <ocx:RefPlane id="nplcid11645" name="X146.13941">
+            <ocx:ReferenceLocation numericvalue="146.13941" unit="Um" />
+          </ocx:RefPlane>
+          <ocx:RefPlane id="nplcid11646" name="X182.963857">
+            <ocx:ReferenceLocation numericvalue="182.963857" unit="Um" />
+          </ocx:RefPlane>
+          <ocx:RefPlane id="nplcid11652" name="X84.849113">
+            <ocx:ReferenceLocation numericvalue="84.849113" unit="Um" />
+          </ocx:RefPlane>
+          <ocx:RefPlane id="nplcid11653" name="X263.89493400000003">
+            <ocx:ReferenceLocation numericvalue="263.89493400000003" unit="Um" />
+          </ocx:RefPlane>
+          <ocx:RefPlane id="nplcid11659" name="X279.45499">
+            <ocx:ReferenceLocation numericvalue="279.45499" unit="Um" />
+          </ocx:RefPlane>
+        </ocx:XRefPlanes>
+        <ocx:YRefPlanes>
+          <ocx:RefPlane id="nplcid10001" name="Y7.77">
+            <ocx:ReferenceLocation numericvalue="7.77" unit="Um" />
+          </ocx:RefPlane>
+          <ocx:RefPlane id="nplcid10011" name="Y5.25">
+            <ocx:ReferenceLocation numericvalue="5.25" unit="Um" />
+          </ocx:RefPlane>
+          <ocx:RefPlane id="nplcid10019" name="Y15.33">
+            <ocx:ReferenceLocation numericvalue="15.33" unit="Um" />
+          </ocx:RefPlane>
+          <ocx:RefPlane id="nplcid10035" name="Y20.37">
+            <ocx:ReferenceLocation numericvalue="20.37" unit="Um" />
+          </ocx:RefPlane>
+          <ocx:RefPlane id="nplcid10044" name="Y12.81">
+            <ocx:ReferenceLocation numericvalue="12.81" unit="Um" />
+          </ocx:RefPlane>
+          <ocx:RefPlane id="nplcid10050" name="Y10.29">
+            <ocx:ReferenceLocation numericvalue="10.29" unit="Um" />
+          </ocx:RefPlane>
+          <ocx:RefPlane id="nplcid10061" name="Y17.85">
+            <ocx:ReferenceLocation numericvalue="17.85" unit="Um" />
+          </ocx:RefPlane>
+          <ocx:RefPlane id="nplcid10098" name="Y2.73">
+            <ocx:ReferenceLocation numericvalue="2.73" unit="Um" />
+          </ocx:RefPlane>
+        </ocx:YRefPlanes>
+        <ocx:ZRefPlanes>
+          <ocx:RefPlane id="nplcid10004" name="Z5.195">
+            <ocx:ReferenceLocation numericvalue="5.195" unit="Um" />
+          </ocx:RefPlane>
+          <ocx:RefPlane id="nplcid10005" name="Z8.09">
+            <ocx:ReferenceLocation numericvalue="8.09" unit="Um" />
+          </ocx:RefPlane>
+          <ocx:RefPlane id="nplcid10013" name="Z10.985">
+            <ocx:ReferenceLocation numericvalue="10.985" unit="Um" />
+          </ocx:RefPlane>
+          <ocx:RefPlane id="nplcid10028" name="Z19.67">
+            <ocx:ReferenceLocation numericvalue="19.67" unit="Um" />
+          </ocx:RefPlane>
+          <ocx:RefPlane id="nplcid10029" name="Z22.565">
+            <ocx:ReferenceLocation numericvalue="22.565" unit="Um" />
+          </ocx:RefPlane>
+          <ocx:RefPlane id="nplcid10038" name="Z13.88">
+            <ocx:ReferenceLocation numericvalue="13.88" unit="Um" />
+          </ocx:RefPlane>
+          <ocx:RefPlane id="nplcid10068" name="Z2.3">
+            <ocx:ReferenceLocation numericvalue="2.3" unit="Um" />
+          </ocx:RefPlane>
+          <ocx:RefPlane id="nplcid10092" name="Z16.775">
+            <ocx:ReferenceLocation numericvalue="16.775" unit="Um" />
+          </ocx:RefPlane>
+          <ocx:RefPlane id="nplcid10165" name="Z25.46">
+            <ocx:ReferenceLocation numericvalue="25.46" unit="Um" />
+          </ocx:RefPlane>
+          <ocx:RefPlane id="nplcid10166" name="Z28.355">
+            <ocx:ReferenceLocation numericvalue="28.355" unit="Um" />
+          </ocx:RefPlane>
+          <ocx:RefPlane id="nplcid11611" name="Z0.0">
+            <ocx:ReferenceLocation numericvalue="0.0" unit="Um" />
+          </ocx:RefPlane>
+        </ocx:ZRefPlanes>
+      </ocx:FrameTables>
+      <ocx:LocalCartesian>
+        <ocx:Origin>
+          <ocx:X numericvalue="0" unit="Um" />
+          <ocx:Y numericvalue="0" unit="Um" />
+          <ocx:Z numericvalue="0" unit="Um" />
+        </ocx:Origin>
+        <ocx:PrimaryAxis x="1" y="0" z="0" />
+        <ocx:SecondaryAxis x="0" y="1" z="0" />
+      </ocx:LocalCartesian>
+    </ocx:CoordinateSystem>
+  </ocx:Vessel>
+
+</ocx:ocxXML>

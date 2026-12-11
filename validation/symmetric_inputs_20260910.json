@@ -1,0 +1,3804 @@
+{
+  "cases": [
+    {
+      "source_format": "ocx",
+      "source_sha256": "0e8eb9c6648fe55910da318fe95cebc05cd85e6f56559431e47762ffd9c2f9fc",
+      "closed_solids": 15,
+      "faces": 266,
+      "parameters": {
+        "version": 1,
+        "z": {
+          "planes": [
+            {
+              "from": 5195.0,
+              "to": 5295.0
+            }
+          ]
+        },
+        "y": {
+          "planes": [
+            {
+              "from": -20370.0,
+              "to": -20470.0
+            },
+            {
+              "from": 20370.0,
+              "to": 20470.0
+            }
+          ],
+          "symmetric": true
+        }
+      },
+      "reimport_both_formats": true,
+      "independence_checks": {
+        "reference_planes": [
+          {
+            "axis": "x",
+            "source_mm": -16000.0,
+            "expected_mm": -16000.0,
+            "actual_mm": -16000.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": -15200.0,
+            "expected_mm": -15200.0,
+            "actual_mm": -15200.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": -14400.0,
+            "expected_mm": -14400.0,
+            "actual_mm": -14400.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": -13600.0,
+            "expected_mm": -13600.0,
+            "actual_mm": -13600.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": -12800.0,
+            "expected_mm": -12800.0,
+            "actual_mm": -12800.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": -12000.0,
+            "expected_mm": -12000.0,
+            "actual_mm": -12000.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": -11200.0,
+            "expected_mm": -11200.0,
+            "actual_mm": -11200.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": -10400.0,
+            "expected_mm": -10400.0,
+            "actual_mm": -10400.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": -9600.0,
+            "expected_mm": -9600.0,
+            "actual_mm": -9600.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": -8800.0,
+            "expected_mm": -8800.0,
+            "actual_mm": -8800.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": -8000.0,
+            "expected_mm": -8000.0,
+            "actual_mm": -8000.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": -7200.0,
+            "expected_mm": -7200.0,
+            "actual_mm": -7200.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": -6400.0,
+            "expected_mm": -6400.0,
+            "actual_mm": -6400.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": -5600.0,
+            "expected_mm": -5600.0,
+            "actual_mm": -5600.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": -4800.0,
+            "expected_mm": -4800.0,
+            "actual_mm": -4800.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": -4000.0,
+            "expected_mm": -4000.0,
+            "actual_mm": -4000.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": -3200.0,
+            "expected_mm": -3200.0,
+            "actual_mm": -3200.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": -2400.0,
+            "expected_mm": -2400.0,
+            "actual_mm": -2400.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": -1600.0,
+            "expected_mm": -1600.0,
+            "actual_mm": -1600.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": -800.0,
+            "expected_mm": -800.0,
+            "actual_mm": -800.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 0.0,
+            "expected_mm": 0.0,
+            "actual_mm": 0.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 800.0,
+            "expected_mm": 800.0,
+            "actual_mm": 800.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 1600.0,
+            "expected_mm": 1600.0,
+            "actual_mm": 1600.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 2400.0,
+            "expected_mm": 2400.0,
+            "actual_mm": 2400.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 3200.0,
+            "expected_mm": 3200.0,
+            "actual_mm": 3200.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 4000.0,
+            "expected_mm": 4000.0,
+            "actual_mm": 4000.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 4800.0,
+            "expected_mm": 4800.0,
+            "actual_mm": 4800.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 5600.0,
+            "expected_mm": 5600.0,
+            "actual_mm": 5600.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 6400.0,
+            "expected_mm": 6400.0,
+            "actual_mm": 6400.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 7200.0,
+            "expected_mm": 7200.0,
+            "actual_mm": 7200.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 8000.0,
+            "expected_mm": 8000.0,
+            "actual_mm": 8000.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 8800.0,
+            "expected_mm": 8800.0,
+            "actual_mm": 8800.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 9600.0,
+            "expected_mm": 9600.0,
+            "actual_mm": 9600.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 10361.0,
+            "expected_mm": 10361.0,
+            "actual_mm": 10361.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 11122.0,
+            "expected_mm": 11122.0,
+            "actual_mm": 11122.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 11883.0,
+            "expected_mm": 11883.0,
+            "actual_mm": 11883.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 12644.0,
+            "expected_mm": 12644.0,
+            "actual_mm": 12644.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 13405.0,
+            "expected_mm": 13405.0,
+            "actual_mm": 13405.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 14166.0,
+            "expected_mm": 14166.0,
+            "actual_mm": 14166.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 14927.0,
+            "expected_mm": 14927.0,
+            "actual_mm": 14927.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 15688.0,
+            "expected_mm": 15688.0,
+            "actual_mm": 15688.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 16502.0,
+            "expected_mm": 16502.0,
+            "actual_mm": 16502.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 17316.0,
+            "expected_mm": 17316.0,
+            "actual_mm": 17316.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 18130.0,
+            "expected_mm": 18130.0,
+            "actual_mm": 18130.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 18944.0,
+            "expected_mm": 18944.0,
+            "actual_mm": 18944.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 19758.0,
+            "expected_mm": 19758.0,
+            "actual_mm": 19758.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 20572.0,
+            "expected_mm": 20572.0,
+            "actual_mm": 20572.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 21386.0,
+            "expected_mm": 21386.0,
+            "actual_mm": 21386.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 22200.0,
+            "expected_mm": 22200.0,
+            "actual_mm": 22200.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 23175.0,
+            "expected_mm": 23175.0,
+            "actual_mm": 23175.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 24150.0,
+            "expected_mm": 24150.0,
+            "actual_mm": 24150.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 24911.0,
+            "expected_mm": 24911.0,
+            "actual_mm": 24911.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 25672.0,
+            "expected_mm": 25672.0,
+            "actual_mm": 25672.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 26433.0,
+            "expected_mm": 26433.0,
+            "actual_mm": 26433.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 27194.0,
+            "expected_mm": 27194.0,
+            "actual_mm": 27194.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 27955.0,
+            "expected_mm": 27955.0,
+            "actual_mm": 27955.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 28716.0,
+            "expected_mm": 28716.0,
+            "actual_mm": 28716.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 29477.0,
+            "expected_mm": 29477.0,
+            "actual_mm": 29477.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 30238.0,
+            "expected_mm": 30238.0,
+            "actual_mm": 30238.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 31052.0,
+            "expected_mm": 31052.0,
+            "actual_mm": 31052.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 31866.0,
+            "expected_mm": 31866.0,
+            "actual_mm": 31866.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 32680.0,
+            "expected_mm": 32680.0,
+            "actual_mm": 32680.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 33494.0,
+            "expected_mm": 33494.0,
+            "actual_mm": 33494.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 34308.0,
+            "expected_mm": 34308.0,
+            "actual_mm": 34308.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 35122.0,
+            "expected_mm": 35122.0,
+            "actual_mm": 35122.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 35936.0,
+            "expected_mm": 35936.0,
+            "actual_mm": 35936.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 36750.0,
+            "expected_mm": 36750.0,
+            "actual_mm": 36750.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 37725.0,
+            "expected_mm": 37725.0,
+            "actual_mm": 37725.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 38700.0,
+            "expected_mm": 38700.0,
+            "actual_mm": 38700.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 39461.0,
+            "expected_mm": 39461.0,
+            "actual_mm": 39461.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 40222.0,
+            "expected_mm": 40222.0,
+            "actual_mm": 40222.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 40983.0,
+            "expected_mm": 40983.0,
+            "actual_mm": 40983.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 41744.0,
+            "expected_mm": 41744.0,
+            "actual_mm": 41744.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 42505.0,
+            "expected_mm": 42505.0,
+            "actual_mm": 42505.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 43266.0,
+            "expected_mm": 43266.0,
+            "actual_mm": 43266.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 44027.0,
+            "expected_mm": 44027.0,
+            "actual_mm": 44027.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 44788.0,
+            "expected_mm": 44788.0,
+            "actual_mm": 44788.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 45602.0,
+            "expected_mm": 45602.0,
+            "actual_mm": 45602.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 46416.0,
+            "expected_mm": 46416.0,
+            "actual_mm": 46416.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 47230.0,
+            "expected_mm": 47230.0,
+            "actual_mm": 47230.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 48044.0,
+            "expected_mm": 48044.0,
+            "actual_mm": 48044.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 48858.0,
+            "expected_mm": 48858.0,
+            "actual_mm": 48858.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 49672.0,
+            "expected_mm": 49672.0,
+            "actual_mm": 49672.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 50486.0,
+            "expected_mm": 50486.0,
+            "actual_mm": 50486.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 51300.0,
+            "expected_mm": 51300.0,
+            "actual_mm": 51300.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 52200.0,
+            "expected_mm": 52200.0,
+            "actual_mm": 52200.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 53100.0,
+            "expected_mm": 53100.0,
+            "actual_mm": 53100.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 54000.0,
+            "expected_mm": 54000.0,
+            "actual_mm": 54000.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 54900.0,
+            "expected_mm": 54900.0,
+            "actual_mm": 54900.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 55800.0,
+            "expected_mm": 55800.0,
+            "actual_mm": 55800.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 56700.0,
+            "expected_mm": 56700.0,
+            "actual_mm": 56700.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 57600.0,
+            "expected_mm": 57600.0,
+            "actual_mm": 57600.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 58500.0,
+            "expected_mm": 58500.0,
+            "actual_mm": 58500.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 59400.0,
+            "expected_mm": 59400.0,
+            "actual_mm": 59400.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 60300.0,
+            "expected_mm": 60300.0,
+            "actual_mm": 60300.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 61200.0,
+            "expected_mm": 61200.0,
+            "actual_mm": 61200.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 62175.0,
+            "expected_mm": 62175.0,
+            "actual_mm": 62175.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 63150.0,
+            "expected_mm": 63150.0,
+            "actual_mm": 63150.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 63911.0,
+            "expected_mm": 63911.0,
+            "actual_mm": 63911.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 64672.0,
+            "expected_mm": 64672.0,
+            "actual_mm": 64672.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 65433.00000000001,
+            "expected_mm": 65433.00000000001,
+            "actual_mm": 65433.00000000001,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 66194.0,
+            "expected_mm": 66194.0,
+            "actual_mm": 66194.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 66955.0,
+            "expected_mm": 66955.0,
+            "actual_mm": 66955.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 67716.0,
+            "expected_mm": 67716.0,
+            "actual_mm": 67716.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 68477.0,
+            "expected_mm": 68477.0,
+            "actual_mm": 68477.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 69238.0,
+            "expected_mm": 69238.0,
+            "actual_mm": 69238.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 70052.0,
+            "expected_mm": 70052.0,
+            "actual_mm": 70052.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 70866.0,
+            "expected_mm": 70866.0,
+            "actual_mm": 70866.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 71680.0,
+            "expected_mm": 71680.0,
+            "actual_mm": 71680.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 72494.0,
+            "expected_mm": 72494.0,
+            "actual_mm": 72494.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 73308.0,
+            "expected_mm": 73308.0,
+            "actual_mm": 73308.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 74122.0,
+            "expected_mm": 74122.0,
+            "actual_mm": 74122.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 74936.0,
+            "expected_mm": 74936.0,
+            "actual_mm": 74936.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 75750.0,
+            "expected_mm": 75750.0,
+            "actual_mm": 75750.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 76725.0,
+            "expected_mm": 76725.0,
+            "actual_mm": 76725.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 77700.0,
+            "expected_mm": 77700.0,
+            "actual_mm": 77700.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 78750.0,
+            "expected_mm": 78750.0,
+            "actual_mm": 78750.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 79800.0,
+            "expected_mm": 79800.0,
+            "actual_mm": 79800.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 80850.0,
+            "expected_mm": 80850.0,
+            "actual_mm": 80850.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 81900.0,
+            "expected_mm": 81900.0,
+            "actual_mm": 81900.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 82950.0,
+            "expected_mm": 82950.0,
+            "actual_mm": 82950.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 84000.0,
+            "expected_mm": 84000.0,
+            "actual_mm": 84000.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 85050.0,
+            "expected_mm": 85050.0,
+            "actual_mm": 85050.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 86100.0,
+            "expected_mm": 86100.0,
+            "actual_mm": 86100.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 87150.0,
+            "expected_mm": 87150.0,
+            "actual_mm": 87150.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 88200.0,
+            "expected_mm": 88200.0,
+            "actual_mm": 88200.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 89250.0,
+            "expected_mm": 89250.0,
+            "actual_mm": 89250.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 90300.0,
+            "expected_mm": 90300.0,
+            "actual_mm": 90300.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 91275.0,
+            "expected_mm": 91275.0,
+            "actual_mm": 91275.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 92250.0,
+            "expected_mm": 92250.0,
+            "actual_mm": 92250.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 93300.0,
+            "expected_mm": 93300.0,
+            "actual_mm": 93300.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 94350.0,
+            "expected_mm": 94350.0,
+            "actual_mm": 94350.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 95400.0,
+            "expected_mm": 95400.0,
+            "actual_mm": 95400.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 96450.0,
+            "expected_mm": 96450.0,
+            "actual_mm": 96450.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 97500.0,
+            "expected_mm": 97500.0,
+            "actual_mm": 97500.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 98550.0,
+            "expected_mm": 98550.0,
+            "actual_mm": 98550.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 99600.0,
+            "expected_mm": 99600.0,
+            "actual_mm": 99600.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 100650.0,
+            "expected_mm": 100650.0,
+            "actual_mm": 100650.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 101700.0,
+            "expected_mm": 101700.0,
+            "actual_mm": 101700.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 102750.0,
+            "expected_mm": 102750.0,
+            "actual_mm": 102750.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 103800.0,
+            "expected_mm": 103800.0,
+            "actual_mm": 103800.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 104850.0,
+            "expected_mm": 104850.0,
+            "actual_mm": 104850.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 105825.0,
+            "expected_mm": 105825.0,
+            "actual_mm": 105825.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 106800.0,
+            "expected_mm": 106800.0,
+            "actual_mm": 106800.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 107850.0,
+            "expected_mm": 107850.0,
+            "actual_mm": 107850.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 108900.0,
+            "expected_mm": 108900.0,
+            "actual_mm": 108900.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 109950.0,
+            "expected_mm": 109950.0,
+            "actual_mm": 109950.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 111000.0,
+            "expected_mm": 111000.0,
+            "actual_mm": 111000.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 112050.0,
+            "expected_mm": 112050.0,
+            "actual_mm": 112050.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 113100.0,
+            "expected_mm": 113100.0,
+            "actual_mm": 113100.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 114150.0,
+            "expected_mm": 114150.0,
+            "actual_mm": 114150.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 115200.0,
+            "expected_mm": 115200.0,
+            "actual_mm": 115200.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 116250.0,
+            "expected_mm": 116250.0,
+            "actual_mm": 116250.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 117300.0,
+            "expected_mm": 117300.0,
+            "actual_mm": 117300.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 118350.0,
+            "expected_mm": 118350.0,
+            "actual_mm": 118350.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 119400.0,
+            "expected_mm": 119400.0,
+            "actual_mm": 119400.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 120375.0,
+            "expected_mm": 120375.0,
+            "actual_mm": 120375.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 121350.0,
+            "expected_mm": 121350.0,
+            "actual_mm": 121350.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 122400.0,
+            "expected_mm": 122400.0,
+            "actual_mm": 122400.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 123450.0,
+            "expected_mm": 123450.0,
+            "actual_mm": 123450.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 124500.0,
+            "expected_mm": 124500.0,
+            "actual_mm": 124500.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 125550.0,
+            "expected_mm": 125550.0,
+            "actual_mm": 125550.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 126600.0,
+            "expected_mm": 126600.0,
+            "actual_mm": 126600.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 127650.0,
+            "expected_mm": 127650.0,
+            "actual_mm": 127650.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 128699.99999999999,
+            "expected_mm": 128699.99999999999,
+            "actual_mm": 128699.99999999999,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 129750.0,
+            "expected_mm": 129750.0,
+            "actual_mm": 129750.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 130800.00000000001,
+            "expected_mm": 130800.00000000001,
+            "actual_mm": 130800.00000000001,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 131850.0,
+            "expected_mm": 131850.0,
+            "actual_mm": 131850.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 132900.0,
+            "expected_mm": 132900.0,
+            "actual_mm": 132900.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 133950.0,
+            "expected_mm": 133950.0,
+            "actual_mm": 133950.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 134925.0,
+            "expected_mm": 134925.0,
+            "actual_mm": 134925.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 135900.0,
+            "expected_mm": 135900.0,
+            "actual_mm": 135900.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 136950.0,
+            "expected_mm": 136950.0,
+            "actual_mm": 136950.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 138000.0,
+            "expected_mm": 138000.0,
+            "actual_mm": 138000.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 139050.0,
+            "expected_mm": 139050.0,
+            "actual_mm": 139050.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 140100.0,
+            "expected_mm": 140100.0,
+            "actual_mm": 140100.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 141150.0,
+            "expected_mm": 141150.0,
+            "actual_mm": 141150.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 142200.0,
+            "expected_mm": 142200.0,
+            "actual_mm": 142200.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 143250.0,
+            "expected_mm": 143250.0,
+            "actual_mm": 143250.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 144300.0,
+            "expected_mm": 144300.0,
+            "actual_mm": 144300.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 145350.0,
+            "expected_mm": 145350.0,
+            "actual_mm": 145350.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 146400.0,
+            "expected_mm": 146400.0,
+            "actual_mm": 146400.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 147450.0,
+            "expected_mm": 147450.0,
+            "actual_mm": 147450.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 148500.0,
+            "expected_mm": 148500.0,
+            "actual_mm": 148500.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 149475.0,
+            "expected_mm": 149475.0,
+            "actual_mm": 149475.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 150450.0,
+            "expected_mm": 150450.0,
+            "actual_mm": 150450.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 151500.0,
+            "expected_mm": 151500.0,
+            "actual_mm": 151500.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 152550.0,
+            "expected_mm": 152550.0,
+            "actual_mm": 152550.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 153600.0,
+            "expected_mm": 153600.0,
+            "actual_mm": 153600.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 154650.0,
+            "expected_mm": 154650.0,
+            "actual_mm": 154650.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 155700.0,
+            "expected_mm": 155700.0,
+            "actual_mm": 155700.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 156750.0,
+            "expected_mm": 156750.0,
+            "actual_mm": 156750.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 157800.0,
+            "expected_mm": 157800.0,
+            "actual_mm": 157800.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 158850.0,
+            "expected_mm": 158850.0,
+            "actual_mm": 158850.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 159900.0,
+            "expected_mm": 159900.0,
+            "actual_mm": 159900.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 160950.0,
+            "expected_mm": 160950.0,
+            "actual_mm": 160950.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 162000.0,
+            "expected_mm": 162000.0,
+            "actual_mm": 162000.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 163050.0,
+            "expected_mm": 163050.0,
+            "actual_mm": 163050.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 164025.0,
+            "expected_mm": 164025.0,
+            "actual_mm": 164025.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 165000.0,
+            "expected_mm": 165000.0,
+            "actual_mm": 165000.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 166050.0,
+            "expected_mm": 166050.0,
+            "actual_mm": 166050.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 167100.0,
+            "expected_mm": 167100.0,
+            "actual_mm": 167100.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 168150.0,
+            "expected_mm": 168150.0,
+            "actual_mm": 168150.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 169200.0,
+            "expected_mm": 169200.0,
+            "actual_mm": 169200.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 170250.0,
+            "expected_mm": 170250.0,
+            "actual_mm": 170250.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 171300.0,
+            "expected_mm": 171300.0,
+            "actual_mm": 171300.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 172350.0,
+            "expected_mm": 172350.0,
+            "actual_mm": 172350.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 173400.0,
+            "expected_mm": 173400.0,
+            "actual_mm": 173400.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 174450.0,
+            "expected_mm": 174450.0,
+            "actual_mm": 174450.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 175500.0,
+            "expected_mm": 175500.0,
+            "actual_mm": 175500.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 176550.0,
+            "expected_mm": 176550.0,
+            "actual_mm": 176550.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 177600.0,
+            "expected_mm": 177600.0,
+            "actual_mm": 177600.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 178113.0,
+            "expected_mm": 178113.0,
+            "actual_mm": 178113.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 178575.0,
+            "expected_mm": 178575.0,
+            "actual_mm": 178575.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 179550.0,
+            "expected_mm": 179550.0,
+            "actual_mm": 179550.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 180600.0,
+            "expected_mm": 180600.0,
+            "actual_mm": 180600.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 181650.0,
+            "expected_mm": 181650.0,
+            "actual_mm": 181650.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 182700.0,
+            "expected_mm": 182700.0,
+            "actual_mm": 182700.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 183750.0,
+            "expected_mm": 183750.0,
+            "actual_mm": 183750.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 184800.0,
+            "expected_mm": 184800.0,
+            "actual_mm": 184800.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 185850.0,
+            "expected_mm": 185850.0,
+            "actual_mm": 185850.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 186900.0,
+            "expected_mm": 186900.0,
+            "actual_mm": 186900.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 187950.0,
+            "expected_mm": 187950.0,
+            "actual_mm": 187950.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 189000.0,
+            "expected_mm": 189000.0,
+            "actual_mm": 189000.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 190050.0,
+            "expected_mm": 190050.0,
+            "actual_mm": 190050.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 191100.0,
+            "expected_mm": 191100.0,
+            "actual_mm": 191100.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 192150.0,
+            "expected_mm": 192150.0,
+            "actual_mm": 192150.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 193125.0,
+            "expected_mm": 193125.0,
+            "actual_mm": 193125.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 194100.0,
+            "expected_mm": 194100.0,
+            "actual_mm": 194100.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 195150.0,
+            "expected_mm": 195150.0,
+            "actual_mm": 195150.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 196200.0,
+            "expected_mm": 196200.0,
+            "actual_mm": 196200.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 197250.0,
+            "expected_mm": 197250.0,
+            "actual_mm": 197250.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 198300.0,
+            "expected_mm": 198300.0,
+            "actual_mm": 198300.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 199350.0,
+            "expected_mm": 199350.0,
+            "actual_mm": 199350.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 200400.0,
+            "expected_mm": 200400.0,
+            "actual_mm": 200400.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 201450.0,
+            "expected_mm": 201450.0,
+            "actual_mm": 201450.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 202500.0,
+            "expected_mm": 202500.0,
+            "actual_mm": 202500.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 203550.0,
+            "expected_mm": 203550.0,
+            "actual_mm": 203550.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 204600.0,
+            "expected_mm": 204600.0,
+            "actual_mm": 204600.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 205650.0,
+            "expected_mm": 205650.0,
+            "actual_mm": 205650.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 206700.0,
+            "expected_mm": 206700.0,
+            "actual_mm": 206700.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 207675.0,
+            "expected_mm": 207675.0,
+            "actual_mm": 207675.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 208650.0,
+            "expected_mm": 208650.0,
+            "actual_mm": 208650.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 209700.0,
+            "expected_mm": 209700.0,
+            "actual_mm": 209700.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 210750.0,
+            "expected_mm": 210750.0,
+            "actual_mm": 210750.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 211800.0,
+            "expected_mm": 211800.0,
+            "actual_mm": 211800.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 212850.0,
+            "expected_mm": 212850.0,
+            "actual_mm": 212850.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 213900.0,
+            "expected_mm": 213900.0,
+            "actual_mm": 213900.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 214950.0,
+            "expected_mm": 214950.0,
+            "actual_mm": 214950.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 216000.0,
+            "expected_mm": 216000.0,
+            "actual_mm": 216000.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 217050.0,
+            "expected_mm": 217050.0,
+            "actual_mm": 217050.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 218100.0,
+            "expected_mm": 218100.0,
+            "actual_mm": 218100.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 219150.0,
+            "expected_mm": 219150.0,
+            "actual_mm": 219150.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 220200.0,
+            "expected_mm": 220200.0,
+            "actual_mm": 220200.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 221250.0,
+            "expected_mm": 221250.0,
+            "actual_mm": 221250.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 222425.0,
+            "expected_mm": 222425.0,
+            "actual_mm": 222425.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 223600.0,
+            "expected_mm": 223600.0,
+            "actual_mm": 223600.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 224650.0,
+            "expected_mm": 224650.0,
+            "actual_mm": 224650.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 225700.0,
+            "expected_mm": 225700.0,
+            "actual_mm": 225700.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 226750.0,
+            "expected_mm": 226750.0,
+            "actual_mm": 226750.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 227800.0,
+            "expected_mm": 227800.0,
+            "actual_mm": 227800.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 228850.0,
+            "expected_mm": 228850.0,
+            "actual_mm": 228850.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 229900.0,
+            "expected_mm": 229900.0,
+            "actual_mm": 229900.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 230950.0,
+            "expected_mm": 230950.0,
+            "actual_mm": 230950.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 232000.0,
+            "expected_mm": 232000.0,
+            "actual_mm": 232000.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 233050.0,
+            "expected_mm": 233050.0,
+            "actual_mm": 233050.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 234100.0,
+            "expected_mm": 234100.0,
+            "actual_mm": 234100.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 235150.0,
+            "expected_mm": 235150.0,
+            "actual_mm": 235150.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 236200.0,
+            "expected_mm": 236200.0,
+            "actual_mm": 236200.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 237250.0,
+            "expected_mm": 237250.0,
+            "actual_mm": 237250.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 238300.0,
+            "expected_mm": 238300.0,
+            "actual_mm": 238300.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 239220.0,
+            "expected_mm": 239220.0,
+            "actual_mm": 239220.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 240140.0,
+            "expected_mm": 240140.0,
+            "actual_mm": 240140.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 241060.0,
+            "expected_mm": 241060.0,
+            "actual_mm": 241060.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 241980.0,
+            "expected_mm": 241980.0,
+            "actual_mm": 241980.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 242900.0,
+            "expected_mm": 242900.0,
+            "actual_mm": 242900.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 243820.0,
+            "expected_mm": 243820.0,
+            "actual_mm": 243820.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 244740.0,
+            "expected_mm": 244740.0,
+            "actual_mm": 244740.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 245660.0,
+            "expected_mm": 245660.0,
+            "actual_mm": 245660.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 246580.0,
+            "expected_mm": 246580.0,
+            "actual_mm": 246580.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 247500.0,
+            "expected_mm": 247500.0,
+            "actual_mm": 247500.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 248475.0,
+            "expected_mm": 248475.0,
+            "actual_mm": 248475.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 249450.0,
+            "expected_mm": 249450.0,
+            "actual_mm": 249450.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 250264.0,
+            "expected_mm": 250264.0,
+            "actual_mm": 250264.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 251078.0,
+            "expected_mm": 251078.0,
+            "actual_mm": 251078.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 251892.0,
+            "expected_mm": 251892.0,
+            "actual_mm": 251892.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 252706.0,
+            "expected_mm": 252706.0,
+            "actual_mm": 252706.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 253520.0,
+            "expected_mm": 253520.0,
+            "actual_mm": 253520.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 254334.0,
+            "expected_mm": 254334.0,
+            "actual_mm": 254334.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 255148.0,
+            "expected_mm": 255148.0,
+            "actual_mm": 255148.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 255962.0,
+            "expected_mm": 255962.0,
+            "actual_mm": 255962.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 256723.0,
+            "expected_mm": 256723.0,
+            "actual_mm": 256723.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 257483.99999999997,
+            "expected_mm": 257483.99999999997,
+            "actual_mm": 257483.99999999997,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 258245.0,
+            "expected_mm": 258245.0,
+            "actual_mm": 258245.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 259005.99999999997,
+            "expected_mm": 259005.99999999997,
+            "actual_mm": 259005.99999999997,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 259767.0,
+            "expected_mm": 259767.0,
+            "actual_mm": 259767.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 260528.00000000003,
+            "expected_mm": 260528.00000000003,
+            "actual_mm": 260528.00000000003,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 261289.0,
+            "expected_mm": 261289.0,
+            "actual_mm": 261289.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 262050.0,
+            "expected_mm": 262050.0,
+            "actual_mm": 262050.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 263025.0,
+            "expected_mm": 263025.0,
+            "actual_mm": 263025.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 264000.0,
+            "expected_mm": 264000.0,
+            "actual_mm": 264000.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 264814.0,
+            "expected_mm": 264814.0,
+            "actual_mm": 264814.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 265628.0,
+            "expected_mm": 265628.0,
+            "actual_mm": 265628.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 266442.0,
+            "expected_mm": 266442.0,
+            "actual_mm": 266442.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 267256.0,
+            "expected_mm": 267256.0,
+            "actual_mm": 267256.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 268070.0,
+            "expected_mm": 268070.0,
+            "actual_mm": 268070.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 268884.0,
+            "expected_mm": 268884.0,
+            "actual_mm": 268884.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 269698.0,
+            "expected_mm": 269698.0,
+            "actual_mm": 269698.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 270512.0,
+            "expected_mm": 270512.0,
+            "actual_mm": 270512.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 271273.0,
+            "expected_mm": 271273.0,
+            "actual_mm": 271273.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 272034.0,
+            "expected_mm": 272034.0,
+            "actual_mm": 272034.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 272795.0,
+            "expected_mm": 272795.0,
+            "actual_mm": 272795.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 273556.0,
+            "expected_mm": 273556.0,
+            "actual_mm": 273556.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 274317.0,
+            "expected_mm": 274317.0,
+            "actual_mm": 274317.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 275078.0,
+            "expected_mm": 275078.0,
+            "actual_mm": 275078.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 275839.0,
+            "expected_mm": 275839.0,
+            "actual_mm": 275839.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 276600.0,
+            "expected_mm": 276600.0,
+            "actual_mm": 276600.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 277575.0,
+            "expected_mm": 277575.0,
+            "actual_mm": 277575.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 278550.0,
+            "expected_mm": 278550.0,
+            "actual_mm": 278550.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 279364.0,
+            "expected_mm": 279364.0,
+            "actual_mm": 279364.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 280178.0,
+            "expected_mm": 280178.0,
+            "actual_mm": 280178.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 280992.0,
+            "expected_mm": 280992.0,
+            "actual_mm": 280992.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 281806.0,
+            "expected_mm": 281806.0,
+            "actual_mm": 281806.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 282620.0,
+            "expected_mm": 282620.0,
+            "actual_mm": 282620.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 283434.0,
+            "expected_mm": 283434.0,
+            "actual_mm": 283434.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 284248.0,
+            "expected_mm": 284248.0,
+            "actual_mm": 284248.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 285062.0,
+            "expected_mm": 285062.0,
+            "actual_mm": 285062.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 285823.0,
+            "expected_mm": 285823.0,
+            "actual_mm": 285823.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 286584.0,
+            "expected_mm": 286584.0,
+            "actual_mm": 286584.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 287345.0,
+            "expected_mm": 287345.0,
+            "actual_mm": 287345.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 288106.0,
+            "expected_mm": 288106.0,
+            "actual_mm": 288106.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 288867.0,
+            "expected_mm": 288867.0,
+            "actual_mm": 288867.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 289628.0,
+            "expected_mm": 289628.0,
+            "actual_mm": 289628.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 290389.0,
+            "expected_mm": 290389.0,
+            "actual_mm": 290389.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 291150.0,
+            "expected_mm": 291150.0,
+            "actual_mm": 291150.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 292125.0,
+            "expected_mm": 292125.0,
+            "actual_mm": 292125.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 293100.0,
+            "expected_mm": 293100.0,
+            "actual_mm": 293100.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 293914.0,
+            "expected_mm": 293914.0,
+            "actual_mm": 293914.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 294728.0,
+            "expected_mm": 294728.0,
+            "actual_mm": 294728.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 295542.0,
+            "expected_mm": 295542.0,
+            "actual_mm": 295542.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 296356.0,
+            "expected_mm": 296356.0,
+            "actual_mm": 296356.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 297170.0,
+            "expected_mm": 297170.0,
+            "actual_mm": 297170.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 297984.0,
+            "expected_mm": 297984.0,
+            "actual_mm": 297984.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 298798.0,
+            "expected_mm": 298798.0,
+            "actual_mm": 298798.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 299612.0,
+            "expected_mm": 299612.0,
+            "actual_mm": 299612.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 300373.0,
+            "expected_mm": 300373.0,
+            "actual_mm": 300373.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 301134.0,
+            "expected_mm": 301134.0,
+            "actual_mm": 301134.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 301895.0,
+            "expected_mm": 301895.0,
+            "actual_mm": 301895.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 302656.0,
+            "expected_mm": 302656.0,
+            "actual_mm": 302656.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 303417.0,
+            "expected_mm": 303417.0,
+            "actual_mm": 303417.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 304178.0,
+            "expected_mm": 304178.0,
+            "actual_mm": 304178.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 304939.0,
+            "expected_mm": 304939.0,
+            "actual_mm": 304939.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 305700.0,
+            "expected_mm": 305700.0,
+            "actual_mm": 305700.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 306675.0,
+            "expected_mm": 306675.0,
+            "actual_mm": 306675.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 307650.0,
+            "expected_mm": 307650.0,
+            "actual_mm": 307650.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 308464.0,
+            "expected_mm": 308464.0,
+            "actual_mm": 308464.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 309278.0,
+            "expected_mm": 309278.0,
+            "actual_mm": 309278.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 310092.0,
+            "expected_mm": 310092.0,
+            "actual_mm": 310092.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 310906.0,
+            "expected_mm": 310906.0,
+            "actual_mm": 310906.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 311720.0,
+            "expected_mm": 311720.0,
+            "actual_mm": 311720.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 312534.0,
+            "expected_mm": 312534.0,
+            "actual_mm": 312534.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 313348.0,
+            "expected_mm": 313348.0,
+            "actual_mm": 313348.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 314162.0,
+            "expected_mm": 314162.0,
+            "actual_mm": 314162.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 314923.0,
+            "expected_mm": 314923.0,
+            "actual_mm": 314923.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 315684.0,
+            "expected_mm": 315684.0,
+            "actual_mm": 315684.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 316445.0,
+            "expected_mm": 316445.0,
+            "actual_mm": 316445.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 317206.0,
+            "expected_mm": 317206.0,
+            "actual_mm": 317206.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 317967.0,
+            "expected_mm": 317967.0,
+            "actual_mm": 317967.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 318728.0,
+            "expected_mm": 318728.0,
+            "actual_mm": 318728.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 319489.0,
+            "expected_mm": 319489.0,
+            "actual_mm": 319489.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 320250.0,
+            "expected_mm": 320250.0,
+            "actual_mm": 320250.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 321225.0,
+            "expected_mm": 321225.0,
+            "actual_mm": 321225.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 322200.0,
+            "expected_mm": 322200.0,
+            "actual_mm": 322200.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 323014.0,
+            "expected_mm": 323014.0,
+            "actual_mm": 323014.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 323828.0,
+            "expected_mm": 323828.0,
+            "actual_mm": 323828.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 324642.0,
+            "expected_mm": 324642.0,
+            "actual_mm": 324642.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 325456.0,
+            "expected_mm": 325456.0,
+            "actual_mm": 325456.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 326270.0,
+            "expected_mm": 326270.0,
+            "actual_mm": 326270.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 327084.0,
+            "expected_mm": 327084.0,
+            "actual_mm": 327084.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 327898.0,
+            "expected_mm": 327898.0,
+            "actual_mm": 327898.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 328712.0,
+            "expected_mm": 328712.0,
+            "actual_mm": 328712.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 329473.0,
+            "expected_mm": 329473.0,
+            "actual_mm": 329473.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 330234.0,
+            "expected_mm": 330234.0,
+            "actual_mm": 330234.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 330995.0,
+            "expected_mm": 330995.0,
+            "actual_mm": 330995.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 331756.0,
+            "expected_mm": 331756.0,
+            "actual_mm": 331756.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 332517.0,
+            "expected_mm": 332517.0,
+            "actual_mm": 332517.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 333278.0,
+            "expected_mm": 333278.0,
+            "actual_mm": 333278.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 334039.0,
+            "expected_mm": 334039.0,
+            "actual_mm": 334039.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 334800.0,
+            "expected_mm": 334800.0,
+            "actual_mm": 334800.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 335675.0,
+            "expected_mm": 335675.0,
+            "actual_mm": 335675.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 336550.0,
+            "expected_mm": 336550.0,
+            "actual_mm": 336550.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 337350.0,
+            "expected_mm": 337350.0,
+            "actual_mm": 337350.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 338150.0,
+            "expected_mm": 338150.0,
+            "actual_mm": 338150.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 338950.0,
+            "expected_mm": 338950.0,
+            "actual_mm": 338950.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 339750.0,
+            "expected_mm": 339750.0,
+            "actual_mm": 339750.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 340550.0,
+            "expected_mm": 340550.0,
+            "actual_mm": 340550.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 341350.0,
+            "expected_mm": 341350.0,
+            "actual_mm": 341350.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 342150.0,
+            "expected_mm": 342150.0,
+            "actual_mm": 342150.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 342950.0,
+            "expected_mm": 342950.0,
+            "actual_mm": 342950.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 343750.0,
+            "expected_mm": 343750.0,
+            "actual_mm": 343750.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 344550.0,
+            "expected_mm": 344550.0,
+            "actual_mm": 344550.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 345350.0,
+            "expected_mm": 345350.0,
+            "actual_mm": 345350.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 346150.0,
+            "expected_mm": 346150.0,
+            "actual_mm": 346150.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 346950.0,
+            "expected_mm": 346950.0,
+            "actual_mm": 346950.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 347750.0,
+            "expected_mm": 347750.0,
+            "actual_mm": 347750.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 348550.0,
+            "expected_mm": 348550.0,
+            "actual_mm": 348550.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 349350.0,
+            "expected_mm": 349350.0,
+            "actual_mm": 349350.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 350150.0,
+            "expected_mm": 350150.0,
+            "actual_mm": 350150.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 350950.0,
+            "expected_mm": 350950.0,
+            "actual_mm": 350950.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 351750.0,
+            "expected_mm": 351750.0,
+            "actual_mm": 351750.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 352550.0,
+            "expected_mm": 352550.0,
+            "actual_mm": 352550.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 353350.0,
+            "expected_mm": 353350.0,
+            "actual_mm": 353350.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 354150.0,
+            "expected_mm": 354150.0,
+            "actual_mm": 354150.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 354950.0,
+            "expected_mm": 354950.0,
+            "actual_mm": 354950.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 355750.0,
+            "expected_mm": 355750.0,
+            "actual_mm": 355750.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 356550.0,
+            "expected_mm": 356550.0,
+            "actual_mm": 356550.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 357350.0,
+            "expected_mm": 357350.0,
+            "actual_mm": 357350.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 358150.0,
+            "expected_mm": 358150.0,
+            "actual_mm": 358150.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 358950.0,
+            "expected_mm": 358950.0,
+            "actual_mm": 358950.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 359750.0,
+            "expected_mm": 359750.0,
+            "actual_mm": 359750.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 360550.0,
+            "expected_mm": 360550.0,
+            "actual_mm": 360550.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 361350.0,
+            "expected_mm": 361350.0,
+            "actual_mm": 361350.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 362150.0,
+            "expected_mm": 362150.0,
+            "actual_mm": 362150.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 362950.0,
+            "expected_mm": 362950.0,
+            "actual_mm": 362950.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 363750.0,
+            "expected_mm": 363750.0,
+            "actual_mm": 363750.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 364550.0,
+            "expected_mm": 364550.0,
+            "actual_mm": 364550.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 365350.0,
+            "expected_mm": 365350.0,
+            "actual_mm": 365350.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 366150.0,
+            "expected_mm": 366150.0,
+            "actual_mm": 366150.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 366950.0,
+            "expected_mm": 366950.0,
+            "actual_mm": 366950.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 367750.0,
+            "expected_mm": 367750.0,
+            "actual_mm": 367750.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 368550.0,
+            "expected_mm": 368550.0,
+            "actual_mm": 368550.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 369350.0,
+            "expected_mm": 369350.0,
+            "actual_mm": 369350.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 370150.0,
+            "expected_mm": 370150.0,
+            "actual_mm": 370150.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 370950.0,
+            "expected_mm": 370950.0,
+            "actual_mm": 370950.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 371750.0,
+            "expected_mm": 371750.0,
+            "actual_mm": 371750.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 372550.0,
+            "expected_mm": 372550.0,
+            "actual_mm": 372550.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 138890.0,
+            "expected_mm": 138890.0,
+            "actual_mm": 138890.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 202780.0,
+            "expected_mm": 202780.0,
+            "actual_mm": 202780.0,
+            "changed": false
+          },
+          {
+            "axis": "x",
+            "source_mm": 176800.0,
+            "expected_mm": 176800.0,
+            "actual_mm": 176800.0,
+            "changed": false
+          },
+          {
+            "axis": "y",
+            "source_mm": -8260.0,
+            "expected_mm": -8260.0,
+            "actual_mm": -8260.0,
+            "changed": false
+          },
+          {
+            "axis": "y",
+            "source_mm": 20370.0,
+            "expected_mm": 20470.0,
+            "actual_mm": 20470.0,
+            "changed": true
+          },
+          {
+            "axis": "y",
+            "source_mm": 17850.0,
+            "expected_mm": 17850.0,
+            "actual_mm": 17850.0,
+            "changed": false
+          },
+          {
+            "axis": "y",
+            "source_mm": 15330.0,
+            "expected_mm": 15330.0,
+            "actual_mm": 15330.0,
+            "changed": false
+          },
+          {
+            "axis": "y",
+            "source_mm": 12810.0,
+            "expected_mm": 12810.0,
+            "actual_mm": 12810.0,
+            "changed": false
+          },
+          {
+            "axis": "y",
+            "source_mm": 10290.0,
+            "expected_mm": 10290.0,
+            "actual_mm": 10290.0,
+            "changed": false
+          },
+          {
+            "axis": "y",
+            "source_mm": 7770.0,
+            "expected_mm": 7770.0,
+            "actual_mm": 7770.0,
+            "changed": false
+          },
+          {
+            "axis": "y",
+            "source_mm": 5250.0,
+            "expected_mm": 5250.0,
+            "actual_mm": 5250.0,
+            "changed": false
+          },
+          {
+            "axis": "y",
+            "source_mm": 2730.0,
+            "expected_mm": 2730.0,
+            "actual_mm": 2730.0,
+            "changed": false
+          },
+          {
+            "axis": "y",
+            "source_mm": 0.0,
+            "expected_mm": 0.0,
+            "actual_mm": 0.0,
+            "changed": false
+          },
+          {
+            "axis": "y",
+            "source_mm": -2730.0,
+            "expected_mm": -2730.0,
+            "actual_mm": -2730.0,
+            "changed": false
+          },
+          {
+            "axis": "y",
+            "source_mm": 23100.0,
+            "expected_mm": 23100.0,
+            "actual_mm": 23100.0,
+            "changed": false
+          },
+          {
+            "axis": "y",
+            "source_mm": -5250.0,
+            "expected_mm": -5250.0,
+            "actual_mm": -5250.0,
+            "changed": false
+          },
+          {
+            "axis": "y",
+            "source_mm": -7770.0,
+            "expected_mm": -7770.0,
+            "actual_mm": -7770.0,
+            "changed": false
+          },
+          {
+            "axis": "y",
+            "source_mm": 23900.0,
+            "expected_mm": 23900.0,
+            "actual_mm": 23900.0,
+            "changed": false
+          },
+          {
+            "axis": "z",
+            "source_mm": 30400.0,
+            "expected_mm": 30400.0,
+            "actual_mm": 30400.0,
+            "changed": false
+          },
+          {
+            "axis": "z",
+            "source_mm": 5195.0,
+            "expected_mm": 5295.0,
+            "actual_mm": 5295.0,
+            "changed": true
+          },
+          {
+            "axis": "z",
+            "source_mm": 2300.0,
+            "expected_mm": 2300.0,
+            "actual_mm": 2300.0,
+            "changed": false
+          },
+          {
+            "axis": "z",
+            "source_mm": 30300.0,
+            "expected_mm": 30300.0,
+            "actual_mm": 30300.0,
+            "changed": false
+          },
+          {
+            "axis": "z",
+            "source_mm": 22565.0,
+            "expected_mm": 22565.0,
+            "actual_mm": 22565.0,
+            "changed": false
+          },
+          {
+            "axis": "z",
+            "source_mm": 13880.0,
+            "expected_mm": 13880.0,
+            "actual_mm": 13880.0,
+            "changed": false
+          },
+          {
+            "axis": "z",
+            "source_mm": 32049.999999999996,
+            "expected_mm": 32049.999999999996,
+            "actual_mm": 32049.999999999996,
+            "changed": false
+          }
+        ],
+        "coordinate_faces": [
+          {
+            "axis": "x",
+            "position_mm": 177600.0,
+            "expected": 8,
+            "ocx_faces": 8,
+            "igs_faces": 8
+          },
+          {
+            "axis": "x",
+            "position_mm": 206700.0,
+            "expected": 4,
+            "ocx_faces": 4,
+            "igs_faces": 4
+          },
+          {
+            "axis": "x",
+            "position_mm": 148500.0,
+            "expected": 8,
+            "ocx_faces": 8,
+            "igs_faces": 8
+          },
+          {
+            "axis": "x",
+            "position_mm": 119400.0,
+            "expected": 4,
+            "ocx_faces": 4,
+            "igs_faces": 4
+          },
+          {
+            "axis": "x",
+            "position_mm": 72494.0,
+            "expected": 1,
+            "ocx_faces": 1,
+            "igs_faces": 1
+          },
+          {
+            "axis": "x",
+            "position_mm": 75750.0,
+            "expected": 2,
+            "ocx_faces": 2,
+            "igs_faces": 2
+          },
+          {
+            "axis": "x",
+            "position_mm": 307650.0,
+            "expected": 1,
+            "ocx_faces": 1,
+            "igs_faces": 1
+          },
+          {
+            "axis": "x",
+            "position_mm": 249450.0,
+            "expected": 2,
+            "ocx_faces": 2,
+            "igs_faces": 2
+          },
+          {
+            "axis": "x",
+            "position_mm": 9600.0,
+            "expected": 2,
+            "ocx_faces": 2,
+            "igs_faces": 2
+          },
+          {
+            "axis": "y",
+            "position_mm": 25499.9,
+            "expected": 5,
+            "ocx_faces": 5,
+            "igs_faces": 5
+          },
+          {
+            "axis": "y",
+            "position_mm": 2730.0,
+            "expected": 4,
+            "ocx_faces": 4,
+            "igs_faces": 4
+          },
+          {
+            "axis": "y",
+            "position_mm": 20470.0,
+            "expected": 10,
+            "ocx_faces": 10,
+            "igs_faces": 10
+          },
+          {
+            "axis": "y",
+            "position_mm": -2730.0,
+            "expected": 4,
+            "ocx_faces": 4,
+            "igs_faces": 4
+          },
+          {
+            "axis": "y",
+            "position_mm": -25499.9,
+            "expected": 5,
+            "ocx_faces": 5,
+            "igs_faces": 5
+          },
+          {
+            "axis": "y",
+            "position_mm": -20470.0,
+            "expected": 10,
+            "ocx_faces": 10,
+            "igs_faces": 10
+          },
+          {
+            "axis": "y",
+            "position_mm": 23100.0,
+            "expected": 45,
+            "ocx_faces": 45,
+            "igs_faces": 45
+          },
+          {
+            "axis": "y",
+            "position_mm": -23100.0,
+            "expected": 45,
+            "ocx_faces": 45,
+            "igs_faces": 45
+          },
+          {
+            "axis": "y",
+            "position_mm": -5250.0,
+            "expected": 1,
+            "ocx_faces": 1,
+            "igs_faces": 1
+          },
+          {
+            "axis": "y",
+            "position_mm": 5250.0,
+            "expected": 1,
+            "ocx_faces": 1,
+            "igs_faces": 1
+          },
+          {
+            "axis": "y",
+            "position_mm": 25500.0,
+            "expected": 3,
+            "ocx_faces": 3,
+            "igs_faces": 3
+          },
+          {
+            "axis": "y",
+            "position_mm": -25500.0,
+            "expected": 3,
+            "ocx_faces": 3,
+            "igs_faces": 3
+          },
+          {
+            "axis": "z",
+            "position_mm": 0.0,
+            "expected": 13,
+            "ocx_faces": 13,
+            "igs_faces": 13
+          },
+          {
+            "axis": "z",
+            "position_mm": 2300.0,
+            "expected": 25,
+            "ocx_faces": 25,
+            "igs_faces": 25
+          },
+          {
+            "axis": "z",
+            "position_mm": 5295.0,
+            "expected": 16,
+            "ocx_faces": 16,
+            "igs_faces": 16
+          },
+          {
+            "axis": "z",
+            "position_mm": 22565.0,
+            "expected": 8,
+            "ocx_faces": 8,
+            "igs_faces": 8
+          },
+          {
+            "axis": "z",
+            "position_mm": 23530.0,
+            "expected": 2,
+            "ocx_faces": 2,
+            "igs_faces": 2
+          }
+        ],
+        "passed": true
+      },
+      "ocx_format": {
+        "root_name": "ocx:ocxXML",
+        "schema_version": "3.1.0",
+        "namespaces": {
+          "xmlns:ocx": "https://3docx.org/fileadmin//ocx_schema//V310//OCX_Schema.xsd",
+          "xmlns:xsi": "http://www.w3.org/2001/XMLSchema-instance",
+          "xmlns:unitsml": "urn:oasis:names:tc:unitsml:schema:xsd:UnitsMLSchema_lite-0.9.18"
+        },
+        "structure_preserved": true,
+        "ids_units_and_metadata_preserved": true,
+        "changed_attributes": 8398
+      },
+      "import": null,
+      "tolerance_mm": 1.0,
+      "warning_count": 12
+    },
+    {
+      "source_format": "iges",
+      "source_sha256": "b861100026190efce827f07a766488c5929da128faec5650fa22cc6d188d4ff4",
+      "closed_solids": 15,
+      "faces": 266,
+      "parameters": {
+        "version": 1,
+        "z": {
+          "planes": [
+            {
+              "from": 5195.0,
+              "to": 5295.0
+            }
+          ]
+        },
+        "y": {
+          "planes": [
+            {
+              "from": -20370.0,
+              "to": -20470.0
+            },
+            {
+              "from": 20370.0,
+              "to": 20470.0
+            }
+          ],
+          "symmetric": true
+        }
+      },
+      "reimport_both_formats": true,
+      "independence_checks": {
+        "reference_planes": [],
+        "coordinate_faces": [
+          {
+            "axis": "x",
+            "position_mm": 177600.0,
+            "expected": 8,
+            "ocx_faces": 8,
+            "igs_faces": 8
+          },
+          {
+            "axis": "x",
+            "position_mm": 206700.0,
+            "expected": 4,
+            "ocx_faces": 4,
+            "igs_faces": 4
+          },
+          {
+            "axis": "x",
+            "position_mm": 148500.0,
+            "expected": 8,
+            "ocx_faces": 8,
+            "igs_faces": 8
+          },
+          {
+            "axis": "x",
+            "position_mm": 119400.0,
+            "expected": 4,
+            "ocx_faces": 4,
+            "igs_faces": 4
+          },
+          {
+            "axis": "x",
+            "position_mm": 72494.0,
+            "expected": 1,
+            "ocx_faces": 1,
+            "igs_faces": 1
+          },
+          {
+            "axis": "x",
+            "position_mm": 75750.0,
+            "expected": 2,
+            "ocx_faces": 2,
+            "igs_faces": 2
+          },
+          {
+            "axis": "x",
+            "position_mm": 307650.0,
+            "expected": 1,
+            "ocx_faces": 1,
+            "igs_faces": 1
+          },
+          {
+            "axis": "x",
+            "position_mm": 249450.0,
+            "expected": 2,
+            "ocx_faces": 2,
+            "igs_faces": 2
+          },
+          {
+            "axis": "x",
+            "position_mm": 9600.0,
+            "expected": 2,
+            "ocx_faces": 2,
+            "igs_faces": 2
+          },
+          {
+            "axis": "y",
+            "position_mm": 25499.9,
+            "expected": 5,
+            "ocx_faces": 5,
+            "igs_faces": 5
+          },
+          {
+            "axis": "y",
+            "position_mm": 2730.0,
+            "expected": 4,
+            "ocx_faces": 4,
+            "igs_faces": 4
+          },
+          {
+            "axis": "y",
+            "position_mm": 20470.0,
+            "expected": 10,
+            "ocx_faces": 10,
+            "igs_faces": 10
+          },
+          {
+            "axis": "y",
+            "position_mm": -2730.0,
+            "expected": 4,
+            "ocx_faces": 4,
+            "igs_faces": 4
+          },
+          {
+            "axis": "y",
+            "position_mm": -25499.9,
+            "expected": 5,
+            "ocx_faces": 5,
+            "igs_faces": 5
+          },
+          {
+            "axis": "y",
+            "position_mm": -20470.0,
+            "expected": 10,
+            "ocx_faces": 10,
+            "igs_faces": 10
+          },
+          {
+            "axis": "y",
+            "position_mm": 23100.0,
+            "expected": 45,
+            "ocx_faces": 45,
+            "igs_faces": 45
+          },
+          {
+            "axis": "y",
+            "position_mm": -23100.0,
+            "expected": 45,
+            "ocx_faces": 45,
+            "igs_faces": 45
+          },
+          {
+            "axis": "y",
+            "position_mm": -5250.0,
+            "expected": 1,
+            "ocx_faces": 1,
+            "igs_faces": 1
+          },
+          {
+            "axis": "y",
+            "position_mm": 5250.0,
+            "expected": 1,
+            "ocx_faces": 1,
+            "igs_faces": 1
+          },
+          {
+            "axis": "y",
+            "position_mm": 25500.0,
+            "expected": 3,
+            "ocx_faces": 3,
+            "igs_faces": 3
+          },
+          {
+            "axis": "y",
+            "position_mm": -25500.0,
+            "expected": 3,
+            "ocx_faces": 3,
+            "igs_faces": 3
+          },
+          {
+            "axis": "z",
+            "position_mm": 0.0,
+            "expected": 13,
+            "ocx_faces": 13,
+            "igs_faces": 13
+          },
+          {
+            "axis": "z",
+            "position_mm": 2300.0,
+            "expected": 25,
+            "ocx_faces": 25,
+            "igs_faces": 25
+          },
+          {
+            "axis": "z",
+            "position_mm": 5295.0,
+            "expected": 16,
+            "ocx_faces": 16,
+            "igs_faces": 16
+          },
+          {
+            "axis": "z",
+            "position_mm": 22565.0,
+            "expected": 8,
+            "ocx_faces": 8,
+            "igs_faces": 8
+          },
+          {
+            "axis": "z",
+            "position_mm": 23530.0,
+            "expected": 2,
+            "ocx_faces": 2,
+            "igs_faces": 2
+          }
+        ],
+        "passed": true
+      },
+      "ocx_format": {
+        "root_name": "ocx:ocxXML",
+        "schema_version": "3.1.0",
+        "namespaces": {
+          "xmlns:ocx": "https://3docx.org/fileadmin//ocx_schema//V310//OCX_Schema.xsd",
+          "xmlns:units": "urn:oasis:names:tc:unitsml:schema:xsd:UnitsMLSchema_lite-0.9.18"
+        },
+        "structure_preserved": true,
+        "ids_units_and_metadata_preserved": false,
+        "changed_attributes": 10329,
+        "source_kind": "iges_geometry"
+      },
+      "import": {
+        "format": "iges",
+        "geometry_only": true,
+        "compartments": 15,
+        "baseline_checks": [
+          {
+            "relative_volume_error": 2.2036930404847228e-05,
+            "relative_area_error": 2.439670664697414e-05,
+            "volume_error_over_area_mm": 0.02278693865741078,
+            "bounds_deviation_mm": 3.0745461117476225e-05
+          },
+          {
+            "relative_volume_error": 2.203718581330654e-05,
+            "relative_area_error": 2.4396838140719963e-05,
+            "volume_error_over_area_mm": 0.022787202755832073,
+            "bounds_deviation_mm": 3.2299867598339915e-05
+          },
+          {
+            "relative_volume_error": 6.13444215679344e-07,
+            "relative_area_error": 8.882183570042483e-07,
+            "volume_error_over_area_mm": 0.0006031764481465917,
+            "bounds_deviation_mm": 2.0372681319713593e-10
+          },
+          {
+            "relative_volume_error": 6.134332265878075e-07,
+            "relative_area_error": 8.882143112679859e-07,
+            "volume_error_over_area_mm": 0.0006031656429851821,
+            "bounds_deviation_mm": 1.4551915228366852e-10
+          },
+          {
+            "relative_volume_error": 3.0369139550316335e-11,
+            "relative_area_error": 6.669694863202173e-11,
+            "volume_error_over_area_mm": 2.8880211567953183e-08,
+            "bounds_deviation_mm": 3.2378011383116245e-08
+          },
+          {
+            "relative_volume_error": 3.988485014267636e-13,
+            "relative_area_error": 1.5334618270408336e-12,
+            "volume_error_over_area_mm": 3.7929389094746436e-10,
+            "bounds_deviation_mm": 3.2378011383116245e-08
+          },
+          {
+            "relative_volume_error": 3.2100754498091264e-05,
+            "relative_area_error": 3.306509270939082e-05,
+            "volume_error_over_area_mm": 0.03269264486399322,
+            "bounds_deviation_mm": 1.837179297581315e-10
+          },
+          {
+            "relative_volume_error": 3.2099921476288346e-05,
+            "relative_area_error": 3.3065107669956605e-05,
+            "volume_error_over_area_mm": 0.03269179648253034,
+            "bounds_deviation_mm": 2.7939677238464355e-09
+          },
+          {
+            "relative_volume_error": 8.532982997733948e-06,
+            "relative_area_error": 1.7115055003993366e-05,
+            "volume_error_over_area_mm": 0.00839640049150823,
+            "bounds_deviation_mm": 1.4406396076083183e-09
+          },
+          {
+            "relative_volume_error": 5.983035677154057e-09,
+            "relative_area_error": 1.082495726984581e-08,
+            "volume_error_over_area_mm": 6.542434758661036e-06,
+            "bounds_deviation_mm": 2.5283952709287405e-09
+          },
+          {
+            "relative_volume_error": 6.038383257057987e-09,
+            "relative_area_error": 1.083700897231287e-08,
+            "volume_error_over_area_mm": 6.602957200511122e-06,
+            "bounds_deviation_mm": 7.719791028648615e-09
+          },
+          {
+            "relative_volume_error": 8.532983505442584e-06,
+            "relative_area_error": 1.7115055095722585e-05,
+            "volume_error_over_area_mm": 0.008396400991093995,
+            "bounds_deviation_mm": 2.0372681319713593e-09
+          },
+          {
+            "relative_volume_error": 1.380030900511014e-12,
+            "relative_area_error": 2.886783704131874e-12,
+            "volume_error_over_area_mm": 1.1063326943527572e-09,
+            "bounds_deviation_mm": 0.0
+          },
+          {
+            "relative_volume_error": 3.7471091617737115e-11,
+            "relative_area_error": 4.87592556348629e-11,
+            "volume_error_over_area_mm": 3.367262341498084e-08,
+            "bounds_deviation_mm": 6.912159733474255e-11
+          },
+          {
+            "relative_volume_error": 3.7472702238481486e-11,
+            "relative_area_error": 4.876066906367459e-11,
+            "volume_error_over_area_mm": 3.3674070766084004e-08,
+            "bounds_deviation_mm": 0.0
+          }
+        ],
+        "normalized_ocx_sha256": "421b4ff1d5c0a816da8aeb6f88356ffd54d82227bb4a9c17b751b1bcd82765c9",
+        "ocx_namespace": "https://3docx.org/fileadmin//ocx_schema//V310//OCX_Schema.xsd",
+        "ocx_profile": "compartment_geometry_subset",
+        "generation_tolerance_mm": 1.0,
+        "source_max_connection_tolerance_mm": 34.836488059412105,
+        "metadata": "IGES 几何转换；舱室/面编号重新生成，不含原 OCX 设计元数据"
+      },
+      "tolerance_mm": 1.0,
+      "warning_count": 14
+    }
+  ],
+  "unit_tests_passed": 30,
+  "gui_tests_passed": 1
+}

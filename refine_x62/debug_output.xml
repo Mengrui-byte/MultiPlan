@@ -1,0 +1,39 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Root>
+  <Panel curveCount="1">
+    <NURBS3D id="curve_1">
+      <NURBSproperties degree="3" numCtrlPts="4" numKnots="8" />
+      <KnotVector value="0 0 0 0 1 1 1 1" />
+      <ControlPtList>
+        <ocx:ControlPoint weight="1">
+          <ocx:Point3D>
+            <ocx:X numericvalue="84.0" unit="Um" />
+            <ocx:Y numericvalue="25.5" unit="Um" />
+            <ocx:Z numericvalue="30.20000000000004" unit="Um" />
+          </ocx:Point3D>
+        </ocx:ControlPoint>
+        <ocx:ControlPoint weight="1">
+          <ocx:Point3D>
+            <ocx:X numericvalue="83.99999999999989" unit="Um" />
+            <ocx:Y numericvalue="25.49999999999999" unit="Um" />
+            <ocx:Z numericvalue="27.65500000000007" unit="Um" />
+          </ocx:Point3D>
+        </ocx:ControlPoint>
+        <ocx:ControlPoint weight="1">
+          <ocx:Point3D>
+            <ocx:X numericvalue="84.00000000000017" unit="Um" />
+            <ocx:Y numericvalue="25.50000000000003" unit="Um" />
+            <ocx:Z numericvalue="25.109999999999925" unit="Um" />
+          </ocx:Point3D>
+        </ocx:ControlPoint>
+        <ocx:ControlPoint weight="1">
+          <ocx:Point3D>
+            <ocx:X numericvalue="84.0" unit="Um" />
+            <ocx:Y numericvalue="25.5" unit="Um" />
+            <ocx:Z numericvalue="22.56499999999997" unit="Um" />
+          </ocx:Point3D>
+        </ocx:ControlPoint>
+      </ControlPtList>
+    </NURBS3D>
+  </Panel>
+</Root>
