@@ -17,12 +17,12 @@ from pathlib import Path
 import multiplan.cargo.cabin.service as service
 
 from multiplan.paths import PROJECT_ROOT as ROOT
-SCHEME = ROOT / '2791新舱室方案.json'
+SCHEME = ROOT / 'schemes' / '2791新舱室方案.json'
 SOURCE = ROOT / 'data' / '2791' / '2791merge.3docx'
 REFERENCE = ROOT / 'data' / '2791' / '2791_合并.igs'
 HAS_OCC = True
 try:
-    import multiplan.cargo.cabin.ocx_to_iges  # noqa: F401
+    from multiplan.cargo.cabin import ocx_to_iges
     ocx_to_iges.load_occ()
 except Exception:  # pragma: no cover - 依赖本机 OCC
     HAS_OCC = False
