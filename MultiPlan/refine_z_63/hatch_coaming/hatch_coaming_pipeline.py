@@ -66,7 +66,7 @@ def run_pipeline(
 
     print("STEP2: extend x edges")
     extend_edges_pipeline(
-        os.path.join(data_root, "stepinfo\dk2_sections.json"),
+        os.path.join(data_root, "stepinfo", "dk2_sections.json"),
         os.path.join(data_root, "z_hatch_coaming.igs"),
         os.path.join(data_root, "tmp.3docx"),
         os.path.join(data_root, "hatch_coaming.3docx"),

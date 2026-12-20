@@ -59,7 +59,7 @@ def calculate_initial_param_values(
 
     def collect_yz_list():
         data_root = 'data'
-        step_json = os.path.join(data_root, 'stepinfo\steps_result.json')
+        step_json = os.path.join(data_root, 'stepinfo', 'steps_result.json')
         # print(step_json)
 
         y_list = set()

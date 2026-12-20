@@ -108,7 +108,7 @@ def _point_marker(id_prefix, point, rule, details):
     })
 
 
-def _check_opening(deck, opening, lines, tolerance, report, markers):
+def _check_opening(deck, opening, lines, tolerance, report, markers, skip_marker_ids=()):
     maker = BRepBuilderAPI_MakeFace(opening.boundary, True)
     if not maker.IsDone():
         raise RuntimeError(f"{opening.id} 无法用于筋线截止检查。")
@@ -139,7 +139,8 @@ def _check_opening(deck, opening, lines, tolerance, report, markers):
     _add_event(report, 2, "pending", opening_id=opening.id, reason="缺少开孔边缘筋梁的构件及贴板接边。")
     _add_event(report, 4, "pending", opening_id=opening.id,
                reason="孔轮廓缺少人孔分类、连续型材要求及舾装确认的净距 A。")
-    if endpoints and opening.id not in ("DECK_3RD-OPENING-01", "DECK_4TH-OPENING-01"):
+    # 不画代表性截止点的开孔由 case 的 overview.skip_opening_marker_ids 给出（见 孟睿修改.md 第 3 条）。
+    if endpoints and opening.id not in skip_marker_ids:
         line_id, point = endpoints[0]
         markers.append(_point_marker(f"PROFILE-R2-{opening.id}", point, 2, {
             "line_id": line_id, "opening_id": opening.id, "meaning": "代表性几何孔边截止点",
@@ -200,7 +201,8 @@ def _summarize(report):
 def adjust_profiles(decks, compartments, frame_sides, beam_webs, tolerance, *,
                     watertight_bulkheads=(), longitudinal_bulkheads=(), compartment_sources=(),
                     trim_events=None, source=None, stations=None, confirmed_rules=None,
-                    strong_frame_station_ids=(), wall_bay_ids=(), panel_traces=None):
+                    strong_frame_station_ids=(), wall_bay_ids=(), panel_traces=None,
+                    skip_opening_marker_ids=()):
     """Remove profile intervals shared with compartment boundaries before registration."""
     report = {
         "source": str(source) if source is not None else None,
@@ -236,7 +238,8 @@ def adjust_profiles(decks, compartments, frame_sides, beam_webs, tolerance, *,
         _check_wide_spacing(deck, parallel, beam_ids, tolerance, report)
         updated_decks.append(replace(deck, lines=tuple(lines)))
         for opening in deck.openings:
-            _check_opening(deck, opening, deck.lines, tolerance, report, markers)
+            _check_opening(deck, opening, deck.lines, tolerance, report, markers,
+                           skip_marker_ids=skip_opening_marker_ids)
         z_end_mm = getattr(deck.case, "z_end_mm", None)
         if z_end_mm is not None and abs(z_end_mm - deck.case.z_mm) > tolerance:
             _add_event(report, 5, "pending", panel_id=panel_id,

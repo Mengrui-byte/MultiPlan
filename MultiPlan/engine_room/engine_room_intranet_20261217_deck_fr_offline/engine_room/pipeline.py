@@ -433,6 +433,7 @@ def run_pipeline(case_path: Path, output_root: Path, *, confirmed_rules=None) ->
                 stations=dict(case.profile_stations), confirmed_rules=confirmed_rules,
                 strong_frame_station_ids=case.strong_frame_station_ids,
                 panel_traces=panel_traces,
+                skip_opening_marker_ids=overview.skip_opening_marker_ids,
             )
             manifest["stage"] = "panel_spacing"
             builds, adjusted_rooms, bulkhead_stiffeners, manifest["panel_spacing"] = apply_panel_spacing(

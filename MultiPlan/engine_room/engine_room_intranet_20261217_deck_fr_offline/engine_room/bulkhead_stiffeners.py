@@ -15,7 +15,6 @@ BULKHEAD_STIFFENER_RULES = (
     ("Y_MAIN_Z", "y", "z", "main"),
     ("Y_ORDINARY_Z", "y", "z", "ordinary"),
 )
-BULKHEAD_STIFFENER_STATIONS = {"FR46", "FR75", "FR93"}
 BULKHEAD_STIFFENER_KIND = "watertight_bulkhead_stiffener"
 
 
@@ -23,9 +22,8 @@ def build_bulkhead_stiffeners(bulkheads, rules, finisher, tolerance):
     rules_by_id = {rule.id: rule for rule in rules}
     components, reports = [], []
     for wall in bulkheads:
+        # 布筋范围 = case 中 overview.watertight_bulkheads 配置的全部水密舱壁（见 孟睿修改.md 第 1 条）。
         station = wall.attributes["station_id"]
-        if station not in BULKHEAD_STIFFENER_STATIONS:
-            continue
         boundary = tuple(
             (f"{wall.id}-BOUNDARY-{index:03d}", "bulkhead_boundary", edge, bounding_box(edge, tolerance))
             for index, edge in enumerate(get_face_boundary_edges(wall.shape), 1)

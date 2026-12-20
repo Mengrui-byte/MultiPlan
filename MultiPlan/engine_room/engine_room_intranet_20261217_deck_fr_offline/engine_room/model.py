@@ -126,6 +126,7 @@ class LongitudinalBulkheadCase:
     end_station_id: str
     x_bounds_mm: tuple[float, float]
     upper_panel_id: str
+    forward_seam_x_mm: tuple[float, float] | None = None
 
 
 @dataclass(frozen=True)
@@ -140,6 +141,7 @@ class OverviewCase:
     wall_bay_ids: tuple[str, ...] = ()
     upper_panel_id: str | None = None
     upper_profile_yz_mm: tuple[tuple[float, float], ...] = ()
+    skip_opening_marker_ids: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -282,12 +284,24 @@ def load_overview(data, path, decks, stations, tolerance) -> OverviewCase | None
         x_bounds = float(stations[start]), float(stations[end])
         if x_bounds[1] - x_bounds[0] <= tolerance:
             raise ValueError(f"纵舱壁 {ident} 需要递增的肋位范围。")
-        longitudinal.append(LongitudinalBulkheadCase(ident, y, start, end, x_bounds, upper))
+        seam = item.get("forward_seam_station_ids")
+        seam_x = None
+        if seam is not None:
+            if (not isinstance(seam, list) or len(seam) != 2
+                    or any(not isinstance(s, str) or s not in stations for s in seam)):
+                raise ValueError(f"纵舱壁 {ident} 的 forward_seam_station_ids 须为两个已知肋位。")
+            seam_x = float(stations[seam[0]]), float(stations[seam[1]])
+            if seam_x[1] - seam_x[0] <= tolerance:
+                raise ValueError(f"纵舱壁 {ident} 的 forward_seam_station_ids 须按 X 递增。")
+        longitudinal.append(LongitudinalBulkheadCase(ident, y, start, end, x_bounds, upper, seam_x))
     bay_ids = tuple(data.get("wall_bay_ids", ()))
     if set(bay_ids) - {wall.id for wall in longitudinal}:
         raise ValueError("板格检查仅可指定已配置的纵舱壁。")
+    skip_markers = data.get("skip_opening_marker_ids", [])
+    if not isinstance(skip_markers, list) or any(not isinstance(i, str) or not i.strip() for i in skip_markers):
+        raise ValueError("skip_opening_marker_ids 须为非空字符串列表。")
     return OverviewCase(coverage, bottom, points, tuple(walls), source, adaptive, tuple(longitudinal), bay_ids,
-                        camber_id, profile)
+                        camber_id, profile, tuple(skip_markers))
 
 
 def load_deck_boundary_settings(data, stations) -> DeckBoundarySettings | None:

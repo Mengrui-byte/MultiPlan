@@ -27,7 +27,6 @@ from .profile_segmentation import segment_profile
 from .wall_top import top_z, upper_profile
 
 
-FORWARD_SEAM_Y_MM = 23100.0
 
 
 def _bounds(shape):
@@ -150,10 +149,7 @@ def _make_wall(hull, shell_section, y, span, floor, upper, tolerance, label):
 def build_longitudinal_bulkheads(hull, deck_faces, overview, stations, tolerance, *,
                                  original_support_faces=None):
     """Return each hull-supported longitudinal wall piece and its range audit."""
-    station_positions = dict(stations)
-    positions = sorted(station_positions.values())
-    forward_start = station_positions.get("FR12")
-    forward_end = station_positions.get("FR46")
+    positions = sorted(dict(stations).values())
     floor = _bounds(hull)[2] - max(100 * tolerance, 1.0)
     components, reports = [], []
     for wall in overview.longitudinal_bulkheads:
@@ -202,9 +198,9 @@ def build_longitudinal_bulkheads(hull, deck_faces, overview, stations, tolerance
                 "upper_z_mm": upper, "area_mm2": result.area,
                 "lower_boundary": "raw_hull_longitudinal_section",
             }
-            if (len(built) > 1 and abs(abs(y) - FORWARD_SEAM_Y_MM) <= tolerance
-                    and forward_start is not None and forward_end is not None):
-                attributes["forward_vertical_span_mm"] = (forward_start, forward_end)
+            # 竖向接缝筋范围由 case 的 forward_seam_station_ids 给出（见 孟睿修改.md 第 2 条）。
+            if len(built) > 1 and wall.forward_seam_x_mm is not None:
+                attributes["forward_vertical_span_mm"] = wall.forward_seam_x_mm
             boundary, after = measure_edge_contact(result.face, upper_face, "z", upper, tolerance)
             before = after
             if original_upper is not upper_face:
@@ -248,8 +244,7 @@ def _forward_vertical_seam_ribs(walls, rule, tolerance):
     ribs = defaultdict(list)
     replaced_candidates = defaultdict(set)
     for wall in walls:
-        if ("forward_vertical_span_mm" in wall.attributes
-                and abs(abs(wall.attributes["y_mm"]) - FORWARD_SEAM_Y_MM) <= tolerance):
+        if "forward_vertical_span_mm" in wall.attributes:
             pieces_by_wall[wall.attributes["owner_id"]].append(wall)
     for pieces in pieces_by_wall.values():
         pieces.sort(key=lambda wall: wall.attributes["x_bounds_mm"])

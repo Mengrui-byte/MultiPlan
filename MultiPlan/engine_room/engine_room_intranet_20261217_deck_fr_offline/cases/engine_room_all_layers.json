@@ -39,10 +39,13 @@
     "longitudinal_bulkheads": [
       {"id": "LONG-BULKHEAD-Y+7770", "y_mm": 7770, "start_station_id": "FR46", "end_station_id": "FR85", "upper_panel_id": "UPPER_DECK"},
       {"id": "LONG-BULKHEAD-Y-7770", "y_mm": -7770, "start_station_id": "FR46", "end_station_id": "FR85", "upper_panel_id": "UPPER_DECK"},
-      {"id": "LONG-BULKHEAD-Y-23100", "y_mm": -23100, "start_station_id": "FR12", "end_station_id": "FR95", "upper_panel_id": "UPPER_DECK"},
-      {"id": "LONG-BULKHEAD-Y+23100", "y_mm": 23100, "start_station_id": "FR12", "end_station_id": "FR95", "upper_panel_id": "UPPER_DECK"}
+      {"id": "LONG-BULKHEAD-Y-23100", "y_mm": -23100, "start_station_id": "FR12", "end_station_id": "FR95", "upper_panel_id": "UPPER_DECK",
+        "forward_seam_station_ids": ["FR12", "FR46"]},
+      {"id": "LONG-BULKHEAD-Y+23100", "y_mm": 23100, "start_station_id": "FR12", "end_station_id": "FR95", "upper_panel_id": "UPPER_DECK",
+        "forward_seam_station_ids": ["FR12", "FR46"]}
     ],
-    "profile_rules_source": "../型材调整规则.docx"
+    "profile_rules_source": "../型材调整规则.docx",
+    "skip_opening_marker_ids": ["DECK_3RD-OPENING-01", "DECK_4TH-OPENING-01"]
   },
   "layout_rules": {
     "source": "../机舱配置表_暂时.xlsx",
