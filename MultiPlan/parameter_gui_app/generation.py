@@ -34,6 +34,8 @@ from pathlib import Path
 import uuid
 from cargo_hold_service import inspect_model, generate_model, build_gui_cabin_targets, generate_water_tank
 from parameter_gui_app.hull_params import resolve_hull_half_breadth
+import threading
+import engine_room_service
 
 
 # def 
@@ -107,6 +109,8 @@ class GenerateIgsWorker(QObject):
         self.cabin_targets = dict(cabin_targets or {})
 
     def run(self) -> None:
+        # 机舱与货舱几何互不依赖：机舱在子进程里与下面的货舱步骤并行，结束前汇合。
+        engine_room_job = self._start_engine_room()
         try:
             print('generate_igs_worker')
             time1 = time.time()
@@ -602,7 +606,45 @@ class GenerateIgsWorker(QObject):
                 f"生成失败：{exc}"
             )
         finally:
+            self._finish_engine_room(engine_room_job)
             self.finished.emit()
+
+    def _start_engine_room(self):
+        """按方案 7.1 决定是否生成机舱；返回 (线程, 结果) 或 None。"""
+        try:
+            with open(self.json_path, 'r', encoding='utf-8') as f:
+                scheme = json.load(f)
+            if not engine_room_service.is_enabled(scheme):
+                self.status.emit("7.1 机舱生成=否，跳过机舱")
+                return None
+            out_dir = engine_room_service.default_output_dir()
+        except Exception as exc:
+            self.failed.emit(f"机舱生成失败：{exc}")
+            return None
+
+        result = {}
+
+        def work():
+            try:
+                result['value'] = engine_room_service.run_engine_room(
+                    scheme, Path(self.json_path), out_dir, emit=self.status.emit)
+            except Exception as exc:  # 机舱失败不影响货舱
+                traceback.print_exc(file=sys.stderr)
+                result['error'] = exc
+
+        thread = threading.Thread(target=work, name='engine_room', daemon=True)
+        thread.start()
+        return thread, result
+
+    def _finish_engine_room(self, job) -> None:
+        if job is None:
+            return
+        thread, result = job
+        if thread.is_alive():
+            self.status.emit("货舱步骤已结束，等待机舱生成完成")
+        thread.join()
+        if 'error' in result:
+            self.failed.emit(f"机舱生成失败：{result['error']}")
 
     def _generate_cabin(self, json_data, targets):
         water_value = str(json_data.get("0.15_水舱文件位置") or "").strip()
