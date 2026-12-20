@@ -1,0 +1,472 @@
+{
+  "selected_decks": null,
+  "hull_edge_termination": {
+    "missing_frame": "keep"
+  },
+  "hull_inward_reference": {
+    "start_after_station_id": "FR46",
+    "offset_mm": 1000,
+    "show_full_bands": true,
+    "tolerances_mm": [0.001, 0.002]
+  },
+  "deck_boundary_trim": {
+    "z_values_mm": [13126, 8806],
+    "fr_ranges": {
+      "DECK_3RD": ["FR24", "FR64"],
+      "DECK_4TH": ["FR46", "FR85"]
+    },
+    "y_stations_mm": [-23650, -21000, -15000, -7500, 0, 7500, 15000, 21000, 23650],
+    "min_dist_required_mm": 1000,
+    "template_radius_mm": 800
+  },
+  "hull_igs": "../jicang/H2860_shape_cut.igs",
+  "opening_igs": "../jicang/机舱开孔.igs",
+  "compartment_dir": "../jicang/部分舱室",
+  "tolerance_mm": 0.002,
+  "overview": {
+    "hull_coverage_x_mm": [37130, 78480],
+    "bottom_panel_id": "DOUBLE_BOTTOM_Z2500",
+    "bottom_profile_xz_mm": [[17796, 2500], [39740, 2500], [42024, 3075], [70432, 3075], [72874, 2300], [78480, 2300]],
+    "upper_panel_id": "UPPER_DECK",
+    "upper_profile_yz_mm": [[-25500, 30000], [-19300, 30150], [19300, 30150], [25500, 30000]],
+    "watertight_bulkheads": [
+      {"station_id": "FR46", "upper_panel_id": "UPPER_DECK"},
+      {"station_id": "FR75", "upper_panel_id": "UPPER_DECK"},
+      {"station_id": "FR93", "upper_panel_id": "UPPER_DECK"}
+    ],
+    "adaptive_deck_panel_ids": ["DECK_3RD", "DECK_4TH", "DOUBLE_BOTTOM_Z2500"],
+    "wall_bay_ids": ["LONG-BULKHEAD-Y+7770", "LONG-BULKHEAD-Y+23100", "LONG-BULKHEAD-Y-7770", "LONG-BULKHEAD-Y-23100"],
+    "longitudinal_bulkheads": [
+      {"id": "LONG-BULKHEAD-Y+7770", "y_mm": 7770, "start_station_id": "FR46", "end_station_id": "FR85", "upper_panel_id": "UPPER_DECK"},
+      {"id": "LONG-BULKHEAD-Y-7770", "y_mm": -7770, "start_station_id": "FR46", "end_station_id": "FR85", "upper_panel_id": "UPPER_DECK"},
+      {"id": "LONG-BULKHEAD-Y-23100", "y_mm": -23100, "start_station_id": "FR12", "end_station_id": "FR95", "upper_panel_id": "UPPER_DECK",
+        "forward_seam_station_ids": ["FR12", "FR46"]},
+      {"id": "LONG-BULKHEAD-Y+23100", "y_mm": 23100, "start_station_id": "FR12", "end_station_id": "FR95", "upper_panel_id": "UPPER_DECK",
+        "forward_seam_station_ids": ["FR12", "FR46"]}
+    ],
+    "profile_rules_source": "../型材调整规则.docx",
+    "skip_opening_marker_ids": ["DECK_3RD-OPENING-01", "DECK_4TH-OPENING-01"]
+  },
+  "layout_rules": {
+    "source": "../机舱配置表_暂时.xlsx",
+    "strong_frame_station_ids": ["FR12", "FR16", "FR20", "FR24", "FR28", "FR30", "FR34", "FR38", "FR42", "FR48", "FR52", "FR56", "FR60", "FR64", "FR68", "FR72", "FR77", "FR81", "FR85", "FR89"],
+    "longitudinal_beam_offsets_mm": [
+      0,
+      2730,
+      5250,
+      7770,
+      10290,
+      12810,
+      15330,
+      17850,
+      20370,
+      23100
+    ],
+    "deck_longitudinals": {
+      "positions_mm": [910, 1820, 3570, 4410, 6090, 6930, 8610, 9450, 11130, 11970, 13650, 14490, 16170, 17010, 18690, 19530, 21280, 22190],
+      "confirmed_max_abs_y_mm": 23100,
+      "basis": "fine1010.py 原纵骨坐标，与机舱强框位置(1).xlsx 货舱区主船体 M3:N27 一致；两舷对称，23100 mm 以外待补规则。"
+    },
+    "transverse_stations_mm": {
+      "FR0": 0,
+      "FR12": 10080,
+      "FR16": 13124,
+      "FR20": 16168,
+      "FR22": 17796,
+      "FR24": 19424,
+      "FR28": 22680,
+      "FR30": 24530,
+      "FR34": 27574,
+      "FR38": 30618,
+      "FR42": 33874,
+      "FR46": 37130,
+      "FR48": 38980,
+      "FR52": 42024,
+      "FR56": 45068,
+      "FR60": 48324,
+      "FR64": 51580,
+      "FR68": 55180,
+      "FR72": 58780,
+      "FR75": 61480,
+      "FR77": 63530,
+      "FR81": 66574,
+      "FR85": 69618,
+      "FR89": 72874,
+      "FR93": 76130,
+      "FR95": 78480
+    }
+  },
+  "transverse_frames": [],
+  "longitudinal_beam_webs": [],
+  "decks": [
+    {
+      "panel_id": "UPPER_DECK",
+      "z_mm": 30150,
+      "x_bounds_mm": [
+        37130,
+        78480
+      ],
+      "y_bounds_mm": [
+        -30000,
+        30000
+      ],
+      "seed_xy_mm": [
+        60000,
+        0
+      ],
+      "expected_openings": 0
+    },
+    {
+      "panel_id": "DECK_1ST",
+      "z_mm": 26950,
+      "x_bounds_mm": [
+        37130,
+        78480
+      ],
+      "y_bounds_mm": [
+        -30000,
+        30000
+      ],
+      "seed_xy_mm": [
+        60000,
+        0
+      ],
+      "expected_openings": 0
+    },
+    {
+      "panel_id": "DECK_2ND",
+      "z_mm": 23494,
+      "x_bounds_mm": [
+        37130,
+        78480
+      ],
+      "y_bounds_mm": [
+        -30000,
+        30000
+      ],
+      "seed_xy_mm": [
+        60000,
+        0
+      ],
+      "expected_openings": 0
+    },
+    {
+      "panel_id": "TWEEN_DECK",
+      "z_mm": 18310,
+      "x_bounds_mm": [
+        37130,
+        78480
+      ],
+      "y_bounds_mm": [
+        -30000,
+        30000
+      ],
+      "seed_xy_mm": [
+        60000,
+        0
+      ],
+      "expected_openings": 0
+    },
+    {
+      "panel_id": "DECK_3RD",
+      "z_mm": 13126,
+      "x_bounds_mm": [
+        10080,
+        78480
+      ],
+      "y_bounds_mm": [
+        -30000,
+        30000
+      ],
+      "seed_xy_mm": [
+        55000,
+        0
+      ],
+      "expected_openings": 1
+    },
+    {
+      "panel_id": "DECK_4TH",
+      "z_mm": 8806,
+      "x_bounds_mm": [
+        10080,
+        78480
+      ],
+      "y_bounds_mm": [
+        -30000,
+        30000
+      ],
+      "seed_xy_mm": [
+        55000,
+        0
+      ],
+      "expected_openings": 1
+    },
+    {
+      "panel_id": "DOUBLE_BOTTOM_Z2500",
+      "z_mm": 2500,
+      "x_bounds_mm": [
+        17796,
+        78480
+      ],
+      "y_bounds_mm": [
+        -30000,
+        30000
+      ],
+      "seed_xy_mm": [
+        60000,
+        0
+      ],
+      "expected_openings": 0
+    }
+  ],
+  "description": "七层机舱总览。四甲板和双层底目标 FR0–FR95。FR46、FR75、FR93 的完整水密横舱壁上接上甲板，船壳内缩展示关闭。舱室面先按实际板面去重，再在剩余面布筋。各类筋线只扣掉与舱室边界重合的区间，横穿时保持连续。触壳筋线可收至强框档位或实际舱壁。",
+  "features": {
+    "deck_stiffeners": true,
+    "compartment_overlay": true,
+    "allow_partial_iges": true
+  },
+  "compartment_stiffening": {
+    "enabled": true,
+    "source": "../jicang/fine1010.py",
+    "rules": [
+      {
+        "id": "Y_MAIN_X",
+        "values_mm": [
+          0,
+          2730,
+          5250,
+          7770,
+          10290,
+          12810,
+          15330,
+          17850,
+          20370,
+          23100,
+          -2730,
+          -5250,
+          -7770,
+          -10290,
+          -12810,
+          -15330,
+          -17850,
+          -20370,
+          -23100
+        ],
+        "value_axis": "y",
+        "edge_axis": "x"
+      },
+      {
+        "id": "Y_MAIN_Z",
+        "values_mm": [
+          0,
+          2730,
+          5250,
+          7770,
+          10290,
+          12810,
+          15330,
+          17850,
+          20370,
+          23100,
+          -2730,
+          -5250,
+          -7770,
+          -10290,
+          -12810,
+          -15330,
+          -17850,
+          -20370,
+          -23100
+        ],
+        "value_axis": "y",
+        "edge_axis": "z"
+      },
+      {
+        "id": "Y_ORDINARY_X",
+        "values_mm": [
+          -22190,
+          -21280,
+          -19530,
+          -18690,
+          -17010,
+          -16170,
+          -14490,
+          -13650,
+          -11970,
+          -11130,
+          -9450,
+          -8610,
+          -6930,
+          -6090,
+          -4410,
+          -3570,
+          -1820,
+          -910,
+          910,
+          1820,
+          3570,
+          4410,
+          6090,
+          6930,
+          8610,
+          9450,
+          11130,
+          11970,
+          13650,
+          14490,
+          16170,
+          17010,
+          18690,
+          19530,
+          21280,
+          22190
+        ],
+        "value_axis": "y",
+        "edge_axis": "x"
+      },
+      {
+        "id": "Y_ORDINARY_Z",
+        "values_mm": [
+          -22190,
+          -21280,
+          -19530,
+          -18690,
+          -17010,
+          -16170,
+          -14490,
+          -13650,
+          -11970,
+          -11130,
+          -9450,
+          -8610,
+          -6930,
+          -6090,
+          -4410,
+          -3570,
+          -1820,
+          -910,
+          910,
+          1820,
+          3570,
+          4410,
+          6090,
+          6930,
+          8610,
+          9450,
+          11130,
+          11970,
+          13650,
+          14490,
+          16170,
+          17010,
+          18690,
+          19530,
+          21280,
+          22190
+        ],
+        "value_axis": "y",
+        "edge_axis": "z"
+      },
+      {
+        "id": "X_FRAME_Z",
+        "values_mm": [
+          10080,
+          13124,
+          16168,
+          19424,
+          22680,
+          24530,
+          27574,
+          30618,
+          33874,
+          37130,
+          38980,
+          42024,
+          45068,
+          48324,
+          51580,
+          55180,
+          58780,
+          61480,
+          63530,
+          66574,
+          69618,
+          72874,
+          76130,
+          78480
+        ],
+        "value_axis": "x",
+        "edge_axis": "z"
+      },
+      {
+        "id": "X_FRAME_Y",
+        "values_mm": [
+          10080,
+          13124,
+          16168,
+          19424,
+          22680,
+          24530,
+          27574,
+          30618,
+          33874,
+          37130,
+          38980,
+          42024,
+          45068,
+          48324,
+          51580,
+          55180,
+          58780,
+          61480,
+          63530,
+          66574,
+          69618,
+          72874,
+          76130,
+          78480
+        ],
+        "value_axis": "x",
+        "edge_axis": "y"
+      },
+      {
+        "id": "Z_LEVEL_X",
+        "values_mm": [
+          2200,
+          2962,
+          3724,
+          4486,
+          5350,
+          6214,
+          7078,
+          7942,
+          8806,
+          9670,
+          10534,
+          11398,
+          12262,
+          13126,
+          13990,
+          14854,
+          15718,
+          16582,
+          17446,
+          18310,
+          19174,
+          20038,
+          20902,
+          21766,
+          22630,
+          24358,
+          25222,
+          26086,
+          27750,
+          28550,
+          29350
+        ],
+        "value_axis": "z",
+        "edge_axis": "x"
+      }
+    ]
+  }
+}
