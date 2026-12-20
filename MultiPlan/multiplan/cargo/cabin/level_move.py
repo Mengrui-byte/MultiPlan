@@ -17,7 +17,6 @@ import tempfile
 
 from multiplan.cargo.cabin.ocx_to_iges import closed_solid, load_occ, shape_summary, mirror_y
 
-DEFAULT_INPUT = Path(__file__).resolve().parent / "output/cargo_hold_original.igs"
 
 
 def shapes_of_type(shape, kind, occ):
@@ -302,7 +301,7 @@ def modify(input_path, output_path, old_z=2300.0, new_z=2380.0, tolerance=1.0,
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("input", nargs="?", type=Path, default=DEFAULT_INPUT)
+    parser.add_argument("input", type=Path, help="输入 .igs")
     parser.add_argument("-o", "--output", type=Path)
     parser.add_argument("--from-z", type=float, default=2300)
     parser.add_argument("--to-z", type=float, default=2380)

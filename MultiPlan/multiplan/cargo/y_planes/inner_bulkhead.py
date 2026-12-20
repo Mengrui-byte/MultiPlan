@@ -10,10 +10,7 @@ from OCC.Core.BRepCheck import BRepCheck_Analyzer
 from OCC.Core.IFSelect import IFSelect_RetDone
 from OCC.Core.IGESControl import IGESControl_Writer
 import xml.etree.ElementTree as ET
-try:
-    from multiplan.cargo.y_planes.longitudinal_rules import export_innerY_longitudinal_z_rules, make_panel_z_rule, merge_innerY_z_rules_into_longitudinal
-except ImportError:
-    from multiplan.cargo.y_planes.longitudinal_rules import export_innerY_longitudinal_z_rules, make_panel_z_rule, merge_innerY_z_rules_into_longitudinal
+from multiplan.cargo.y_planes.longitudinal_rules import export_innerY_longitudinal_z_rules, make_panel_z_rule, merge_innerY_z_rules_into_longitudinal
 
 
 start_id = 70000
@@ -815,8 +812,6 @@ def generate_innerY(
 
     # TODO
     stepinfo_json = os.path.join(data_root, 'stepinfo/dk2_sections.json')
-    # stepinfo_json = r'C:\Users\weichang\Desktop\多方案GUI_v7\dk2_sections.json'
-    # stepinfo_json = r'C:\Users\weichang\Desktop\多方案GUI_v7\H2873\dk2_sections_2873.json'
 
 
     y_max = get_max_y(json1)
@@ -978,10 +973,8 @@ def generate_innerY(
         #     top_fr = json.load(f)
         # print(f"📌 Loaded {len(top_fr)} top_fr")
 
-        # with open(r"C:\Users\weichang\Desktop\多方案GUI_v7\H2873\FR_info.json", 'r', encoding='utf-8') as f:
         #     bottom_fr = json.load(f)
         # print(f"📌 Loaded {len(bottom_fr)} bottom_fr")
-        # with open(r"C:\Users\weichang\Desktop\多方案GUI_v7\H2873\FR_info_top.json", 'r', encoding='utf-8') as f:
         #     top_fr = json.load(f)
         # print(f"📌 Loaded {len(top_fr)} top_fr")
 
@@ -1149,24 +1142,3 @@ def generate_innerY(
     ET.indent(ocxtree, space="  ", level=0)
     output_path = os.path.join(data_root, 'ocx_with_neicangbi.3docx')
     ocxtree.write(output_path, encoding="utf-8", xml_declaration=True)
-
-
-
-
-
-
-
-if __name__ == '__main__':
-    generate_innerY(
-        # 主甲板高度
-        30200,
-        # 四平台高度
-        5195,
-        # 三平台高度
-        13880,
-        # 二平台高度
-        22565,
-        bottom_xlist=[77700.0, 81900.0, 86100.0, 90300.0, 92250.0, 96450.0, 100650.0, 104850.0, 106800.0, 111000.0, 115200.0, 119400.0, 121350.0, 125550.0, 129750.0, 133950.0, 135900.0, 140100.0, 144300.0, 148500.0, 150450.0, 154650.0, 158850.0, 163050.0, 165000.0, 169200.0, 173400.0, 177600.0, 179550.0, 183750.0, 187950.0, 192150.0, 194100.0, 198300.0, 202500.0, 206700.0, 208650.0, 212850.0, 217050.0, 221250.0, 223600.0, 227800.0, 232000.0, 236200.0, 238300.0, 241366.0, 244432.0, 247500.0, 249450.0, 253650.0, 257850.0, 262050.0, 264000.0, 268200.0, 272400.0, 276600.0, 278550.0, 282750.0, 286950.0, 291150.0, 293100.0, 297300.0, 301500.0, 305700.0, 307650.0, 311850.0, 316050.0, 320250.0, 322200.0, 326400.0, 330600.0, 334800.0],
-        top_xlist=[84000.0, 92250.0, 98550.0, 106800.0, 113100.0, 121350.0, 127650.0, 135900.0, 142200.0, 150450.0, 156750.0, 165000.0, 171300.0, 179550.0, 185850.0, 194100.0, 200400.0, 208650.0, 214950.0, 223600.0, 229900.0, 238300.0, 242900.0, 249450.0, 255750.0, 264000.0, 270300.0, 278550.0, 284850.0, 293100.0, 299400.0, 307650.0, 313950.0, 322200.0, 328500.0]
-    )
-

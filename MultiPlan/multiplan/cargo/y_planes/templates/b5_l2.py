@@ -326,26 +326,3 @@ def make_B5_L4_ESES(
 
     print("✅ 已生成参数化 IGES：", filename)
     return wire
-
-if __name__ == "__main__":
-    make_B5_L2_EREK1(
-        y0=0,
-        x1=0,
-        x2=4000,
-        z1=6000,
-        z2=2000,
-        z3=0,   
-        filename=r"C:\Users\jsqdc\Desktop\S0\S0\test_results"
-    )
-
-
-    make_B5_L4_ESES(
-        y0=0,
-        x1=0,
-        x2=4000,
-        z1=4000,
-        z2=3900,
-        z3=0,   
-        filename="B5_L4_ESES.igs"
-    )
-

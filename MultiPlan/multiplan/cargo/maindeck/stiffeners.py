@@ -267,9 +267,6 @@ def refine_maindeck(igs_path, y_list, output_igs, input_ocx, output_ocx, y_max):
     ocxtree.write(output_ocx, encoding="utf-8", xml_declaration=True)
 
 
-if __name__ == "__main__":
-
-    pass
     # igs_path = "8_refined_z_faces.igs"
 
     # y_list = [

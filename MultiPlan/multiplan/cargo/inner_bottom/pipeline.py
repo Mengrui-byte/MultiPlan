@@ -283,7 +283,3 @@ def run_pipeline(
     refine_hatch_coaming(input_igs, output_igs, output_igs_1, os.path.join(data_root,"neidiban.3docx"), os.path.join(data_root,"neidiban_with_stiffenerd.3docx"), Stiffeners, y_stiff_list)
 
     
-
-if __name__ == "__main__":
-
-    run_pipeline()

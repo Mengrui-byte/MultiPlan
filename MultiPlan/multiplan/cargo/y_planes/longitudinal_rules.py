@@ -167,7 +167,7 @@ def export_innerY_longitudinal_z_rules(
 
     z_rules = build_innerY_z_rules(panel_rules, all_stiffs, y_value)
     data = {
-        "source": "generate_Y_62.generate_innerYv2.generate_innerY",
+        "source": "multiplan.cargo.y_planes.inner_bulkhead.generate_innerY",
         "unit": "mm",
         "generated_at": now_iso(),
         "z_rules": z_rules,
@@ -255,7 +255,7 @@ def export_longitudinal_y_rules(
     )
 
     data: Dict[str, Any] = {
-        "source": "generate_Y_62.generate_Y_610.generate_y",
+        "source": "multiplan.cargo.y_planes.y_planes.generate_y",
         "unit": "mm",
         "generated_at": now_iso(),
         "ship": {
@@ -286,7 +286,7 @@ def merge_innerY_z_rules_into_longitudinal(
     final_data = _read_json(
         longitudinal_rules_path,
         default={
-            "source": "generate_Y_62.longitudinal_rules_export",
+            "source": "multiplan.cargo.y_planes.longitudinal_rules",
             "unit": "mm",
             "x_list": [],
             "z_rules": [],

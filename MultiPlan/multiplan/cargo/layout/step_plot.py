@@ -2,7 +2,7 @@
 台阶结构可视化脚本（独立运行，不依赖 pythonocc）
 
 使用方法:
-  E:\\conda\\envs\\s0\\python.exe visualize.py [输出目录]
+  python step_plot.py [输出目录]
 
 默认读取 output/ 目录下的包络线和台阶 CSV 文件。
 """
@@ -120,7 +120,3 @@ def main():
         fig.savefig(png, dpi=150, bbox_inches='tight')
         plt.close(fig)
         print(f"  {comp_name} -> {png}")
-
-
-if __name__ == "__main__":
-    main()

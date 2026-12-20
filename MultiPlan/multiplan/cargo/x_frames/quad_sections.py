@@ -259,17 +259,3 @@ def generate_sections(x_list, y0, z0, in_igs, out_igs, input_ocx, output_ocx):
     writer.Write(out_igs)
 
     return out_igs
-
-
-if __name__ == "__main__":
-    x_list = [297000]
-    y0 = 2730
-    z0 = 2300
-
-    generate_sections(
-        x_list=x_list,
-        y0=y0,
-        z0=z0,
-        in_igs="shape_2.igs",
-        out_igs="quad_sections.igs",
-    )

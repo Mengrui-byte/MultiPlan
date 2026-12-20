@@ -25,12 +25,6 @@ import sys
 import tempfile
 import xml.etree.ElementTree as ET
 
-DEFAULT_INPUT = Path(
-    "/Users/mengrui/Library/Containers/com.tencent.xinWeChat/Data/Documents/"
-    "xwechat_files/wxid_zg049entv1bz22_2d70/msg/file/2026-09/"
-    "No.5and6_Cargo Hold Structure1_arrangement1.3docx"
-)
-DEFAULT_OUTPUT = Path(__file__).resolve().parent / "output" / "cargo_hold_original.igs"
 
 
 def required(element, path):
@@ -592,15 +586,14 @@ def convert(input_path, output_path, tolerance=None, symmetrize=False,
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("input", nargs="?", type=Path, default=DEFAULT_INPUT, help="输入 OCX XML/.3docx")
-    parser.add_argument("-o", "--output", type=Path, help="输出 .igs（默认写入脚本旁 output 目录）")
+    parser.add_argument("input", type=Path, help="输入 OCX XML/.3docx")
+    parser.add_argument("-o", "--output", type=Path, help="输出 .igs（默认与输入同目录同名）")
     parser.add_argument("--tolerance-mm", type=float, help="几何修复容差；默认读取源文件 DistanceTolerance")
     parser.add_argument("--symmetrize", action="store_true", help="源控制点核对通过后，用 P 侧镜像生成 S 侧")
     parser.add_argument("--repair-topology", action="store_true", help="在现有容差内修复缝合后的拓扑，仍检查封闭性与面数")
     parser.add_argument("--roundtrip-relative-limit", type=float, default=1e-5)
     args = parser.parse_args()
-    output = args.output or (DEFAULT_OUTPUT if args.input.resolve() == DEFAULT_INPUT.resolve()
-                             else DEFAULT_OUTPUT.with_name(args.input.stem + ".igs"))
+    output = args.output or args.input.with_suffix(".igs")
     try:
         convert(args.input, output, args.tolerance_mm, args.symmetrize,
                 args.repair_topology, args.roundtrip_relative_limit)

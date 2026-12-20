@@ -905,16 +905,3 @@ def clip_bottom(input_file_list, output_file_list, z0, upper_list, input_ocx, ou
     ET.register_namespace("xsi", XSI_NS)
     ET.indent(ocxtree, space="  ", level=0)
     ocxtree.write(output_ocx, encoding="utf-8", xml_declaration=True)
-
-if __name__ == "__main__":
-
-    clip_bottom(
-        ["hengcangbi.igs"],
-        ["hengcangbi_1.igs"],
-        32050,
-        [False],
-        "tmp.3docx",
-        "test.3docx"
-    )
-
-

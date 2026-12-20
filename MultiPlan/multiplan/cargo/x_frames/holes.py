@@ -116,22 +116,3 @@ def cut_faces(shape, x_list, z1, z2, y1, y2):
     sew.Perform()
 
     return sew.SewedShape()
-
-
-if __name__ == "__main__":
-
-    x_list=[90300]
-
-    z1=22565
-    z2=30200
-
-    y1=-7770
-    y2=7770
-
-    shape=read_iges(os.path.join("data", "refined_hengcangbi.igs"))
-
-    result=cut_faces(shape,x_list,z1,z2,y1,y2)
-
-    write_iges(result,os.path.join("data", "faces_cut.igs"))
-
-    print("Done.")

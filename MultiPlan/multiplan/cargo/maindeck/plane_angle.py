@@ -101,20 +101,3 @@ def find_and_compute_plane_angle(igs_file):
 # ========================
 # 使用示例
 # ========================
-if __name__ == "__main__":
-    # import sys
-
-    # if len(sys.argv) != 2:
-    #     print("用法: python script.py <input.igs>")
-    #     sys.exit(1)
-
-    # igs_file = sys.argv[1]
-    # try:
-    #     angle = find_and_compute_plane_angle(igs_file)
-    #     if angle is not None:
-    #         print(f"✅ 唯一平面与 Z 方向平行面（XY 平面）夹角: {angle:.6f}°")
-    # except Exception as e:
-    #     print(f"❌ 错误: {e}")
-    #     import traceback
-    #     traceback.print_exc()
-    pass

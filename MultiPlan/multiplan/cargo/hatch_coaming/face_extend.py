@@ -525,16 +525,3 @@ def rebuild_all(step_file, edge_file, out_file):
 # =========================================================
 # main
 # =========================================================
-
-if __name__ == "__main__":
-
-    rebuild_all(
-        "maindeck_rotated.igs",
-        "z_maindeck_fix_2.igs",
-        "8_refined_z_faces.igs"
-    )
-    '''rebuild_all(
-        "maindeck_clipped.igs",
-        "z_maindeck_fix_2.igs",
-        "maindeck_withztemplate.igs"
-    )'''

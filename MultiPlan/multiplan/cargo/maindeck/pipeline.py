@@ -159,7 +159,3 @@ def run_pipeline(
         "mdeck_z_top_mm": mdeck_z_top,
         "mdeck_boundary_y_mm": mdeck_boundary_y,
     }
-
-
-if __name__ == "__main__":
-    run_pipeline()

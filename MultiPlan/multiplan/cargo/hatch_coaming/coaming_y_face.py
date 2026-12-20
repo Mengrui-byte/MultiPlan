@@ -83,11 +83,6 @@ def export_face_to_igs(face, output_igs):
     print(f"IGES导出成功: {output_igs}")
 
 
-if __name__ == "__main__":
-
-    # 示例：
-    # 构造 Y=23100 处矩形面
-    pass
 
     # face = create_rect_face(
     #     axis="y",

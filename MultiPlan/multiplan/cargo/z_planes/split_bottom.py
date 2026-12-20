@@ -209,7 +209,3 @@ def split(input_igs, face_output, remain_output):
     print("输出完成")
     # print(face_output)
     # print(remain_output)
-
-
-if __name__ == "__main__":
-    main()

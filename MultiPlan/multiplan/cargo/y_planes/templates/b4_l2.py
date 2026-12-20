@@ -208,23 +208,3 @@ def make_B4_L2_ESES(
 
     print("✅ 已生成参数化 IGES：", filename)
     return wire
-
-
-if __name__ == "__main__":
-    make_B4_L2_ERES(
-        y0=0,
-        x1=0,
-        x2=4000,
-        z1=3000,
-        z2=0,   
-        filename="B4_L2_ERES.igs"
-    )
-
-    make_B4_L2_ESES(
-        y0=0,
-        x1=0,
-        x2=4000,
-        z1=3000,
-        z2=0,   
-        filename="B4_L2_ESES.igs"
-    )

@@ -219,8 +219,6 @@ def hc(data_root, D, Camber_Y, Camber_Z, W, T, start, end, B, Hatch_Y, E, St_Y):
     print(f"✅ 成功生成舱口围")
 
     return None
-if __name__ == "__main__":
-    hc(pafilename = "hatchcoaming_mdeck_parameter.xlsx")
     #     # 生成并导出
     # builder = BRep_Builder()
     # compound = TopoDS_Compound()

@@ -191,14 +191,3 @@ def make_dk2(
     # writer.Write(filename)
     # print("✅ 已成功导出")
     return wire
-
-if __name__ == "__main__":
-    make_dk2(
-        z0= 32050,
-        y1=23080, y2=23080,
-        x1=300000.0, x2=302200.0,
-        r11=900, r12=550,r21=900, r22=550,
-        filename="dk2.igs"
-    )
-
-

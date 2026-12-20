@@ -117,10 +117,3 @@ def tilt_xy_plane_from_igs(input_igs, output_igs, angle_deg):
     writer.Write(output_igs)
 
     print("旋转完成 ->", output_igs)
-
-if __name__ == "__main__":
-    tilt_xy_plane_from_igs(
-        "8_refined_z_faces.igs",
-        "maindeck.igs",
-        1.789911
-    )

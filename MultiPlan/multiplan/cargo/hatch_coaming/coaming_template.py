@@ -1261,7 +1261,3 @@ def extend_edges_pipeline(json_path, output_igs, input_ocx, output_ocx, y_max, c
     write_iges(new_edges, output_igs)
 
     print("完成边延伸 ->", output_igs)
-
-if __name__ == "__main__":
-
-    extend_edges_pipeline("dk2_sections.json", "z_maindeck.igs", "tmp.3docx", "hatch_coaming.3docx")

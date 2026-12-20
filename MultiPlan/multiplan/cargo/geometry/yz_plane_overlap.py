@@ -31,7 +31,6 @@ from OCC.Core.TopTools import TopTools_IndexedMapOfShape
 from OCC.Core.TopoDS import Face
 
 
-DEFAULT_IGES_FILE = "WBT.igs"
 DEFAULT_X_TOLERANCE = 1.0e-3
 DEFAULT_ANGULAR_TOLERANCE = 1.0e-8
 DEFAULT_AREA_TOLERANCE = 1.0e-6
@@ -64,10 +63,8 @@ def parse_args(argv: Iterable[str] | None = None) -> argparse.Namespace:
     )
     parser.add_argument(
         "iges_file",
-        nargs="?",
         type=Path,
-        default=Path(__file__).resolve().parent / DEFAULT_IGES_FILE,
-        help="Input .igs/.iges file (default: WBT.igs beside this script).",
+        help="Input .igs/.iges file.",
     )
     parser.add_argument(
         "--x-tolerance",

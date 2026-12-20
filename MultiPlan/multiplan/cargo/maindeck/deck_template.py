@@ -988,21 +988,3 @@ def extend_edges_pipeline(json_path, angle, points, output_igs, input_ocx, outpu
     write_iges(new_edges, output_igs)
 
     print("完成边延伸 ->", output_igs)
-
-if __name__ == "__main__":
-
-    '''input_file = "3_z_plane.igs"
-    output_file = "4_z_plane.igs"'''
-    '''input_file = "z_maindeck.igs"
-    output_file = "z_maindeck_fix.igs"
-
-    edges = read_iges_edges(input_file)
-
-    new_edges = extend_x_lines(edges)
-
-    write_iges(new_edges, output_file)
-
-    print("输出完成:", output_file)'''
-    theta = 10
-    points = []
-    extend_edges_pipeline("dk2_sections.json", theta, points, "z_maindeck.igs", "tmp.3docx", "maindeck.3docx")

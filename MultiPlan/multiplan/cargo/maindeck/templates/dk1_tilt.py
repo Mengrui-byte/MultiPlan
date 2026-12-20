@@ -134,7 +134,4 @@ def make_dk2(
     return wire
 
 
-if __name__ == "__main__":
-
-    pass
     # make_dk2(30200,23080,23080,80000,82000,25500,-1.789911)

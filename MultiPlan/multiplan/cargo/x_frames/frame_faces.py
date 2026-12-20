@@ -640,13 +640,3 @@ def extract_face(face_file_list, step_file_list, output_file_list):
 # =========================
 # 示例入口
 # =========================
-
-if __name__ == "__main__":
-
-    # pass
-
-    face_file_list = ["3_edges_top_test.igs", "3_edges_bottom_test.igs"]
-    step_file_list = ["2_step_top.igs", "2_step_bottom.igs"]
-    output_file_list = ["4_x_step_top.igs", "4_x_step_bottom.igs"]
-    
-    extract_face(face_file_list, step_file_list, output_file_list)

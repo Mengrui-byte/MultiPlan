@@ -1020,15 +1020,3 @@ def make_hengcangbi(shape_path, json_path, out_file, out_file_2, ocx_in, ocx_out
     ET.register_namespace("xsi", XSI_NS)
     ET.indent(ocxtree, space="  ", level=0)
     ocxtree.write(ocx_out, encoding="utf-8", xml_declaration=True)
-
-
-
-if __name__ == "__main__":
-    make_hengcangbi(
-        "7_mirror_bottom.igs",
-        "dk2_sections.json",
-        "hengcangbi.igs",
-        "tmp.3docx",
-        "ocx_with_X.3docx"
-    )
-    pass

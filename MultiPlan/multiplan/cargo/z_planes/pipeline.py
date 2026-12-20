@@ -136,7 +136,3 @@ def run_pipeline(
                   frame_x_list=list(bottom_list) + list(top_list))
 
     print("最终输出：5_refined_z_faces.igs, ocx_with_Z_withs_stiffener.3docx")
-
-if __name__ == "__main__":
-
-    run_pipeline()

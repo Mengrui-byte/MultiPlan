@@ -3,7 +3,7 @@
 
 使用方法:
   1. 准备 data/shape.igs 和 data/x_list.json
-  2. 运行: E:\\conda\\envs\\s0\\python.exe main.py
+  2. 由 multiplan.cargo.pipeline.preprocess 调用 generate_stepinfo()
 """
 
 import json
@@ -21,16 +21,16 @@ from multiplan.cargo.layout.section_list import build_json_list_1
 from multiplan.cargo.layout.hull_envelope import load_iges, get_bounding_box, get_midship_max_y, build_compartment_envelope
 from multiplan.cargo.layout.step_generator import generate_steps
 
-VISUALIZE_PYTHON = r"E:\conda\python.exe"  # 可视化使用的 Python（需有 matplotlib）
+VISUALIZE_PYTHON = os.environ.get("MULTIPLAN_VISUALIZE_PYTHON", sys.executable)  # 可视化子进程用的 Python（需有 matplotlib）
 # MIN_CLEARANCE = 1000                       # 向内拐角距线型最小距离 (mm)
 NUM_SECTIONS = 4                           # 每舱段截面采样数
 
 def _try_plot(output_dir):
     """在独立子进程中运行可视化脚本，使用单独的 Python 以避免 DLL 冲突。"""
     import subprocess
-    vis_script = os.path.join(os.path.dirname(os.path.abspath(__file__)), "visualize.py")
+    vis_script = os.path.join(os.path.dirname(os.path.abspath(__file__)), "step_plot.py")
     if not os.path.isfile(vis_script):
-        print("[提示] visualize.py 不存在，跳过可视化")
+        print("[提示] step_plot.py 不存在，跳过可视化")
         return
     python_exe = VISUALIZE_PYTHON if os.path.isfile(VISUALIZE_PYTHON) else sys.executable
     print(f"\n正在生成可视化图片 (使用 {python_exe}) ...")
@@ -250,15 +250,3 @@ def generate_stepinfo(
     _try_plot(output_dir)
     print("\n全部完成。")
     return results
-
-
-if __name__ == "__main__":
-    generate_stepinfo(
-        unit_z=2895,        # 0.1 变幅布置
-        unit_y=2620,        # 0.9 纵向间距
-        y_start=2830,       # 0.8 第一个纵桁
-        z_start=2430,       # 0.5 双层底高度
-        z_second=5295,      # 0.6 4平台高度
-        z_max=32150,        # 0.3 主甲板高度；None 表示使用包络线最高 Z
-        deltay=2450         # 0.7 双壳宽度
-    )

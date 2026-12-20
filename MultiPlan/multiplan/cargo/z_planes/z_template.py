@@ -1461,31 +1461,6 @@ def make_ztemplate(input_igs, output_igs, input_ocx, output_ocx, bottom_list, to
     ET.indent(ocxtree, space="  ", level=0)
     ocxtree.write(output_ocx, encoding="utf-8", xml_declaration=True)
 
-if __name__ == "__main__":
-    # pass
-
-    input_igs = "dk2_sections_test.json"
-    output_igs = "3_try_to_z_template_test.igs"
-    # input_ocx = r'ocx_with_Y_324_v2.3docx'
-    input_ocx = 'tmp.3docx'
-    output_ocx = 'ocx_with_Z_test.3docx'
-    with open("FR_info.json", 'r', encoding='utf-8') as f:
-        bottom_fr = json.load(f)
-    print(f"📌 Loaded {len(bottom_fr)} bottom_fr")
-    with open("FR_info_top.json", 'r', encoding='utf-8') as f:
-        top_fr = json.load(f)
-    print(f"📌 Loaded {len(top_fr)} top_fr")
-
-    bottom_list = []
-    top_list = []
-    for fr in bottom_fr:
-        bottom_list.append(fr.get("X_sum"))
-    for fr in top_fr:
-        top_list.append(fr.get("X_sum"))
-    bottom_list.sort()
-    top_list.sort()
-
-    make_ztemplate(input_igs, output_igs, input_ocx, output_ocx, bottom_list, top_list)
     # pass
     # # 确保存在 dk2_sections.json 文件，内容格式正确
     # edges, edge_source_map, new_edges = process_z_plane_workflow("dk2_sections.json", "try_to_z_template.igs")

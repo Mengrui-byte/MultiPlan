@@ -27,7 +27,4 @@ def get_max_y(json_path):
 
 
 
-if __name__ == '__main__':
-    print(get_max_y())
     
-

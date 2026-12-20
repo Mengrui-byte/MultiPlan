@@ -73,7 +73,3 @@ def build_json_list_1(input_json_path, output_json_path, y_max):
         json.dump(json_list_1, f, indent=2, ensure_ascii=False)
 
     print(f"已生成 {len(json_list_1)} 组数据，保存至 {output_json_path}")
-
-
-if __name__ == "__main__":
-    build_json_list_1(r"C:\Users\weichang\Desktop\多方案GUI_v5\data\stepinfo\steps_result.json", "dk2_sections.json", 21300)

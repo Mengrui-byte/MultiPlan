@@ -219,23 +219,3 @@ def make_B3_L1_ERES(
 
     print("✅ 已生成参数化 IGES：", filename)
     return wire
-
-if __name__ == "__main__":
-    make_B3_L1_ERER(
-        y0 = 0,
-        x1 = -2000,
-        x2 = 2000,
-        z1 = 0,
-        d1 = 1615,
-        e1 = 400,
-        e2 = 400,
-        filename="B3_L1_ERER.igs"
-    )
-
-    make_B3_L1_ERES(
-        y0 = 0,
-        x1 = -2000,
-        x2 = 2000,
-        z1 = 0,
-        filename="B3_L1_ERES.igs"
-    )

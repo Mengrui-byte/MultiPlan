@@ -107,7 +107,3 @@ def run_pipeline(
     # )
 
     # print("PIPELINE FINISHED")
-
-
-if __name__ == "__main__":
-    run_pipeline()

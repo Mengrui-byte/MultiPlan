@@ -19,9 +19,6 @@ from typing import Any, List, Optional, Tuple, Union
 
 
 PathLike = Union[str, os.PathLike]
-DEFAULT_INPUT_PATH = Path(
-    r"C:\Users\aa666aa666\Desktop\代码外发0719\code\data\stepinfo\dk2_sections.json"
-)
 
 
 def _normalise_bounds(start: Any, end: Any) -> Tuple[float, float]:
@@ -149,9 +146,7 @@ def build_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument(
         "input_path",
-        nargs="?",
-        default=str(DEFAULT_INPUT_PATH),
-        help="source JSON path (defaults to the example dk2_sections.json path)",
+        help="source JSON path, e.g. data/stepinfo/dk2_sections.json",
     )
     parser.add_argument("start", type=float, help="lower bound of the retained range")
     parser.add_argument("end", type=float, help="upper bound of the retained range")

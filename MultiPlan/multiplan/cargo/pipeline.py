@@ -436,10 +436,8 @@ def generate(json_path, cabin_targets=None, emit: Emit = print) -> None:
     df_2 = pd.read_excel(json_data["0.10_舱壁位置"], sheet_name = "甲板舱口围输入", header=None)
     df_3 = pd.read_excel(json_data["0.10_舱壁位置"], sheet_name = "阈值", header=None)
     # filter_yz_x_file(
-    #     r"C:\Users\wangxiaoxuan\Desktop\多方案0804\data\stepinfo\dk2_sections.json",
     #     json_data["0.12_舱段起始位置"],
     #     json_data["0.13_舱段结束位置"],
-    #     r"C:\Users\wangxiaoxuan\Desktop\多方案0804\data\stepinfo\dk2_sections.json"
     # )
     # print(df_3)
 

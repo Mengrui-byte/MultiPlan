@@ -712,17 +712,3 @@ def make_B4_L2_ERES(
     return None
 
     
-
-
-if __name__ == "__main__":
-    # 使用测试参数调用
-  
-
-    make_B4_L2_ERES(
-        10290.0, 307650, 310906, 10985.0, 8090.0,
-        d1=50.0, d2=150.0, 
-        e1=1930.0, e2=500, e3=1930.0,
-        angle1=30.0, gap1=35.0,
-        # tag=False,
-        filename="B4_L2_ERES.igs"
-    )

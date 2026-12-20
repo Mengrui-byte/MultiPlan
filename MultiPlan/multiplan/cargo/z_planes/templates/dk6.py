@@ -80,7 +80,3 @@ def make_dk6(
 
     print("✅ 已生成参数化 IGES：", filename)'''
     return wire
-
-
-if __name__ == '__main__':
-    make_dk6(1000,1000,1000)

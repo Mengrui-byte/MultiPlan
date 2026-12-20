@@ -249,20 +249,4 @@ def main(y_max, x_list, json_path, output_igs):
 # =========================================================
 # 入口
 # =========================================================
-if __name__ == "__main__":
-    with open("FR_info.json", 'r', encoding='utf-8') as f:
-        bottom_fr = json.load(f)
-    print(f"📌 Loaded {len(bottom_fr)} bottom_fr")
-    with open("FR_info_top.json", 'r', encoding='utf-8') as f:
-        top_fr = json.load(f)
-    print(f"📌 Loaded {len(top_fr)} top_fr")
-
-    bottom_list = []   # 经过多方案数据处理计算后得出的数据，将来与多方案生成关联
-    top_list = []
-    for fr in bottom_fr:
-        bottom_list.append(fr.get("X_sum"))
-    for fr in top_fr:
-        top_list.append(fr.get("X_sum"))
-    bottom_list.sort()
-    top_list.sort()
     # main(bottom_list)

@@ -127,12 +127,6 @@ def rotate_face_to_xy_plane(input_igs, output_igs):
 
     print("完成旋转 ->", output_igs)
 
-if __name__ == "__main__":
-
-    rotate_face_to_xy_plane(
-    "maindeck_clipped.igs",
-    "maindeck_rotated.igs"
-)
     # angle = get_theta.find_and_compute_plane_angle("maindeck_clipped.igs")
     # writer = IGESControl_Writer()
     # Interface_Static.SetCVal("write.iges.unit", "MM")

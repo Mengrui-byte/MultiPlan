@@ -868,37 +868,3 @@ def refine_x(input_igs, output_igs, output_igs_1, input_ocx, output_ocx,
     print(input_ocx)
     ocxtree.write(output_ocx, encoding="utf-8", xml_declaration=True)
     print(output_ocx)
-
-
-
-if __name__ == "__main__":
-    input_igs = "hengcangbi.igs"
-    output_igs = "output_with_edges_test.igs"
-    output_igs_1 = "output_with_edges_test.igs"
-
-    # 示例 1：
-    # 用 Y=value_list 切多个 face，
-    # 只保留 Z 向 edge，
-    # 并按 Z=8 裁剪，只保留 Z<8 的部分。
-    # edge_items = generate_edges_from_igs(
-    #     input_igs=input_igs,
-    #     output_igs=output_igs,
-    #     value_list=[2300.0, 5195.0, 8090.0, 10985.0, 13880.0, 16775.0,
-    #                19670.0, 22565.0, 25460.0, 28355.0],
-    #     value_axis="z",
-    #     edge_axis="y",
-    #     enable_clip=False,
-    #     clip_value=8.0,
-    #     clip_axis="z",
-    #     keep_side="<"
-    # )
-
-    # for i, item in enumerate(edge_items):
-    #     label = (
-    #         f"edge {i} | "
-    #         f"face={item['face_index']} | "
-    #         f"{item['value_axis']}={item['value']} | "
-    #         f"edge_axis={item['edge_axis']}"
-    #     )
-    #     print_edge_points(item["edge"], label)
-    refine_x(input_igs, output_igs, output_igs_1, "ocx_with_X.3docx", "ocx_with_X_with_stiffenerd_test.3docx")

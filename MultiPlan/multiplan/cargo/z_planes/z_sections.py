@@ -508,23 +508,3 @@ def make_z_shape(json_path, shape_iges_path, output_path, bottom_list, top_list,
     writer.Write(output_path)
 
     print("\n🎉 所有Z截面封闭面已生成 → z_section_faces.igs")
-
-
-if __name__ == "__main__":
-
-    with open("FR_info.json", 'r', encoding='utf-8') as f:
-        bottom_fr = json.load(f)
-    print(f"📌 Loaded {len(bottom_fr)} bottom_fr")
-    with open("FR_info_top.json", 'r', encoding='utf-8') as f:
-        top_fr = json.load(f)
-    print(f"📌 Loaded {len(top_fr)} top_fr")
-
-    bottom_list = []
-    top_list = []
-    for fr in bottom_fr:
-        bottom_list.append(fr.get("X_sum"))
-    for fr in top_fr:
-        top_list.append(fr.get("X_sum"))
-    bottom_list.sort()
-    top_list.sort()
-    make_z_shape("dk2_sections_test.json","shape.igs","1_z_section_faces_test.igs",bottom_list,top_list)

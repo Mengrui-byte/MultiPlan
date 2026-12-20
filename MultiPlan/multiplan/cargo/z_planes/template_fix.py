@@ -407,17 +407,3 @@ def build_planes(chain_file, faces_file, output_file):
 # ==============================
 # 程序入口
 # ==============================
-
-if __name__ == "__main__":
-
-    # pass
-
-    chain_file = "try_to_z_template.igs"
-    faces_file = "2_clean_faces.igs"
-    output_file = "4_z_plane.igs"
-
-    build_planes(
-        chain_file,
-        faces_file,
-        output_file
-    )

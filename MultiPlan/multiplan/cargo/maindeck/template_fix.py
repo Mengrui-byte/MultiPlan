@@ -360,15 +360,3 @@ def build_planes(chain_file, faces_file, output_file):
 # ==============================
 # 程序入口
 # ==============================
-
-if __name__ == "__main__":
-
-    chain_file = "z_maindeck_fix.igs"
-    faces_file = "maindeck_rotated.igs"
-    output_file = "z_maindeck_fix_2.igs"
-
-    build_planes(
-        chain_file,
-        faces_file,
-        output_file
-    )

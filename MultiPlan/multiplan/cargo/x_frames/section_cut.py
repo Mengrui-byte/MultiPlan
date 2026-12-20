@@ -1070,7 +1070,3 @@ def cut_face_top(input_igs, clip_igs, output_igs, platform_4, cangkouwei_z, keep
     ET.register_namespace("xsi", XSI_NS)
     ET.indent(ocxtree, space="  ", level=0)
     ocxtree.write(output_ocx, encoding="utf-8", xml_declaration=True)
-
-if __name__ == "__main__":
-
-    pass

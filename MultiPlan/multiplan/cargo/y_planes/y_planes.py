@@ -68,10 +68,7 @@ from multiplan.cargo.y_planes.templates.b5_l2 import make_B5_L2_EREK1, make_B5_L
 
 from multiplan.cargo.y_planes.z_sections import process_z_section, get_endpoints
 from multiplan.cargo.geometry.iges_z_query import make_igs_z_query
-try:
-    from multiplan.cargo.y_planes.longitudinal_rules import export_longitudinal_y_rules
-except ImportError:
-    from multiplan.cargo.y_planes.longitudinal_rules import export_longitudinal_y_rules
+from multiplan.cargo.y_planes.longitudinal_rules import export_longitudinal_y_rules
 
 # from ocx_id_utils import assert_unique_nplcid_ids, reserve_start_id
 
@@ -3212,16 +3209,3 @@ def generate_y(
 
 # [327525.0, 20370.0, 24012.5]
 # 312975.0, 20370.0, 21117.5
-
-
-if __name__ == '__main__':
-    params = {'Z_innerbottom': 2380, 'lt_nums_1_3': 3, 'lt_spacing_1_3': 793, 'lt_spacings_list_1_3': [793, 793, 793], 'lt_nums_1_4': 3, 'lt_spacing_1_4': 793, 'lt_spacings_list_1_4': [793, 793, 793], 'lt_nums_2_4': 3, 'lt_spacing_2_4': 793, 'lt_spacings_list_2_4': [793, 793, 793], 'lt_nums_2_5': 3, 'lt_spacing_2_5': 793, 'lt_spacings_list_2_5': [793, 793, 793], 'y_step': 2520, 'z_step': 2895, 'y_start': 2730, 'bottom_xlist': [176000.0, 176533.0, 177066.0, 177600.0, 179550.0, 183750.0, 187950.0, 192150.0, 194100.0, 198300.0, 202500.0, 206700.0, 208650.0, 212850.0, 217050.0, 221250.0, 223600.0, 227800.0, 232000.0, 236200.0, 238300.0, 241366.0, 244432.0, 247500.0, 249450.0, 253650.0, 257850.0, 262050.0, 264000.0, 268200.0, 272400.0, 276600.0, 278550.0, 282750.0, 286950.0, 291150.0, 293100.0, 294713.0, 296326.0, 297939.1], 'top_xlist': [176800.0, 179550.0, 185850.0, 194100.0, 200400.0, 208650.0, 214950.0, 223600.0, 229900.0, 238300.0, 242900.0, 249450.0, 255750.0, 264000.0, 270300.0, 278550.0, 284850.0, 293100.0, 295519.0]}
-    generate_y(**params)
-
-
-
-
-
-
-
-

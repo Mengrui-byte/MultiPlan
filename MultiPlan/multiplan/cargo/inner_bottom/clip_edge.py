@@ -515,7 +515,3 @@ def build_long_chain_1(wires, output_igs):
     print("输出完成:", output_igs)
 
     return wire
-
-
-if __name__ == "__main__":
-    build_long_chain("IBE_fore_all.igs", "output_3.igs")

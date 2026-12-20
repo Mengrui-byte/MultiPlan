@@ -92,6 +92,3 @@ def get_face_boundary_xyz(igs_path):
         print(f"Point {i+1}: X={p[0]:.6f}, Y={p[1]:.6f}, Z={p[2]:.6f}")
 
     return unique_points
-
-if __name__ == "__main__":
-    get_face_boundary_xyz("maindeck_rotated.igs")

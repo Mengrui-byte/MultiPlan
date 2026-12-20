@@ -190,14 +190,3 @@ def process_iges(in_path: str, out_path: str, z0, upper=False, tol=1e-7):
     print(f"满足 y>=0 的原始 Edge 数: {len(original_edges)}")
     print(f"生成镜像 Edge 数: {len(mirrored_edges)}")
     print(f"输出文件: {out_path}")
-
-
-if __name__ == "__main__":
-    # if len(sys.argv) < 3:
-    #     print("用法: python mirror_edges_iges.py input.igs output.igs")
-    #     sys.exit(1)
-
-    in_file = "2_step_bottom.igs"
-    out_file = "7_mirror_bottom.igs"
-
-    process_iges(in_file, out_file, 22565)

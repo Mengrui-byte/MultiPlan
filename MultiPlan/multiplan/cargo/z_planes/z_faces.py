@@ -191,11 +191,3 @@ def make_face(input_iges, output_iges):
     writer.AddShape(compound)
     writer.Write(output_iges)
     print(f"\n🎉 生成封闭面 {face_count} 个 → {output_iges}")
-
-
-if __name__ == "__main__":
-
-    make_face(
-        "1_z_section_faces.igs",
-        "2_clean_faces.igs"
-    )

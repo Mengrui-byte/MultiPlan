@@ -474,9 +474,3 @@ def get_edge(
     add_section_edges(shape, top_list, all_edges_1, builder_1, "top", side)
     write_iges(all_edges_1, out_file_list[1])
     print("Edges written to", out_file_list[1])
-
-
-
-
-if __name__ == "__main__":
-    print("Use get_edge(shape_path, bottom_list, top_list, out_file_list) from the pipeline.")
