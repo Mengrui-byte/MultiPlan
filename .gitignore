@@ -3,3 +3,12 @@ __pycache__/
 .DS_Store
 .venv*/
 .workbuddy/
+settings.local.json
+
+# 运行输出
+_verify_runs/
+MultiPlan/data/engine_room_runs/
+MultiPlan/data/cabin_runs/
+
+# 机舱内网离线安装用的 Windows wheel（约 38 MB，可从 pip 重新下载）
+MultiPlan/engine_room/*/wheels/
