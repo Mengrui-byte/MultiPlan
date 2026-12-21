@@ -1055,6 +1055,10 @@ def main() -> int:
     def excepthook(exc_type, exc_value, exc_tb):
         traceback.print_exception(exc_type, exc_value, exc_tb)
     sys.excepthook = excepthook
+    # 货舱流程和方案里的相对路径（如 data/xxx.xlsx）都相对项目根 MultiPlan/。
+    # 从别的目录启动（例如 VS Code 打开的是上一级文件夹）时也切回项目根。
+    from multiplan.paths import PROJECT_ROOT
+    os.chdir(PROJECT_ROOT)
     app = QApplication(sys.argv)
     window = ParameterGUI()
     window.show()
