@@ -650,7 +650,13 @@ class GenerateIgsWorker(QObject):
         water_value = str(json_data.get("0.15_水舱文件位置") or "").strip()
         if not water_value:
             raise ValueError("请设置 0.15 水舱文件位置")
-        water_source = (Path(self.json_path).resolve().parent / Path(water_value).expanduser()).resolve()
+        water_source = (Path(self.json_path).resolve().parent / Path(water_value.replace("\\", "/")).expanduser()).resolve()
+        if not water_source.is_file():
+            # 方案里可能是别人机器上的绝对路径，回退到项目 data/ 下的同名文件
+            fallback = Path(__file__).resolve().parents[1] / "data" / Path(water_value.replace("\\", "/")).name
+            if fallback.is_file():
+                self.status.emit(f"0.15 水舱文件 {water_value} 不存在，改用 {fallback}")
+                water_source = fallback.resolve()
         if water_source.suffix.lower() not in {".igs", ".iges"}:
             raise ValueError("0.15 水舱文件必须为 .igs 或 .iges")
         if not water_source.is_file():
