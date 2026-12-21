@@ -299,6 +299,20 @@ def prepare_case(scheme: Mapping[str, Any], json_path: Optional[Path], out_dir: 
     return {"case_path": case_path, "package_dir": package_dir, "template_path": template_path, "log": log}
 
 
+# 子进程入口：等同于 python -m engine_room <case> --output-root <dir>。
+# 机舱包自带离线依赖（wheels/ 里的 numpy、shapely），由它的 run_offline.prepare() 解包并加到 sys.path；
+# 但 prepare() 只作用于当前进程，所以要在子进程里、导入 engine_room 之前调用。
+# 当前解释器已装 shapely 时直接运行，不碰 wheels（例如非 Windows 或已 pip 安装的环境）。
+_ENGINE_ROOM_LAUNCHER = """
+import importlib.util, runpy, sys
+if importlib.util.find_spec("shapely") is None:
+    import run_offline
+    run_offline.prepare()
+sys.argv[0] = "engine_room"
+runpy.run_module("engine_room", run_name="__main__", alter_sys=True)
+"""
+
+
 def run_engine_room(scheme: Mapping[str, Any], json_path: Optional[Path], out_dir: Path,
                     emit: Callable[[str], None] = print, python: Optional[str] = None) -> Dict[str, Any]:
     """生成 case 并运行机舱流程。返回 {'run_dir','preview','manifest','case_path','log'}。"""
@@ -310,7 +324,7 @@ def run_engine_room(scheme: Mapping[str, Any], json_path: Optional[Path], out_di
     env = dict(os.environ)
     env["PYTHONPATH"] = str(prepared["package_dir"]) + os.pathsep + env.get("PYTHONPATH", "")
     env.setdefault("PYTHONIOENCODING", "utf-8")
-    command = [python or sys.executable, "-m", "engine_room", str(prepared["case_path"]),
+    command = [python or sys.executable, "-c", _ENGINE_ROOM_LAUNCHER, str(prepared["case_path"]),
                "--output-root", str(out_dir)]
     emit("正在生成机舱结构，预计 1–2 分钟")
     before = {p.name for p in out_dir.iterdir() if p.is_dir()}
